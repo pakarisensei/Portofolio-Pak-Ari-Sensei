@@ -126,11 +126,11 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
   onToast,
 }) => {
   const [activeTab, setActiveTab] = useState<AdminTab>(initialTab);
-  const [email, setEmail] = useState('ariansyahimran@gmail.com');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
   const [loginMessage, setLoginMessage] = useState(
-    'Firebase Firestore & Google Authentication siap. Klik "LOGIN DENGAN AKUN GOOGLE (GMAIL)" untuk masuk dengan ariansyahimran@gmail.com dan menyimpan semua data ke Cloud Firebase.'
+    'Firebase Firestore & Google Authentication siap. Klik "LOGIN DENGAN AKUN GOOGLE (GMAIL)" untuk masuk sebagai Administrator dan menyimpan data ke Cloud Firebase.'
   );
 
   // Menu Bar Manager State
@@ -442,7 +442,7 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
     if (onGoogleLogin) {
       try {
         setAuthLoading(true);
-        setLoginMessage('Membuka jendela Login Google (ariansyahimran@gmail.com)...');
+        setLoginMessage('Membuka jendela Login Google...');
         await onGoogleLogin();
       } catch (err) {
         setLoginMessage(
@@ -1415,7 +1415,7 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                 Login Administrator (Gmail)
               </h2>
               <p className="text-xs text-slate-300 mb-4 leading-relaxed">
-                Masuk menggunakan akun Gmail resmi Anda (<strong>ariansyahimran@gmail.com</strong>) agar setiap perubahan artikel, foto, menu bar, dan pengaturan AdSense tersimpan langsung di Cloud Firebase Firestore.
+                Masuk menggunakan akun Google Administrator yang terdaftar agar setiap perubahan artikel, foto, menu bar, dan pengaturan AdSense tersimpan langsung di Cloud Firebase Firestore.
               </p>
               <div className="space-y-3">
                 <button
@@ -1478,7 +1478,7 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                     autoComplete="username"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="ariansyahimran@gmail.com"
+                    placeholder="Masukkan email admin"
                     className="w-full px-3.5 py-2 rounded-xl bg-[#06111c] border border-sky-200/20 text-xs text-white outline-none focus:border-sky-400"
                   />
                 </div>

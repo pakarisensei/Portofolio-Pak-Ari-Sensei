@@ -1595,7 +1595,7 @@ export function formatFirebaseAuthError(err: unknown, currentHost?: string): str
   const hostLabel = (currentHost || '').trim() || 'domain website Anda';
   switch (code) {
     case 'auth/unauthorized-domain':
-      return `Domain "${hostLabel}" belum terdaftar di Firebase Console → Authentication → Settings → Authorized domains (tulis tanpa https:// dan tanpa / di akhir).`;
+      return `Domain "${hostLabel}" belum terdaftar di Firebase project "gen-lang-client-0621748726" → Authentication → Settings → Authorized domains (tulis tanpa https:// dan tanpa / di akhir).`;
     case 'auth/popup-blocked':
       return 'Popup login Google diblokir oleh browser. Mengalihkan ke halaman login Google...';
     case 'auth/popup-closed-by-user':

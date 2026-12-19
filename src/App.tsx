@@ -361,7 +361,7 @@ export default function App() {
         } else {
           await signOut(auth);
           showToast(
-            `Akun ${cred.user.email} bukan email Admin utama (ariansyahimran@gmail.com).`
+            `Akun ${cred.user.email} tidak memiliki akses Administrator.`
           );
         }
       })
@@ -781,7 +781,7 @@ export default function App() {
       } else {
         await signOut(auth);
         throw new Error(
-          `Akun ${cred.user.email} bukan email Admin utama (ariansyahimran@gmail.com). Gunakan akun Gmail Admin yang terdaftar.`
+          `Akun ${cred.user.email} tidak memiliki akses Administrator. Gunakan akun Google Admin yang terdaftar.`
         );
       }
     } catch (err) {
@@ -815,7 +815,7 @@ export default function App() {
       } else {
         await signOut(auth);
         throw new Error(
-          `Akun ${cred.user.email} bukan email Admin utama (ariansyahimran@gmail.com).`
+          `Akun ${cred.user.email} tidak memiliki akses Administrator.`
         );
       }
     } catch (err) {
