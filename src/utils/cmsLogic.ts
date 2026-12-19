@@ -1572,4 +1572,45 @@ export function getLinkHostLabel(rawHref: string): string {
   }
 }
 
+export function extractFirebaseAuthCode(err: unknown): string {
+  if (err && typeof err === 'object' && 'code' in err) {
+    return String((err as { code?: unknown }).code || '').trim();
+  }
+  const msg = err instanceof Error ? err.message : String(err || '');
+  const match = msg.match(/\b(auth\/[a-z0-9-]+)\b/i);
+  return match ? match[1].toLowerCase() : '';
+}
 
+export function shouldFallbackToRedirectAuth(errorCode: string): boolean {
+  const code = String(errorCode || '').trim().toLowerCase();
+  return (
+    code === 'auth/popup-blocked' ||
+    code === 'auth/operation-not-supported-in-this-environment' ||
+    code === 'auth/web-storage-unsupported'
+  );
+}
+
+export function formatFirebaseAuthError(err: unknown, currentHost?: string): string {
+  const code = extractFirebaseAuthCode(err);
+  const hostLabel = (currentHost || '').trim() || 'domain website Anda';
+  switch (code) {
+    case 'auth/unauthorized-domain':
+      return `Domain "${hostLabel}" belum terdaftar di Firebase Console → Authentication → Settings → Authorized domains (tulis tanpa https:// dan tanpa / di akhir).`;
+    case 'auth/popup-blocked':
+      return 'Popup login Google diblokir oleh browser. Mengalihkan ke halaman login Google...';
+    case 'auth/popup-closed-by-user':
+      return 'Jendela login Google ditutup sebelum selesai. Klik ulang tombol Login Google atau gunakan opsi "Login via Halaman Google" di bawah.';
+    case 'auth/cancelled-popup-request':
+      return 'Permintaan login dibatalkan karena ada jendela login lain yang masih terbuka. Silakan klik ulang.';
+    case 'auth/operation-not-allowed':
+      return 'Provider Google Sign-In belum aktif di Firebase Console → Authentication → Sign-in method.';
+    case 'auth/network-request-failed':
+      return 'Gagal terhubung ke server Google. Periksa koneksi internet Anda lalu coba kembali.';
+    case 'auth/invalid-credential':
+    case 'auth/wrong-password':
+    case 'auth/user-not-found':
+      return 'Email atau password admin tidak sesuai. Disarankan menggunakan tombol Login dengan Akun Google (Gmail).';
+    default:
+      return err instanceof Error ? err.message : 'Gagal masuk ke akun Google Admin.';
+  }
+}

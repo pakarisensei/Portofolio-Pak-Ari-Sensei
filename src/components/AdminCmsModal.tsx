@@ -78,8 +78,8 @@ interface AdminCmsModalProps {
   vaultItems: VaultItem[];
   onClose: () => void;
   onGoogleLogin?: () => Promise<void>;
+  onGoogleRedirectLogin?: () => Promise<void>;
   onEmailLogin?: (email: string, pass: string) => Promise<void>;
-  onEnterDemo: () => void;
   onLogout: () => void;
   onSaveSettings: (newSettings: SiteSettings, toastMsg?: string) => void;
   onSaveContent: (
@@ -114,8 +114,8 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
   vaultItems,
   onClose,
   onGoogleLogin,
+  onGoogleRedirectLogin,
   onEmailLogin,
-  onEnterDemo,
   onLogout,
   onSaveSettings,
   onSaveContent,
@@ -447,10 +447,27 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
       } catch (err) {
         setLoginMessage(
           err instanceof Error
-            ? `Popup Google ditutup atau diblokir browser (${err.message}). Anda juga dapat klik "BUKA STUDIO ADMIN" di bawah.`
-            : 'Gagal membuka popup Google Sign-In.'
+            ? err.message
+            : 'Gagal membuka popup Google Sign-In. Coba tombol "Login via Halaman Google" di bawah.'
         );
       } finally {
+        setAuthLoading(false);
+      }
+    }
+  };
+
+  const handleGoogleRedirectLogin = async () => {
+    if (onGoogleRedirectLogin) {
+      try {
+        setAuthLoading(true);
+        setLoginMessage('Mengalihkan browser ke halaman Login Google...');
+        await onGoogleRedirectLogin();
+      } catch (err) {
+        setLoginMessage(
+          err instanceof Error
+            ? err.message
+            : 'Gagal mengalihkan ke halaman Login Google.'
+        );
         setAuthLoading(false);
       }
     }
@@ -1431,10 +1448,22 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                     : 'LOGIN DENGAN AKUN GOOGLE (GMAIL)'}
                 </button>
 
+                {onGoogleRedirectLogin && (
+                  <button
+                    type="button"
+                    id="googleRedirectLoginBtn"
+                    disabled={authLoading}
+                    onClick={handleGoogleRedirectLogin}
+                    className="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-sky-200 font-semibold text-[11px] tracking-wide transition cursor-pointer disabled:opacity-60"
+                  >
+                    Popup tidak muncul? Login via Halaman Google →
+                  </button>
+                )}
+
                 <div className="relative flex py-1 items-center">
                   <div className="flex-grow border-t border-white/10"></div>
                   <span className="flex-shrink mx-3 text-[10px] text-slate-400 uppercase tracking-widest">
-                    Atau Email / Studio Instan
+                    Atau Email &amp; Password Admin
                   </span>
                   <div className="flex-grow border-t border-white/10"></div>
                 </div>
@@ -1474,14 +1503,6 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                   className="w-full py-2.5 rounded-xl bg-sky-300/20 hover:bg-sky-300/30 border border-sky-300/40 text-sky-100 font-extrabold text-xs tracking-wider transition cursor-pointer"
                 >
                   LOGIN EMAIL &amp; PASSWORD
-                </button>
-                <button
-                  type="button"
-                  id="demoCmsBtn"
-                  onClick={onEnterDemo}
-                  className="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-bold text-xs tracking-wider transition cursor-pointer"
-                >
-                  COBA MODE DEMO CMS (BUKA STUDIO ADMIN)
                 </button>
               </div>
               <p id="loginMessage" className="text-xs text-slate-400 mt-3 leading-relaxed">

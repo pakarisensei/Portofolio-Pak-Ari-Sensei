@@ -18,10 +18,12 @@ import {
   computeHeroStageLayout,
   evaluateAdSenseReadiness,
   extractCategories,
+  extractFirebaseAuthCode,
   filterArticlesList,
   filterPortfolioList,
   filterVaultItems,
   formatFileSize,
+  formatFirebaseAuthError,
   getActiveSocialItems,
   getDigitalWorks,
   getEnabledMenuItems,
@@ -40,6 +42,7 @@ import {
   removeVaultItem,
   resolveSafeImageUrl,
   sanitizeVaultHref,
+  shouldFallbackToRedirectAuth,
   shouldInterceptExternalLink,
   toggleNeonTheme,
   upsertContentItem,
@@ -472,5 +475,27 @@ test('computeHeroStageLayout scales hero portrait proportionally across Laptop, 
   assert.equal(mobile.imgTransform, laptop.imgTransform);
 });
 
+test('Firebase Auth helpers classify redirect-fallback errors and format Indonesian messages clearly', () => {
+  assert.equal(extractFirebaseAuthCode({ code: 'auth/popup-blocked' }), 'auth/popup-blocked');
+  assert.equal(
+    extractFirebaseAuthCode(new Error('Firebase: Error (auth/unauthorized-domain).')),
+    'auth/unauthorized-domain'
+  );
+  assert.equal(shouldFallbackToRedirectAuth('auth/popup-blocked'), true);
+  assert.equal(
+    shouldFallbackToRedirectAuth('auth/operation-not-supported-in-this-environment'),
+    true
+  );
+  assert.equal(shouldFallbackToRedirectAuth('auth/unauthorized-domain'), false);
+  assert.equal(shouldFallbackToRedirectAuth('auth/popup-closed-by-user'), false);
 
+  const domainMsg = formatFirebaseAuthError(
+    { code: 'auth/unauthorized-domain' },
+    'portofolio-pak-ari-sensei.vercel.app'
+  );
+  assert.match(domainMsg, /portofolio-pak-ari-sensei\.vercel\.app/);
+  assert.match(domainMsg, /Authorized domains/);
 
+  const closedMsg = formatFirebaseAuthError({ code: 'auth/popup-closed-by-user' });
+  assert.match(closedMsg, /Login via Halaman Google/);
+});

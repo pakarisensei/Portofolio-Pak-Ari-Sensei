@@ -5,9 +5,11 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  getRedirectResult,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   User,
 } from 'firebase/auth';
@@ -46,6 +48,8 @@ import {
   VaultItem,
   buildFullBackupPayload,
   buildSvgThumb,
+  extractFirebaseAuthCode,
+  formatFirebaseAuthError,
   getDigitalWorks,
   getEnabledMenuItems,
   getLinkHostLabel,
@@ -54,6 +58,7 @@ import {
   removeContentItem,
   removeVaultItem,
   resolveSafeImageUrl,
+  shouldFallbackToRedirectAuth,
   shouldInterceptExternalLink,
   toggleNeonTheme,
   upsertContentItem,
@@ -334,7 +339,7 @@ export default function App() {
     }
   }, [siteSettings.adsense]);
 
-  // Listen to Firebase Auth state changes
+  // Listen to Firebase Auth state changes & handle redirect sign-in returns
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setFirebaseUser(user);
@@ -343,7 +348,32 @@ export default function App() {
         setDemoMode(false);
       }
     });
+
+    getRedirectResult(auth)
+      .then(async (cred) => {
+        if (!cred?.user) return;
+        if (isVerifiedAdminUser(cred.user)) {
+          setIsAdmin(true);
+          setDemoMode(false);
+          setAdminOpen(true);
+          await syncAllCurrentStateToFirestore(cred.user);
+          showToast(`Login berhasil: ${cred.user.email} (Tersinkron ke Firebase Cloud)`);
+        } else {
+          await signOut(auth);
+          showToast(
+            `Akun ${cred.user.email} bukan email Admin utama (ariansyahimran@gmail.com).`
+          );
+        }
+      })
+      .catch((err) => {
+        const code = extractFirebaseAuthCode(err);
+        if (code && code !== 'auth/no-current-user') {
+          showToast(formatFirebaseAuthError(err, window.location.hostname));
+        }
+      });
+
     return () => unsubscribe();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Helper to sanitize SiteSettings into exact schema required by firestore.rules
@@ -741,38 +771,60 @@ export default function App() {
   };
 
   const handleGoogleLogin = async () => {
-    const cred = await signInWithPopup(auth, googleProvider);
-    if (isVerifiedAdminUser(cred.user)) {
-      setIsAdmin(true);
-      setDemoMode(false);
-      await syncAllCurrentStateToFirestore(cred.user);
-      showToast(`Login berhasil: ${cred.user.email} (Tersinkron ke Firebase Cloud)`);
-    } else {
-      await signOut(auth);
-      throw new Error(
-        `Akun ${cred.user.email} bukan email Admin utama (ariansyahimran@gmail.com). Gunakan akun Gmail Admin atau Mode Studio.`
-      );
+    try {
+      const cred = await signInWithPopup(auth, googleProvider);
+      if (isVerifiedAdminUser(cred.user)) {
+        setIsAdmin(true);
+        setDemoMode(false);
+        await syncAllCurrentStateToFirestore(cred.user);
+        showToast(`Login berhasil: ${cred.user.email} (Tersinkron ke Firebase Cloud)`);
+      } else {
+        await signOut(auth);
+        throw new Error(
+          `Akun ${cred.user.email} bukan email Admin utama (ariansyahimran@gmail.com). Gunakan akun Gmail Admin yang terdaftar.`
+        );
+      }
+    } catch (err) {
+      const code = extractFirebaseAuthCode(err);
+      if (shouldFallbackToRedirectAuth(code)) {
+        showToast('Mengalihkan ke halaman Login Google...');
+        await signInWithRedirect(auth, googleProvider);
+        return;
+      }
+      throw new Error(formatFirebaseAuthError(err, window.location.hostname));
+    }
+  };
+
+  const handleGoogleRedirectLogin = async () => {
+    try {
+      showToast('Membuka halaman Login Google...');
+      await signInWithRedirect(auth, googleProvider);
+    } catch (err) {
+      throw new Error(formatFirebaseAuthError(err, window.location.hostname));
     }
   };
 
   const handleEmailLogin = async (email: string, pass: string) => {
-    const cred = await signInWithEmailAndPassword(auth, email, pass);
-    if (isVerifiedAdminUser(cred.user)) {
-      setIsAdmin(true);
-      setDemoMode(false);
-      await syncAllCurrentStateToFirestore(cred.user);
-      showToast(`Login berhasil: ${cred.user.email}`);
-    } else {
-      setIsAdmin(true);
-      setDemoMode(true);
-      showToast('Masuk ke Studio Admin CMS');
+    try {
+      const cred = await signInWithEmailAndPassword(auth, email, pass);
+      if (isVerifiedAdminUser(cred.user)) {
+        setIsAdmin(true);
+        setDemoMode(false);
+        await syncAllCurrentStateToFirestore(cred.user);
+        showToast(`Login berhasil: ${cred.user.email}`);
+      } else {
+        await signOut(auth);
+        throw new Error(
+          `Akun ${cred.user.email} bukan email Admin utama (ariansyahimran@gmail.com).`
+        );
+      }
+    } catch (err) {
+      const code = extractFirebaseAuthCode(err);
+      if (code) {
+        throw new Error(formatFirebaseAuthError(err, window.location.hostname));
+      }
+      throw err;
     }
-  };
-
-  const handleEnterDemo = () => {
-    setDemoMode(true);
-    setIsAdmin(true);
-    showToast('Masuk ke Studio Admin CMS');
   };
 
   const handleLogout = async () => {
@@ -1401,8 +1453,8 @@ export default function App() {
         vaultItems={vaultItems}
         onClose={() => setAdminOpen(false)}
         onGoogleLogin={handleGoogleLogin}
+        onGoogleRedirectLogin={handleGoogleRedirectLogin}
         onEmailLogin={handleEmailLogin}
-        onEnterDemo={handleEnterDemo}
         onLogout={handleLogout}
         onSaveSettings={handleSaveSettings}
         onSaveContent={handleSaveContent}
