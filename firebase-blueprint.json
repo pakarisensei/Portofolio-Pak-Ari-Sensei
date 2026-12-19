@@ -1,0 +1,196 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Administrator document granting CMS write privileges.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "maxLength": 16
+        }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "SiteConfigDoc": {
+      "title": "SiteConfigDoc",
+      "description": "Public website settings, hero photos, social links, menu bar items, and Google AdSense configuration.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "maxLength": 120 },
+        "degreeName": { "type": "string", "maxLength": 160 },
+        "brandAlias": { "type": "string", "maxLength": 120 },
+        "handle": { "type": "string", "maxLength": 80 },
+        "subtitle": { "type": "string", "maxLength": 240 },
+        "roleLine": { "type": "string", "maxLength": 240 },
+        "bioShort": { "type": "string", "maxLength": 800 },
+        "introBio": { "type": "string", "maxLength": 1500 },
+        "aboutBio": { "type": "string", "maxLength": 3000 },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "heroTransform": { "type": "object" },
+        "photos": { "type": "object" },
+        "socials": { "type": "object" },
+        "menuItems": { "type": "array" },
+        "digitalWorks": { "type": "array", "description": "Optional bounded list (max 60) of curated digital works and links." },
+        "adsense": { "type": "object" },
+        "rtdbConfig": { "type": "object" },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "fullName",
+        "degreeName",
+        "brandAlias",
+        "handle",
+        "subtitle",
+        "roleLine",
+        "bioShort",
+        "introBio",
+        "aboutBio",
+        "tagline",
+        "heroTransform",
+        "photos",
+        "socials",
+        "menuItems",
+        "adsense",
+        "rtdbConfig",
+        "authorUid",
+        "updatedAt"
+      ]
+    },
+    "ArticleDoc": {
+      "title": "ArticleDoc",
+      "description": "Educational article or blog entry with thumbnail image and full text body.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "body": { "type": "string", "maxLength": 40000 },
+        "imageUrl": { "type": "string", "maxLength": 700000 },
+        "published": { "type": "boolean" },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "category",
+        "summary",
+        "body",
+        "imageUrl",
+        "published",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PortfolioDoc": {
+      "title": "PortfolioDoc",
+      "description": "Design portfolio or digital showcase item with visual thumbnail.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "body": { "type": "string", "maxLength": 40000 },
+        "imageUrl": { "type": "string", "maxLength": 700000 },
+        "published": { "type": "boolean" },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "category",
+        "summary",
+        "body",
+        "imageUrl",
+        "published",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VaultItemDoc": {
+      "title": "VaultItemDoc",
+      "description": "Private admin vault storage entry for documents, photos, and notes.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "kind": { "type": "string", "enum": ["document", "photo", "note", "other"], "maxLength": 24 },
+        "category": { "type": "string", "maxLength": 80 },
+        "fileName": { "type": "string", "maxLength": 180 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "sizeBytes": { "type": "number" },
+        "dataUrl": { "type": "string", "maxLength": 750000 },
+        "notes": { "type": "string", "maxLength": 10000 },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "kind",
+        "category",
+        "fileName",
+        "mimeType",
+        "sizeBytes",
+        "dataUrl",
+        "notes",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role registry keyed by Firebase Auth UID."
+    },
+    "/site_config/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfigDoc" },
+      "description": "Singleton site settings document (/site_config/main)."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/ArticleDoc" },
+      "description": "Published and draft articles managed via Admin CMS."
+    },
+    "/portfolio/{portfolioId}": {
+      "schema": { "$ref": "#/entities/PortfolioDoc" },
+      "description": "Published and draft portfolio works managed via Admin CMS."
+    },
+    "/vault_items/{itemId}": {
+      "schema": { "$ref": "#/entities/VaultItemDoc" },
+      "description": "Private admin vault documents, photos, and archive records."
+    }
+  }
+}

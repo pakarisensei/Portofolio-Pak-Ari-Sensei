@@ -1,0 +1,241 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. GLOBAL SAFETY NET
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. HARDENED PRIMITIVES
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'ariansyahimran@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // 3. VALIDATION BLUEPRINTS
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'role']) &&
+        data.keys().hasOnly(['uid', 'email', 'role']) &&
+        data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+        data.uid.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.uid == request.auth.uid &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.role is string && data.role == 'admin';
+    }
+
+    function isValidDigitalWorkItem(item) {
+      return item is map &&
+        item.keys().hasAll([
+          'id', 'categoryKey', 'categoryLabel', 'title',
+          'badge', 'description', 'url', 'ctaLabel', 'accent'
+        ]) &&
+        item.keys().hasOnly([
+          'id', 'categoryKey', 'categoryLabel', 'title',
+          'badge', 'description', 'url', 'ctaLabel', 'accent'
+        ]) &&
+        item.id is string && item.id.size() >= 1 && item.id.size() <= 128 &&
+        item.id.matches('^[a-zA-Z0-9_\\-]+$') &&
+        item.categoryKey is string && item.categoryKey in [
+          'game_pjok', 'manajemen_pjok', 'produk_lainnya',
+          'ruang_murid', 'karya_desain', 'perangkat_ajar'
+        ] &&
+        item.categoryLabel is string && item.categoryLabel.size() <= 80 &&
+        item.title is string && item.title.size() >= 1 && item.title.size() <= 160 &&
+        item.badge is string && item.badge.size() <= 60 &&
+        item.description is string && item.description.size() <= 600 &&
+        item.url is string && item.url.size() >= 8 && item.url.size() <= 500 &&
+        item.url.matches('^https?://.*') &&
+        item.ctaLabel is string && item.ctaLabel.size() <= 60 &&
+        item.accent is string && item.accent in ['sky', 'emerald', 'indigo', 'amber', 'rose'];
+    }
+
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll([
+          'fullName', 'degreeName', 'brandAlias', 'handle', 'subtitle',
+          'roleLine', 'bioShort', 'introBio', 'aboutBio', 'tagline',
+          'heroTransform', 'photos', 'socials', 'menuItems', 'adsense',
+          'rtdbConfig', 'authorUid', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'fullName', 'degreeName', 'brandAlias', 'handle', 'subtitle',
+          'roleLine', 'bioShort', 'introBio', 'aboutBio', 'tagline',
+          'heroTransform', 'photos', 'socials', 'menuItems', 'digitalWorks',
+          'adsense', 'rtdbConfig', 'authorUid', 'updatedAt'
+        ]) &&
+        data.fullName is string && data.fullName.size() <= 120 &&
+        data.degreeName is string && data.degreeName.size() <= 160 &&
+        data.brandAlias is string && data.brandAlias.size() <= 120 &&
+        data.handle is string && data.handle.size() <= 80 &&
+        data.subtitle is string && data.subtitle.size() <= 240 &&
+        data.roleLine is string && data.roleLine.size() <= 240 &&
+        data.bioShort is string && data.bioShort.size() <= 800 &&
+        data.introBio is string && data.introBio.size() <= 1500 &&
+        data.aboutBio is string && data.aboutBio.size() <= 3000 &&
+        data.tagline is string && data.tagline.size() <= 240 &&
+        data.heroTransform is map && data.heroTransform.size() <= 5 &&
+        data.photos is map && data.photos.size() <= 10 &&
+        data.socials is map && data.socials.size() <= 15 &&
+        data.menuItems is list && data.menuItems.size() <= 20 &&
+        (data.menuItems.size() == 0 || data.menuItems[0] is map) &&
+        (!('digitalWorks' in data) || (
+          data.digitalWorks is list &&
+          data.digitalWorks.size() <= 60 &&
+          (data.digitalWorks.size() == 0 || isValidDigitalWorkItem(data.digitalWorks[0]))
+        )) &&
+        data.adsense is map && data.adsense.size() <= 12 &&
+        data.rtdbConfig is map && data.rtdbConfig.size() <= 5 &&
+        data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
+        data.authorUid.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.authorUid == request.auth.uid &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidContentItem(data) {
+      return data.keys().hasAll([
+          'title', 'category', 'summary', 'body', 'imageUrl',
+          'published', 'authorUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'title', 'category', 'summary', 'body', 'imageUrl',
+          'published', 'authorUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 240 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 80 &&
+        data.summary is string && data.summary.size() <= 1000 &&
+        data.body is string && data.body.size() <= 40000 &&
+        data.imageUrl is string && data.imageUrl.size() <= 700000 &&
+        data.published is bool &&
+        data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
+        data.authorUid.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.authorUid == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidVaultItem(data) {
+      return data.keys().hasAll([
+          'title', 'kind', 'category', 'fileName', 'mimeType',
+          'sizeBytes', 'dataUrl', 'notes', 'authorUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'title', 'kind', 'category', 'fileName', 'mimeType',
+          'sizeBytes', 'dataUrl', 'notes', 'authorUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.kind is string && data.kind in ['document', 'photo', 'note', 'other'] &&
+        data.category is string && data.category.size() <= 80 &&
+        data.fileName is string && data.fileName.size() <= 180 &&
+        data.mimeType is string && data.mimeType.size() <= 120 &&
+        data.sizeBytes is number && data.sizeBytes >= 0 && data.sizeBytes <= 10485760 &&
+        data.dataUrl is string && data.dataUrl.size() <= 750000 &&
+        data.notes is string && data.notes.size() <= 10000 &&
+        data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
+        data.authorUid.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.authorUid == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // 4. COLLECTION RULES
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isSignedIn() && (request.auth.uid == adminId || isAdmin());
+      allow list: if false;
+      allow create: if isValidId(adminId) && isBootstrappedAdmin() && request.auth.uid == adminId && isValidAdminUser(incoming());
+      allow update: if isValidId(adminId) && isValidAdminUser(incoming()) && isBootstrappedAdmin() &&
+        incoming().uid == existing().uid &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email', 'role']);
+      allow delete: if isValidId(adminId) && isBootstrappedAdmin();
+    }
+
+    match /site_config/{configId} {
+      allow get: if isValidId(configId) && configId == 'main';
+      allow list: if false;
+      allow create: if isValidId(configId) && configId == 'main' && isValidSiteConfig(incoming()) && isAdmin() &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(configId) && configId == 'main' && isValidSiteConfig(incoming()) && isAdmin() &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'fullName', 'degreeName', 'brandAlias', 'handle', 'subtitle',
+          'roleLine', 'bioShort', 'introBio', 'aboutBio', 'tagline',
+          'heroTransform', 'photos', 'socials', 'menuItems', 'digitalWorks',
+          'adsense', 'rtdbConfig', 'authorUid', 'updatedAt'
+        ]);
+      allow delete: if isValidId(configId) && isAdmin();
+    }
+
+    match /articles/{articleId} {
+      allow get: if isValidId(articleId) && (resource.data.published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isValidId(articleId) && isValidContentItem(incoming()) && isAdmin() &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(articleId) && isValidContentItem(incoming()) && isAdmin() &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'summary', 'body', 'imageUrl', 'published', 'updatedAt'
+        ]);
+      allow delete: if isValidId(articleId) && isAdmin();
+    }
+
+    match /portfolio/{portfolioId} {
+      allow get: if isValidId(portfolioId) && (resource.data.published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isValidId(portfolioId) && isValidContentItem(incoming()) && isAdmin() &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(portfolioId) && isValidContentItem(incoming()) && isAdmin() &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'summary', 'body', 'imageUrl', 'published', 'updatedAt'
+        ]);
+      allow delete: if isValidId(portfolioId) && isAdmin();
+    }
+
+    match /vault_items/{itemId} {
+      allow get: if isValidId(itemId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(itemId) && isValidVaultItem(incoming()) && isAdmin() &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(itemId) && isValidVaultItem(incoming()) && isAdmin() &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'kind', 'category', 'fileName', 'mimeType',
+          'sizeBytes', 'dataUrl', 'notes', 'updatedAt'
+        ]);
+      allow delete: if isValidId(itemId) && isAdmin();
+    }
+  }
+}
