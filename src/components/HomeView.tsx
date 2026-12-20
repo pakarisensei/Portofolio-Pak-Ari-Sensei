@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   ActiveNeonColor,
+  FONT_PRESET_OPTIONS,
+  FontPresetId,
   HERO_STAGE_REFERENCE,
   NeonThemeMode,
   PageName,
@@ -16,8 +18,10 @@ interface HomeViewProps {
   siteSettings: SiteSettings;
   theme: 'dark' | 'light';
   neonTheme: NeonThemeMode;
+  fontPreset: FontPresetId;
   onToggleTheme: () => void;
   onToggleNeonTheme: (color: ActiveNeonColor) => void;
+  onSelectFontPreset: (preset: FontPresetId) => void;
   onNavigatePage: (page: PageName) => void;
   onJump: (target: PageName | 'contact') => void;
   onOpenAdmin: (initialTab?: string) => void;
@@ -29,13 +33,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
   siteSettings,
   theme,
   neonTheme,
+  fontPreset,
   onToggleTheme,
   onToggleNeonTheme,
+  onSelectFontPreset,
   onNavigatePage,
   onJump,
   onOpenAdmin,
 }) => {
   const [sliderLevel, setSliderLevel] = useState(72);
+  const [fontPickerOpen, setFontPickerOpen] = useState(false);
+  const fontPickerRef = useRef<HTMLDivElement | null>(null);
   const heroMainRef = useRef<HTMLElement | null>(null);
   const topCardRef = useRef<HTMLElement | null>(null);
   const pillRef = useRef<HTMLDivElement | null>(null);
@@ -91,6 +99,26 @@ export const HomeView: React.FC<HomeViewProps> = ({
       window.removeEventListener('resize', measure);
     };
   }, [siteSettings.bioShort, siteSettings.fullName, siteSettings.subtitle]);
+
+  useEffect(() => {
+    if (!fontPickerOpen) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (fontPickerRef.current && !fontPickerRef.current.contains(e.target as Node)) {
+        setFontPickerOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setFontPickerOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [fontPickerOpen]);
 
   const displayName = (siteSettings.fullName || 'PAK ARI SENSEI').trim().toUpperCase();
   const igUrl = normalizeLink(siteSettings.socials?.instagram) || 'https://instagram.com/arhykbs';
@@ -341,15 +369,26 @@ export const HomeView: React.FC<HomeViewProps> = ({
             transition={{ duration: 0.5, delay: 0.05, ease: EASE_OUT_EXPO }}
             className="flex flex-col justify-between items-center gap-2.5 sm:gap-4 relative z-30"
           >
-            <div className="flex items-center gap-1 sm:gap-2">
+            <div className="flex items-center gap-1 sm:gap-2 relative" ref={fontPickerRef}>
               {/* Main Vertical Story Dock */}
               <div className="dock-shell w-9 sm:w-[54px] py-2 sm:py-3 rounded-full flex flex-col items-center gap-1 sm:gap-2">
                 <button
                   type="button"
-                  onClick={() => onJump('about')}
-                  title="Tentang Saya"
-                  aria-label="Tentang Saya"
-                  className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl hover:bg-sky-500/20 flex items-center justify-center font-bold text-xs sm:text-sm transition"
+                  id="fontSwitcherBtn"
+                  onClick={() => setFontPickerOpen((prev) => !prev)}
+                  title="Pilih Model Tulisan (Font)"
+                  aria-label="Pilih Model Tulisan"
+                  aria-expanded={fontPickerOpen}
+                  aria-controls="fontPickerPopover"
+                  className={`w-7 h-7 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center font-bold text-xs sm:text-sm transition cursor-pointer ${
+                    fontPickerOpen
+                      ? 'bg-sky-500/25 text-sky-400 ring-1 ring-sky-400/50'
+                      : 'hover:bg-sky-500/20'
+                  }`}
+                  style={{
+                    fontFamily:
+                      FONT_PRESET_OPTIONS.find((f) => f.id === fontPreset)?.previewFont,
+                  }}
                 >
                   Aa
                 </button>
@@ -461,6 +500,81 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   ></div>
                 </button>
               </div>
+
+              {fontPickerOpen && (
+                <div
+                  id="fontPickerPopover"
+                  role="menu"
+                  aria-label="Pilihan Model Tulisan"
+                  className="absolute left-11 sm:left-16 top-0 z-[90] w-56 rounded-2xl p-2 shadow-2xl border backdrop-blur-xl"
+                  style={{
+                    borderColor: 'var(--border-strong)',
+                    background: 'var(--modal-bg)',
+                  }}
+                >
+                  <div
+                    className="px-2.5 pt-1 pb-1.5 text-[10px] font-extrabold tracking-[0.14em] uppercase"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    Pilih Model Tulisan
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    {FONT_PRESET_OPTIONS.map((option) => {
+                      const isSelected = fontPreset === option.id;
+                      return (
+                        <button
+                          key={option.id}
+                          type="button"
+                          role="menuitemradio"
+                          aria-checked={isSelected}
+                          data-font-option={option.id}
+                          onClick={() => {
+                            onSelectFontPreset(option.id);
+                            setFontPickerOpen(false);
+                          }}
+                          className={`w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2 text-left transition cursor-pointer ${
+                            isSelected
+                              ? 'bg-sky-500/20 border border-sky-400/45'
+                              : 'border border-transparent hover:bg-sky-500/10'
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <div
+                              className="text-xs font-bold leading-tight truncate"
+                              style={{
+                                fontFamily: option.previewFont,
+                                color: 'var(--text-main)',
+                              }}
+                            >
+                              {option.label}
+                            </div>
+                            <div
+                              className="text-[10px] leading-tight mt-0.5 truncate"
+                              style={{ color: 'var(--text-muted)' }}
+                            >
+                              {option.desc}
+                            </div>
+                          </div>
+                          <span
+                            className="text-sm font-bold shrink-0 w-7 h-7 rounded-lg flex items-center justify-center"
+                            style={{
+                              fontFamily: option.previewFont,
+                              background: isSelected
+                                ? 'var(--accent-neon-soft)'
+                                : 'transparent',
+                              color: isSelected
+                                ? 'var(--accent-neon)'
+                                : 'var(--text-sub)',
+                            }}
+                          >
+                            Aa
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Fingerprint Button (Akses CMS Admin) */}

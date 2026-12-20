@@ -1614,3 +1614,48 @@ export function formatFirebaseAuthError(err: unknown, currentHost?: string): str
       return err instanceof Error ? err.message : 'Gagal masuk ke akun Google Admin.';
   }
 }
+
+export type FontPresetId = 'modern' | 'friendly' | 'editorial' | 'minimal';
+
+export interface FontPresetOption {
+  id: FontPresetId;
+  label: string;
+  desc: string;
+  previewFont: string;
+}
+
+export const FONT_PRESET_OPTIONS: FontPresetOption[] = [
+  {
+    id: 'modern',
+    label: 'Modern',
+    desc: 'Inter & Anton · Tajam',
+    previewFont: "'Inter', system-ui, sans-serif",
+  },
+  {
+    id: 'friendly',
+    label: 'Ramah',
+    desc: 'Poppins · Edukatif',
+    previewFont: "'Poppins', system-ui, sans-serif",
+  },
+  {
+    id: 'editorial',
+    label: 'Editorial',
+    desc: 'Fraunces & Nunito',
+    previewFont: "'Fraunces', Georgia, serif",
+  },
+  {
+    id: 'minimal',
+    label: 'Minimalis',
+    desc: 'DM Sans · Bersih',
+    previewFont: "'DM Sans', system-ui, sans-serif",
+  },
+];
+
+const VALID_FONT_PRESETS: ReadonlySet<string> = new Set(
+  FONT_PRESET_OPTIONS.map((f) => f.id)
+);
+
+export function isValidFontPreset(value: unknown): value is FontPresetId {
+  return typeof value === 'string' && VALID_FONT_PRESETS.has(value);
+}
+

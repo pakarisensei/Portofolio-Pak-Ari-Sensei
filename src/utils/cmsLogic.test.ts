@@ -9,6 +9,7 @@ import {
   DEFAULT_VAULT_ITEMS,
   DIGITAL_WORKS_CATALOG,
   DIGITAL_WORK_CATEGORIES,
+  FONT_PRESET_OPTIONS,
   HERO_STAGE_REFERENCE,
   HERO_TRANSFORM_BOUNDS,
   MAX_DIGITAL_WORKS,
@@ -30,6 +31,7 @@ import {
   getLinkHostLabel,
   getPrimaryContactLink,
   isEmbedBlockedHost,
+  isValidFontPreset,
   isValidNeonTheme,
   moveDigitalWorkItem,
   moveMenuItem,
@@ -499,3 +501,14 @@ test('Firebase Auth helpers classify redirect-fallback errors and format Indones
   const closedMsg = formatFirebaseAuthError({ code: 'auth/popup-closed-by-user' });
   assert.match(closedMsg, /Login via Halaman Google/);
 });
+
+test('FONT_PRESET_OPTIONS and isValidFontPreset validate curated Aa font styles', () => {
+  assert.equal(FONT_PRESET_OPTIONS.length, 4);
+  for (const preset of FONT_PRESET_OPTIONS) {
+    assert.equal(isValidFontPreset(preset.id), true);
+    assert.ok(preset.label.length > 0 && preset.previewFont.length > 0);
+  }
+  assert.equal(isValidFontPreset('comic-sans'), false);
+  assert.equal(isValidFontPreset(null), false);
+});
+

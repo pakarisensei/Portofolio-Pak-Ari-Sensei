@@ -107,6 +107,61 @@
   --accent-bar-grad: linear-gradient(180deg, rgba(14, 165, 233, 0.85), rgba(56, 189, 248, 0.45));
 }
 
+:root {
+  --font-body: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-ui: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-display: 'Anton', Impact, sans-serif;
+  --font-display-weight: 400;
+  --font-display-tracking: 0.04em;
+  --body-tracking: 0.005em;
+  --body-word-spacing: 0.03em;
+  --ui-tracking: 0.01em;
+}
+
+[data-font="modern"] {
+  --font-body: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-ui: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-display: 'Anton', Impact, sans-serif;
+  --font-display-weight: 400;
+  --font-display-tracking: 0.04em;
+  --body-tracking: 0.005em;
+  --body-word-spacing: 0.03em;
+  --ui-tracking: 0.01em;
+}
+
+[data-font="friendly"] {
+  --font-body: 'Poppins', 'Inter', system-ui, sans-serif;
+  --font-ui: 'Poppins', 'Inter', system-ui, sans-serif;
+  --font-display: 'Poppins', system-ui, sans-serif;
+  --font-display-weight: 800;
+  --font-display-tracking: -0.015em;
+  --body-tracking: 0.005em;
+  --body-word-spacing: 0.02em;
+  --ui-tracking: 0.01em;
+}
+
+[data-font="editorial"] {
+  --font-body: 'Nunito Sans', 'Inter', system-ui, sans-serif;
+  --font-ui: 'Nunito Sans', 'Inter', system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-display-weight: 800;
+  --font-display-tracking: -0.01em;
+  --body-tracking: 0.008em;
+  --body-word-spacing: 0.03em;
+  --ui-tracking: 0.015em;
+}
+
+[data-font="minimal"] {
+  --font-body: 'DM Sans', 'Inter', system-ui, sans-serif;
+  --font-ui: 'DM Sans', 'Inter', system-ui, sans-serif;
+  --font-display: 'DM Sans', system-ui, sans-serif;
+  --font-display-weight: 800;
+  --font-display-tracking: -0.02em;
+  --body-tracking: 0.005em;
+  --body-word-spacing: 0.025em;
+  --ui-tracking: 0.01em;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -116,8 +171,10 @@ html {
 body {
   margin: 0;
   color: var(--text-main);
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.011em;
+  font-family: var(--font-body);
+  letter-spacing: var(--body-tracking);
+  word-spacing: var(--body-word-spacing);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-image: var(--page-bg);
@@ -131,8 +188,8 @@ body {
 }
 
 .font-grotesk {
-  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
-  letter-spacing: -0.025em;
+  font-family: var(--font-ui);
+  letter-spacing: var(--ui-tracking);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -181,9 +238,44 @@ footer {
 }
 
 .font-display {
-  font-family: 'Anton', Impact, sans-serif;
-  letter-spacing: 1.8px;
-  font-weight: 400;
+  font-family: var(--font-display);
+  letter-spacing: var(--font-display-tracking);
+  font-weight: var(--font-display-weight);
+}
+
+/* Keep non-condensed headline fonts crisp without horizontal truncation */
+[data-font="friendly"] #homeHeadline,
+[data-font="editorial"] #homeHeadline,
+[data-font="minimal"] #homeHeadline {
+  font-size: clamp(11.5px, 3.05vw, 14px);
+}
+@media (min-width: 640px) {
+  [data-font="friendly"] #homeHeadline,
+  [data-font="editorial"] #homeHeadline,
+  [data-font="minimal"] #homeHeadline {
+    font-size: 18px;
+  }
+}
+@media (min-width: 768px) {
+  [data-font="friendly"] #homeHeadline,
+  [data-font="editorial"] #homeHeadline,
+  [data-font="minimal"] #homeHeadline {
+    font-size: 22px;
+  }
+}
+@media (min-width: 1024px) {
+  [data-font="friendly"] #homeHeadline,
+  [data-font="editorial"] #homeHeadline,
+  [data-font="minimal"] #homeHeadline {
+    font-size: 38px;
+  }
+}
+@media (min-width: 1280px) {
+  [data-font="friendly"] #homeHeadline,
+  [data-font="editorial"] #homeHeadline,
+  [data-font="minimal"] #homeHeadline {
+    font-size: 44px;
+  }
 }
 
 .headline-metallic {

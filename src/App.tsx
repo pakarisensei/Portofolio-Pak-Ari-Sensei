@@ -40,6 +40,8 @@ import {
   DEFAULT_RTDB_CONFIG,
   DEFAULT_SITE_SETTINGS,
   DEFAULT_VAULT_ITEMS,
+  FONT_PRESET_OPTIONS,
+  FontPresetId,
   MenuItemConfig,
   NEON_THEME_OPTIONS,
   NeonThemeMode,
@@ -53,6 +55,7 @@ import {
   getDigitalWorks,
   getEnabledMenuItems,
   getLinkHostLabel,
+  isValidFontPreset,
   isValidNeonTheme,
   normalizeLink,
   removeContentItem,
@@ -81,6 +84,7 @@ const STORAGE_KEYS = {
   VAULT: 'ari_sensei_vault_v1',
   THEME: 'ari_sensei_theme_v1',
   NEON_THEME: 'ari_sensei_neon_theme_v1',
+  FONT_PRESET: 'ari_sensei_font_preset_v1',
 };
 
 const VALID_PAGES: PageName[] = [
@@ -111,6 +115,15 @@ export default function App() {
       return isValidNeonTheme(saved) ? saved : 'default';
     } catch {
       return 'default';
+    }
+  });
+
+  const [fontPreset, setFontPreset] = useState<FontPresetId>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.FONT_PRESET);
+      return isValidFontPreset(saved) ? saved : 'modern';
+    } catch {
+      return 'modern';
     }
   });
 
@@ -232,6 +245,15 @@ export default function App() {
       // Ignore storage error
     }
   }, [neonTheme]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-font', fontPreset);
+    try {
+      localStorage.setItem(STORAGE_KEYS.FONT_PRESET, fontPreset);
+    } catch {
+      // Ignore storage error
+    }
+  }, [fontPreset]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -676,6 +698,14 @@ export default function App() {
       showToast('Lampu Neon Dimatikan (Warna Standar)');
     } else {
       showToast(`${NEON_THEME_OPTIONS[next].label} Aktif`);
+    }
+  };
+
+  const handleSelectFontPreset = (next: FontPresetId) => {
+    setFontPreset(next);
+    const meta = FONT_PRESET_OPTIONS.find((item) => item.id === next);
+    if (meta) {
+      showToast(`Model tulisan: ${meta.label} (${meta.desc})`);
     }
   };
 
@@ -1305,8 +1335,10 @@ export default function App() {
             siteSettings={siteSettings}
             theme={theme}
             neonTheme={neonTheme}
+            fontPreset={fontPreset}
             onToggleTheme={handleToggleTheme}
             onToggleNeonTheme={handleToggleNeonTheme}
+            onSelectFontPreset={handleSelectFontPreset}
             onNavigatePage={handleNavigatePage}
             onJump={handleJump}
             onOpenAdmin={handleOpenAdmin}
