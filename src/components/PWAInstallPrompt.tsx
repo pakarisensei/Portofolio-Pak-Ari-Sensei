@@ -11,20 +11,50 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   onInstalled,
   compact = false,
 }) => {
-  const { isInstallable, isInstalled, isIOS, swReady, install } = usePWAInstall();
+  const {
+    isInstallable,
+    isInstalled,
+    isIOS,
+    isInIframe,
+    isInAppBrowser,
+    swReady,
+    install,
+  } = usePWAInstall();
   const [showGuideModal, setShowGuideModal] = useState(false);
+  const [copiedUrl, setCopiedUrl] = useState(false);
+  const [installing, setInstalling] = useState(false);
 
   if (isInstalled) {
     return null;
   }
 
+  const currentUrl =
+    typeof window !== 'undefined' ? window.location.href : 'https://portofolio-pak-ari-sensei.vercel.app/';
+
+  const handleCopyUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(currentUrl);
+      setCopiedUrl(true);
+      onInstalled?.('Link aplikasi berhasil disalin!');
+      setTimeout(() => setCopiedUrl(false), 2200);
+    } catch {
+      onInstalled?.('Salin URL dari kolom alamat browser.');
+    }
+  };
+
   const handleClick = async () => {
     if (isInstallable) {
-      const accepted = await install();
-      if (accepted && onInstalled) {
-        onInstalled('Aplikasi ARI SENSEI berhasil diinstall!');
+      setInstalling(true);
+      const result = await install();
+      setInstalling(false);
+      if (result === 'accepted') {
+        onInstalled?.('Aplikasi ARI SENSEI berhasil diinstall!');
+        return;
       }
-      return;
+      if (result === 'dismissed') {
+        onInstalled?.('Pemasangan dibatalkan. Anda dapat mencoba lagi lewat menu browser.');
+        return;
+      }
     }
     setShowGuideModal(true);
   };
@@ -35,14 +65,35 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         type="button"
         id={compact ? 'pwaInstallBtnMobile' : 'pwaInstallBtn'}
         onClick={handleClick}
-        title="Install Aplikasi ARI SENSEI (PWA)"
+        disabled={installing}
+        aria-label="Install Aplikasi ARI SENSEI"
+        data-install-ready={isInstallable ? 'true' : 'false'}
+        title={
+          isInstallable
+            ? 'Klik untuk langsung install aplikasi ARI SENSEI'
+            : 'Install Aplikasi ARI SENSEI (PWA)'
+        }
         className={
           compact
-            ? 'w-full text-left px-4 py-2.5 rounded-xl text-xs font-bold tracking-wider text-sky-400 bg-sky-500/10 border border-sky-400/30 flex items-center justify-between cursor-pointer hover:bg-sky-500/20'
-            : 'px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-full text-[10px] lg:text-[11px] font-bold tracking-wider lg:tracking-widest bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-300 transition flex items-center gap-1 lg:gap-1.5 cursor-pointer whitespace-nowrap'
+            ? `w-full text-left px-4 py-2.5 rounded-xl text-xs font-bold tracking-wider flex items-center justify-between cursor-pointer transition ${
+                isInstallable
+                  ? 'text-slate-950 bg-sky-400 hover:bg-sky-300 border border-sky-300 shadow-lg shadow-sky-500/20'
+                  : 'text-sky-400 bg-sky-500/10 border border-sky-400/30 hover:bg-sky-500/20'
+              }`
+            : `px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-full text-[10px] lg:text-[11px] font-bold tracking-wider lg:tracking-widest border transition flex items-center gap-1 lg:gap-1.5 cursor-pointer whitespace-nowrap ${
+                isInstallable
+                  ? 'bg-sky-400 hover:bg-sky-300 border-sky-300 text-slate-950 shadow-md shadow-sky-500/25'
+                  : 'bg-sky-500/15 hover:bg-sky-500/25 border-sky-400/35 text-sky-300'
+              }`
         }
       >
         <span className="flex items-center gap-1.5">
+          {isInstallable && (
+            <span
+              className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse shrink-0"
+              aria-hidden="true"
+            />
+          )}
           <svg
             className="w-3.5 h-3.5 shrink-0"
             fill="none"
@@ -57,8 +108,14 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             />
           </svg>
           <span>
-            {compact ? (
-              'INSTALL APLIKASI (PWA)'
+            {installing ? (
+              'MEMASANG...'
+            ) : compact ? (
+              isInstallable ? (
+                'INSTALL SEKARANG (PWA)'
+              ) : (
+                'INSTALL APLIKASI (PWA)'
+              )
             ) : (
               <>
                 INSTALL<span className="hidden lg:inline"> APP</span>
@@ -66,7 +123,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             )}
           </span>
         </span>
-        {compact && <span className="text-[10px] opacity-80">↗</span>}
+        {compact && <span className="text-[10px] opacity-80">{isInstallable ? '↓' : '↗'}</span>}
       </button>
 
       {showGuideModal &&
@@ -109,32 +166,78 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 </button>
               </div>
 
-              <div className="mb-4 px-3.5 py-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 flex items-center justify-between text-xs">
-                <span className="font-semibold text-emerald-400 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  {swReady
-                    ? 'Service Worker & Manifest Aktif'
-                    : 'PWA Manifest Siap Diinstall'}
-                </span>
-                <span className="text-[10px] uppercase tracking-wider opacity-75">
-                  Offline Ready
-                </span>
-              </div>
+              {isInIframe ? (
+                <div className="mb-4 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/35 text-xs leading-relaxed">
+                  <div className="font-bold text-amber-300 mb-1">
+                    Dialog install diblokir di dalam pratinjau
+                  </div>
+                  <p className="opacity-90 mb-3">
+                    Browser tidak mengizinkan pemasangan aplikasi langsung dari dalam bingkai
+                    pratinjau (iframe). Buka aplikasi di tab baru untuk memunculkan tombol install
+                    asli.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <a
+                      href={currentUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 min-w-[140px] text-center py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold tracking-wider transition"
+                    >
+                      BUKA DI TAB BARU ↗
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyUrl}
+                      className="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 font-bold tracking-wider transition cursor-pointer"
+                    >
+                      {copiedUrl ? 'TERSALIN ✓' : 'SALIN LINK'}
+                    </button>
+                  </div>
+                </div>
+              ) : isInAppBrowser ? (
+                <div className="mb-4 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/35 text-xs leading-relaxed">
+                  <div className="font-bold text-amber-300 mb-1">
+                    Dibuka dari browser dalam aplikasi (in-app)
+                  </div>
+                  <p className="opacity-90 mb-3">
+                    Browser internal seperti WhatsApp/Instagram/TikTok tidak mendukung install PWA.
+                    Salin link lalu buka langsung di Google Chrome atau Safari.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleCopyUrl}
+                    className="w-full py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold tracking-wider transition cursor-pointer"
+                  >
+                    {copiedUrl ? 'LINK TERSALIN ✓' : 'SALIN LINK APLIKASI'}
+                  </button>
+                </div>
+              ) : (
+                <div className="mb-4 px-3.5 py-2.5 rounded-2xl bg-sky-500/10 border border-sky-400/30 flex items-center justify-between text-xs gap-2">
+                  <span className="font-semibold text-sky-300 flex items-center gap-2">
+                    <span
+                      className={`w-2 h-2 rounded-full shrink-0 ${
+                        swReady ? 'bg-emerald-400' : 'bg-sky-400 animate-pulse'
+                      }`}
+                    />
+                    {swReady
+                      ? 'Aplikasi siap dipasang lewat menu browser'
+                      : 'Menunggu browser mengaktifkan dialog install'}
+                  </span>
+                </div>
+              )}
 
               {isIOS ? (
                 <div className="space-y-3 text-xs leading-relaxed">
                   <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10">
                     <div className="font-bold text-sky-400 mb-1">
-                      📱 Cara Install di iPhone / iPad (Safari)
+                      iPhone / iPad (Safari)
                     </div>
                     <ol className="list-decimal list-inside space-y-1 opacity-90">
                       <li>
-                        Ketuk tombol <strong>Share (Bagikan)</strong> di bilah
-                        bawah/atas Safari.
+                        Ketuk tombol <strong>Share (Bagikan)</strong> di bilah Safari.
                       </li>
                       <li>
-                        Gulir ke bawah lalu pilih{' '}
-                        <strong>Add to Home Screen (Tambah ke Layar Utama)</strong>.
+                        Pilih <strong>Add to Home Screen (Tambah ke Layar Utama)</strong>.
                       </li>
                       <li>
                         Ketuk <strong>Add (Tambah)</strong> di pojok kanan atas.
@@ -146,44 +249,40 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 <div className="space-y-3 text-xs leading-relaxed">
                   <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10">
                     <div className="font-bold text-sky-400 mb-1">
-                      💻 Desktop (Chrome / Edge / Brave)
+                      Desktop (Chrome / Edge / Brave)
                     </div>
                     <p className="opacity-85">
-                      Klik ikon <strong>Install Ari Sensei (⊕ / komputer)</strong>{' '}
-                      di sisi kanan kolom alamat URL browser, atau buka menu{' '}
-                      <strong>
-                        ⋮ → Simpan dan Bagikan → Instal halaman sebagai aplikasi
-                      </strong>
-                      .
+                      Klik ikon <strong>Install (⊕ / komputer)</strong> di kanan kolom alamat URL,
+                      atau menu <strong>⋮ → Simpan dan Bagikan → Instal sebagai aplikasi</strong>.
                     </p>
                   </div>
                   <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10">
                     <div className="font-bold text-sky-400 mb-1">
-                      🤖 Android (Google Chrome)
+                      Android (Google Chrome)
                     </div>
                     <p className="opacity-85">
-                      Ketuk menu <strong>⋮ (tiga titik)</strong> di pojok kanan
-                      atas Chrome, lalu pilih{' '}
-                      <strong>Tambahkan ke Layar utama / Instal aplikasi</strong>.
-                    </p>
-                  </div>
-                  <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10">
-                    <div className="font-bold text-sky-400 mb-1">
-                      🍎 iPhone / iPad (Safari)
-                    </div>
-                    <p className="opacity-85">
-                      Ketuk tombol <strong>Share</strong> di Safari lalu pilih{' '}
-                      <strong>Add to Home Screen</strong>.
+                      Ketuk menu <strong>⋮</strong> di kanan atas Chrome, lalu pilih{' '}
+                      <strong>Instal aplikasi</strong> / <strong>Tambahkan ke Layar utama</strong>.
                     </p>
                   </div>
                 </div>
+              )}
+
+              {!isInIframe && !isInAppBrowser && (
+                <button
+                  type="button"
+                  onClick={handleCopyUrl}
+                  className="mt-3 w-full py-2 rounded-xl bg-white/10 hover:bg-white/15 font-bold text-[11px] tracking-wider transition cursor-pointer"
+                >
+                  {copiedUrl ? 'LINK TERSALIN ✓' : 'SALIN LINK UNTUK CHROME / SAFARI'}
+                </button>
               )}
 
               <button
                 type="button"
                 id="confirmClosePwaGuideBtn"
                 onClick={() => setShowGuideModal(false)}
-                className="mt-5 w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs tracking-wider cursor-pointer"
+                className="mt-2.5 w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs tracking-wider cursor-pointer"
               >
                 MENGERTI & TUTUP
               </button>

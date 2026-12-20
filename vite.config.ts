@@ -27,9 +27,13 @@ export default defineConfig(() => {
           short_name: 'Ari Sensei',
           description:
             'Personal Digital Ecosystem & Portfolio CMS untuk Pak Ari Sensei (Ariansyah Imran, S.Pd., Gr.) — Guru PJOK, Content Creator, Graphic Designer, dan Digital Educator.',
+          lang: 'id',
+          dir: 'ltr',
           theme_color: '#071018',
           background_color: '#071018',
           display: 'standalone',
+          orientation: 'any',
+          categories: ['education', 'productivity', 'design'],
           start_url: './',
           scope: './',
           icons: [
