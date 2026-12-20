@@ -366,6 +366,7 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
     return () => {
       if (sliderCommitTimerRef.current) {
         window.clearTimeout(sliderCommitTimerRef.current);
+        sliderCommitTimerRef.current = null;
       }
     };
   }, []);
@@ -1221,15 +1222,6 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
       isDraggingHeroRef.current = false;
     }
   };
-
-  useEffect(() => {
-    return () => {
-      if (sliderCommitTimerRef.current) {
-        window.clearTimeout(sliderCommitTimerRef.current);
-        sliderCommitTimerRef.current = null;
-      }
-    };
-  }, []);
 
   const processHeroImage = (img: HTMLImageElement, removeBg: boolean, threshold: number) => {
     const resultUrl = removeBg
