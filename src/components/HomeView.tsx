@@ -134,7 +134,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const heroTransform = clampHeroTransform(
     siteSettings.heroTransform?.scale,
     siteSettings.heroTransform?.offsetY,
-    siteSettings.heroTransform?.offsetX
+    siteSettings.heroTransform?.offsetX,
+    siteSettings.heroTransform?.locked
   );
   const stageLayout = computeHeroStageLayout(heroMetrics, heroTransform);
 
@@ -183,7 +184,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <main
         id="home"
         ref={heroMainRef}
-        className="hero-outer rounded-[32px] sm:rounded-[48px] p-2.5 sm:p-6 lg:p-8"
+        className="hero-outer rounded-[32px] sm:rounded-[40px] lg:rounded-[48px] p-2.5 sm:p-4 lg:p-8"
       >
         {/* BAGIAN 1: KARTU HEADER ATAS (NOTCH PORTOFOLIO + AVATAR + JUDUL BESAR) */}
         <motion.section
@@ -192,7 +193,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
-          className="top-solid-card rounded-[26px] sm:rounded-[38px] p-3 sm:p-7 relative z-10 min-h-[195px] sm:min-h-[285px] flex flex-col justify-between"
+          className="top-solid-card rounded-[26px] sm:rounded-[32px] lg:rounded-[38px] p-3 sm:p-5 lg:p-7 relative z-10 min-h-[195px] sm:min-h-[245px] lg:min-h-[285px] flex flex-col justify-between"
         >
           {/* Top Notch Row */}
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 mb-2.5 sm:mb-4">
@@ -335,12 +336,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 transform: stageLayout.imgTransform,
                 transformOrigin: 'bottom center',
                 maskImage:
-                  stageLayout.stageScale < 0.55
-                    ? 'linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%)'
+                  stageLayout.stageScale < 0.7
+                    ? 'linear-gradient(to bottom, #000 0%, #000 89%, rgba(0, 0, 0, 0.78) 93%, rgba(0, 0, 0, 0.34) 97%, transparent 100%)'
                     : undefined,
                 WebkitMaskImage:
-                  stageLayout.stageScale < 0.55
-                    ? 'linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%)'
+                  stageLayout.stageScale < 0.7
+                    ? 'linear-gradient(to bottom, #000 0%, #000 89%, rgba(0, 0, 0, 0.78) 93%, rgba(0, 0, 0, 0.34) 97%, transparent 100%)'
                     : undefined,
               }}
             />
@@ -360,18 +361,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
 
         {/* BAGIAN 2: AREA TENGAH & BAWAH (DOCK KIRI + WIDGET iOS + KARTU MENYATU + GALERI KANAN) */}
-        <div className="relative z-20 mt-3 sm:mt-5 grid grid-cols-[38px_1fr_42px] sm:grid-cols-[84px_1fr_74px] gap-2 sm:gap-5 items-stretch">
+        <div className="relative z-20 mt-3 sm:mt-4 lg:mt-5 grid grid-cols-[36px_minmax(0,1fr)] sm:grid-cols-[44px_minmax(0,1fr)] lg:grid-cols-[68px_minmax(0,1fr)] xl:grid-cols-[74px_minmax(0,1fr)] gap-2 sm:gap-2.5 lg:gap-4 items-stretch">
           {/* KIRI: DOCK VERTIKAL + SLIDER TRANSLUCENT + FINGERPRINT */}
           <motion.aside
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.5, delay: 0.05, ease: EASE_OUT_EXPO }}
-            className="flex flex-col justify-between items-center gap-2.5 sm:gap-4 relative z-30"
+            className="flex flex-col justify-between items-center gap-2.5 sm:gap-3 lg:gap-4 relative z-30"
           >
-            <div className="flex items-center gap-1 sm:gap-2 relative" ref={fontPickerRef}>
+            <div className="flex items-center gap-1 lg:gap-1.5 relative" ref={fontPickerRef}>
               {/* Main Vertical Story Dock */}
-              <div className="dock-shell w-9 sm:w-[54px] py-2 sm:py-3 rounded-full flex flex-col items-center gap-1 sm:gap-2">
+              <div className="dock-shell w-9 sm:w-10 lg:w-12 py-2 sm:py-2.5 lg:py-3 rounded-full flex flex-col items-center gap-1 sm:gap-1.5 lg:gap-2">
                 <button
                   type="button"
                   id="fontSwitcherBtn"
@@ -485,7 +486,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
 
               {/* Aksen Slider Vertikal Interaktif seperti di Referensi Gambar 2 */}
-              <div className="hidden sm:flex flex-col items-center gap-1.5">
+              <div className="hidden lg:flex flex-col items-center gap-1.5">
                 <span className="text-[9px] font-bold opacity-70">{sliderLevel}%</span>
                 <button
                   type="button"
@@ -583,10 +584,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
               onClick={() => onOpenAdmin('overview')}
               title="Login CMS Admin"
               aria-label="Login CMS Admin"
-              className="dock-shell w-9 h-9 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center hover:border-sky-400 transition"
+              className="dock-shell w-9 h-9 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-xl lg:rounded-2xl flex items-center justify-center hover:border-sky-400 transition"
             >
               <svg
-                className="w-4 h-4 sm:w-6 sm:h-6"
+                className="w-4 h-4 sm:w-5 sm:h-5 lg:w-[22px] lg:h-[22px]"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -606,16 +607,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </button>
           </motion.aside>
 
-          {/* TENGAH: WIDGET iOS + KARTU MENYATU PENULIS & INTRODUCE MY SELF + PHOTO STACK */}
-          <div className="flex flex-col justify-between gap-3 sm:gap-5">
-            {/* BARIS TENGAH KANAN: STATUS BAR + iOS SELECT BAR + CONTROL CENTER 2x2 (PERSIS GAMBAR 2) */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, delay: 0.08, ease: EASE_OUT_EXPO }}
-              className="flex flex-col items-end gap-2.5 sm:gap-3.5 pt-0.5 relative z-25"
-            >
+          {/* TENGAH & KANAN: WIDGET iOS + ASIDE KANAN RINGKAS (SEJAJAR ATAS) & KARTU MENYATU PENUH SAMPAI KANAN */}
+          <div className="flex flex-col justify-between gap-3 sm:gap-4 min-w-0">
+            {/* BARIS ATAS: STATUS BAR + CONTROL CENTER 2x2 + ASIDE KANAN (CUACA & DOCK 4 IKON) TANPA RUANG KOSONG DI BAWAH */}
+            <div className="flex items-start justify-end gap-2 sm:gap-2.5 lg:gap-3 min-w-0">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: 0.08, ease: EASE_OUT_EXPO }}
+                className="flex flex-col items-end gap-2.5 sm:gap-3 lg:gap-3.5 pt-0.5 relative z-25"
+              >
               {/* Status Bar Pill */}
               <div className="top-solid-card inline-flex items-center gap-2.5 sm:gap-4 px-3 sm:px-5 py-1.5 sm:py-2.5 rounded-full">
                 <svg className="w-3 h-2.5 sm:w-4 sm:h-3.5" viewBox="0 0 18 14" fill="currentColor">
@@ -742,23 +744,142 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
             </motion.div>
 
-            {/* BARIS BAWAH: KARTU MENYATU (PENULIS + INTRODUCE MY SELF) & KOLOM PHOTO KANAN (PERSIS GAMBAR 2 DI SEMUA LAYAR) */}
-            <div className="writer-merged-shell grid grid-cols-[1fr_74px] sm:grid-cols-[1fr_124px] lg:grid-cols-[1fr_144px] gap-2 sm:gap-4 items-end mt-1 sm:mt-2">
+              {/* KANAN ATAS: WIDGET CUACA (TOMBOL TEMA) + DOCK 4 IKON RINGKAS (SEJAJAR CONTROL CENTER, TANPA RUANG KOSONG DI BAWAH) */}
+              <motion.aside
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.45, delay: 0.1, ease: EASE_OUT_EXPO }}
+                className="hidden sm:flex flex-col items-center justify-start gap-1.5 lg:gap-2 pt-0.5 relative z-30 shrink-0"
+              >
+                <button
+                  type="button"
+                  id="themeToggleBtn"
+                  onClick={onToggleTheme}
+                  aria-label="Ganti Tema Gelap / Terang"
+                  title="Klik untuk Ganti Tema Gelap / Terang"
+                  className="weather-box flex w-[42px] h-[36px] lg:w-[50px] lg:h-[42px] rounded-xl lg:rounded-2xl items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition"
+                >
+                  {/* Ikon Mode Gelap: Awan & Bulan Sabit */}
+                  <svg
+                    id="weatherIconDark"
+                    className={`${theme === 'light' ? 'hidden' : ''} w-[18px] h-[18px] lg:w-[22px] lg:h-[22px]`}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M18.2 3.2a3.3 3.3 0 0 0 3.1 4.4 3.3 3.3 0 1 1-3.1-4.4Z" />
+                    <path d="M6.5 19.2h9.8a3.4 3.4 0 0 0 .5-6.76 4.8 4.8 0 0 0-9.35-1.14 3.8 3.8 0 0 0-.95 7.9Z" />
+                  </svg>
+                  {/* Ikon Mode Terang: Awan & Matahari */}
+                  <svg
+                    id="weatherIconLight"
+                    className={`${theme !== 'light' ? 'hidden' : ''} w-[18px] h-[18px] lg:w-[22px] lg:h-[22px]`}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <circle cx="17.5" cy="7" r="2.4" />
+                    <path d="M17.5 2.6v1M21.8 7h-1M20.5 4l-.7.7M14.5 4l.7.7" />
+                    <path d="M6.5 19.2h9.8a3.4 3.4 0 0 0 .5-6.76 4.8 4.8 0 0 0-9.35-1.14 3.8 3.8 0 0 0-.95 7.9Z" />
+                  </svg>
+                </button>
+
+                <div
+                  className="w-[42px] lg:w-[48px] rounded-2xl overflow-hidden border shadow-2xl flex flex-col"
+                  style={{ borderColor: 'var(--border-strong)' }}
+                >
+                  <div className="right-dock-top py-1.5 lg:py-2 flex flex-col items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onJump('home')}
+                      title="Beranda"
+                      aria-label="Beranda"
+                      className="w-6 h-6 lg:w-7 lg:h-7 rounded-lg hover:bg-sky-500/20 flex items-center justify-center transition"
+                    >
+                      <svg className="w-3.5 h-3.5 lg:w-[15px] lg:h-[15px]" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onJump('writer')}
+                      title="Artikel"
+                      aria-label="Artikel Kanan"
+                      className="w-6 h-6 lg:w-7 lg:h-7 rounded-lg hover:bg-sky-500/20 flex items-center justify-center transition"
+                    >
+                      <svg
+                        className="w-3.5 h-3.5 lg:w-[15px] lg:h-[15px]"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      >
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="right-dock-bottom py-1.5 lg:py-2 flex flex-col items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onJump('products')}
+                      title="Produk Digital"
+                      aria-label="Produk Digital"
+                      className="w-6 h-6 lg:w-7 lg:h-7 rounded-lg hover:bg-black/15 flex items-center justify-center transition"
+                    >
+                      <svg
+                        className="w-3.5 h-3.5 lg:w-[15px] lg:h-[15px]"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                      >
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onJump('contact')}
+                      title="Kolaborasi"
+                      aria-label="Kolaborasi"
+                      className="w-6 h-6 lg:w-7 lg:h-7 rounded-lg hover:bg-black/15 flex items-center justify-center transition"
+                    >
+                      <svg className="w-3.5 h-3.5 lg:w-[15px] lg:h-[15px]" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </motion.aside>
+            </div>
+
+            {/* BARIS BAWAH: KARTU MENYATU (PENULIS + INTRODUCE MY SELF) & KOLOM PHOTO KANAN (PENUH SAMPAI KANAN) */}
+            <div className="writer-merged-shell grid grid-cols-[minmax(0,1fr)_64px] sm:grid-cols-[minmax(0,1fr)_104px] md:grid-cols-[minmax(0,1fr)_124px] lg:grid-cols-[minmax(0,1fr)_152px] xl:grid-cols-[minmax(0,1fr)_164px] gap-1.5 sm:gap-2.5 md:gap-3 lg:gap-4 items-end mt-1 sm:mt-2 min-w-0">
               {/* KARTU MENYATU PENULIS + INTRODUCE MY SELF YANG MENUTUPI BAGIAN BAWAH FOTO UTAMA */}
               <motion.div
                 initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: 0.08, ease: EASE_OUT_EXPO }}
-                className="flex flex-col relative"
+                className="flex flex-col relative min-w-0"
               >
                 {/* Baris Label Atas Menyatu: Pill PENULIS di kiri + Tab Bahu INTRODUCE MY SELF di kanan (Tanpa celah transparan) */}
-                <div className="grid grid-cols-[84px_1fr] sm:grid-cols-[180px_1fr] gap-1.5 sm:gap-3 items-end px-0.5">
-                  <div className="pill-badge py-1.5 sm:py-2 px-2 sm:px-5 rounded-full text-center text-[8px] sm:text-[11px] font-extrabold shadow-lg mb-1.5 sm:mb-2">
+                <div className="grid grid-cols-[68px_minmax(0,1fr)] sm:grid-cols-[108px_minmax(0,1fr)] md:grid-cols-[132px_minmax(0,1fr)] lg:grid-cols-[164px_minmax(0,1fr)] xl:grid-cols-[180px_minmax(0,1fr)] gap-1.5 sm:gap-2.5 lg:gap-3 items-end px-0.5 min-w-0">
+                  <div className="pill-badge py-1.5 lg:py-2 px-1.5 sm:px-2.5 lg:px-5 rounded-full text-center text-[7px] sm:text-[8.5px] md:text-[9.5px] lg:text-[11px] font-extrabold shadow-lg mb-1.5 sm:mb-2 !tracking-[2px] !indent-[2px] lg:!tracking-[4px] lg:!indent-[4px] truncate">
                     PENULIS
                   </div>
-                  <div className="introduce-header-tab rounded-t-[18px] sm:rounded-t-[24px] px-3 sm:px-5 pt-2 sm:pt-3 pb-1.5 sm:pb-2 -mb-[2px] relative z-10">
-                    <h2 className="text-[11px] sm:text-xl font-extrabold tracking-wider leading-tight uppercase">
+                  <div className="introduce-header-tab rounded-t-[16px] sm:rounded-t-[20px] lg:rounded-t-[24px] px-2 sm:px-3 md:px-4 lg:px-5 pt-2 sm:pt-2.5 lg:pt-3 pb-1.5 sm:pb-2 -mb-[2px] relative z-10 min-w-0 overflow-hidden">
+                    <h2 className="text-[9.5px] sm:text-xs md:text-sm lg:text-lg xl:text-xl font-extrabold tracking-wide lg:tracking-wider leading-tight uppercase">
                       INTRODUCE
                       <br />
                       MY SELF
@@ -769,10 +890,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 {/* Badan Kartu Menyatu (Solid Frosted Glass agar bagian bawah foto tertutup sempurna) */}
                 <article
                   id="homeAboutCard"
-                  className="writer-card-solid-glass rounded-[20px] sm:rounded-[28px] rounded-tr-none p-2.5 sm:p-5 grid grid-cols-[84px_1fr] sm:grid-cols-[180px_1fr] gap-2.5 sm:gap-5 items-center relative z-20"
+                  className="writer-card-solid-glass rounded-[18px] sm:rounded-[22px] lg:rounded-[28px] rounded-tr-none p-2 sm:p-3 md:p-4 lg:p-5 grid grid-cols-[68px_minmax(0,1fr)] sm:grid-cols-[108px_minmax(0,1fr)] md:grid-cols-[132px_minmax(0,1fr)] lg:grid-cols-[164px_minmax(0,1fr)] xl:grid-cols-[180px_minmax(0,1fr)] gap-2 sm:gap-3 md:gap-4 lg:gap-5 items-center relative z-20 min-w-0"
                 >
                   {/* SLOT 3: FOTO KARTU PENULIS */}
-                  <div>
+                  <div className="min-w-0">
                     <div className="relative w-full aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-gradient-to-br from-slate-700 to-slate-900 border border-white/20 flex items-center justify-center text-[8px] sm:text-[10px] tracking-widest text-sky-200">
                       <div
                         id="writerPhotoSlot"
@@ -791,22 +912,22 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       </div>
                     </div>
                     <div
-                      className="flex justify-between items-center gap-0.5 text-[5.5px] sm:text-[7.5px] tracking-normal sm:tracking-wider font-bold pt-1.5 sm:pt-2 px-0.5 overflow-hidden whitespace-nowrap"
+                      className="flex justify-between items-center gap-0.5 text-[5.5px] sm:text-[6.5px] xl:text-[7.5px] tracking-normal xl:tracking-wider font-bold pt-1.5 sm:pt-2 px-0.5 overflow-hidden whitespace-nowrap"
                       style={{ color: 'var(--text-muted)' }}
                     >
-                      <span className="hidden sm:inline">SLO-MO</span>
+                      <span className="hidden xl:inline">SLO-MO</span>
                       <span>VIDEO</span>
                       <span className="text-amber-500">PHOTO</span>
                       <span>PORTRAIT</span>
-                      <span className="hidden sm:inline">SQUARE</span>
+                      <span className="hidden xl:inline">SQUARE</span>
                     </div>
                   </div>
 
                   {/* Teks Bio Introduce My Self */}
-                  <div>
+                  <div className="min-w-0">
                     <p
                       id="homeIntroBio"
-                      className="text-[8.5px] sm:text-[13px] leading-snug sm:leading-relaxed"
+                      className="text-[8.5px] sm:text-[10.5px] md:text-[11.5px] lg:text-[13px] leading-snug sm:leading-normal lg:leading-relaxed break-words"
                       style={{ color: 'var(--text-sub)' }}
                     >
                       {siteSettings.introBio}
@@ -821,12 +942,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: 0.14, ease: EASE_OUT_EXPO }}
-                className="flex flex-col"
+                className="flex flex-col min-w-0"
               >
-                <div className="top-solid-card w-full py-1.5 sm:py-2 px-2 sm:px-4 rounded-full text-center text-[8px] sm:text-[10px] font-extrabold tracking-[0.18em] sm:tracking-[0.22em] mb-1.5 sm:mb-2.5">
+                <div className="top-solid-card w-full py-1.5 lg:py-2 px-2 lg:px-4 rounded-full text-center text-[8px] sm:text-[8.5px] lg:text-[10px] font-extrabold tracking-[0.18em] lg:tracking-[0.22em] mb-1.5 sm:mb-2 lg:mb-2.5 truncate">
                   PHOTO
                 </div>
-                <div className="photo-stack-box rounded-[18px] sm:rounded-[26px] p-1.5 sm:p-2.5 grid grid-cols-1 gap-1.5 sm:gap-2.5">
+                <div className="photo-stack-box rounded-[18px] sm:rounded-[22px] lg:rounded-[26px] p-1.5 sm:p-2 lg:p-2.5 grid grid-cols-1 gap-1.5 sm:gap-2 lg:gap-2.5">
                   {/* SLOT 4: GALERI 1 */}
                   <div className="relative w-full aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-gradient-to-br from-slate-700 to-slate-900 border border-white/20 flex items-center justify-center text-[7px] sm:text-[9px] tracking-widest text-sky-200">
                     <div
@@ -868,124 +989,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </motion.div>
             </div>
           </div>
-
-          {/* KANAN: WIDGET CUACA (TOMBOL GANTI TEMA GELAP / TERANG) + QUICK DOCK VERTIKAL */}
-          <motion.aside
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT_EXPO }}
-            className="flex flex-col items-center justify-start gap-2.5 sm:gap-4 pt-0.5 relative z-30"
-          >
-            <button
-              type="button"
-              id="themeToggleBtn"
-              onClick={onToggleTheme}
-              aria-label="Ganti Tema Gelap / Terang"
-              title="Klik untuk Ganti Tema Gelap / Terang"
-              className="weather-box w-10 h-9 sm:w-[70px] sm:h-[60px] rounded-xl sm:rounded-2xl flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition"
-            >
-              {/* Ikon Mode Gelap: Awan & Bulan Sabit */}
-              <svg
-                id="weatherIconDark"
-                className={`${theme === 'light' ? 'hidden' : ''} w-6 h-6 sm:w-[34px] sm:h-[34px]`}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M18.2 3.2a3.3 3.3 0 0 0 3.1 4.4 3.3 3.3 0 1 1-3.1-4.4Z" />
-                <path d="M6.5 19.2h9.8a3.4 3.4 0 0 0 .5-6.76 4.8 4.8 0 0 0-9.35-1.14 3.8 3.8 0 0 0-.95 7.9Z" />
-              </svg>
-              {/* Ikon Mode Terang: Awan & Matahari */}
-              <svg
-                id="weatherIconLight"
-                className={`${theme !== 'light' ? 'hidden' : ''} w-6 h-6 sm:w-[34px] sm:h-[34px]`}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="17.5" cy="7" r="2.4" />
-                <path d="M17.5 2.6v1M21.8 7h-1M20.5 4l-.7.7M14.5 4l.7.7" />
-                <path d="M6.5 19.2h9.8a3.4 3.4 0 0 0 .5-6.76 4.8 4.8 0 0 0-9.35-1.14 3.8 3.8 0 0 0-.95 7.9Z" />
-              </svg>
-            </button>
-
-            <div
-              className="w-9 sm:w-14 rounded-2xl sm:rounded-3xl overflow-hidden border shadow-2xl flex flex-col"
-              style={{ borderColor: 'var(--border-strong)' }}
-            >
-              <div className="right-dock-top py-2.5 sm:py-3.5 flex flex-col items-center gap-2 sm:gap-3.5">
-                <button
-                  type="button"
-                  onClick={() => onJump('home')}
-                  title="Beranda"
-                  aria-label="Beranda"
-                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl hover:bg-sky-500/20 flex items-center justify-center transition"
-                >
-                  <svg className="w-3.5 h-3.5 sm:w-[17px] sm:h-[17px]" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onJump('writer')}
-                  title="Artikel"
-                  aria-label="Artikel Kanan"
-                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl hover:bg-sky-500/20 flex items-center justify-center transition"
-                >
-                  <svg
-                    className="w-3.5 h-3.5 sm:w-[17px] sm:h-[17px]"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  >
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                  </svg>
-                </button>
-              </div>
-              <div className="right-dock-bottom py-2.5 sm:py-3.5 flex flex-col items-center gap-2 sm:gap-3.5">
-                <button
-                  type="button"
-                  onClick={() => onJump('products')}
-                  title="Produk Digital"
-                  aria-label="Produk Digital"
-                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl hover:bg-black/15 flex items-center justify-center transition"
-                >
-                  <svg
-                    className="w-3.5 h-3.5 sm:w-4 sm:h-4"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                  >
-                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onJump('contact')}
-                  title="Kolaborasi"
-                  aria-label="Kolaborasi"
-                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl hover:bg-black/15 flex items-center justify-center transition"
-                >
-                  <svg className="w-3.5 h-3.5 sm:w-[17px] sm:h-[17px]" viewBox="0 0 24 24" fill="currentColor">
-                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </motion.aside>
         </div>
 
         {/* BOTTOM TAGLINE BAR */}

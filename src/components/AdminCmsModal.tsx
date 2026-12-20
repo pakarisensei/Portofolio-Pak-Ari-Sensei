@@ -195,8 +195,16 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
   const [heroScale, setHeroScale] = useState(siteSettings.heroTransform?.scale ?? 100);
   const [heroOffsetY, setHeroOffsetY] = useState(siteSettings.heroTransform?.offsetY ?? 0);
   const [heroOffsetX, setHeroOffsetX] = useState(siteSettings.heroTransform?.offsetX ?? 0);
+  const [heroLocked, setHeroLocked] = useState(Boolean(siteSettings.heroTransform?.locked));
   const rawHeroImageRef = useRef<HTMLImageElement | null>(null);
   const sliderCommitTimerRef = useRef<number | null>(null);
+  const isDraggingHeroRef = useRef(false);
+  const pendingHeroTransformRef = useRef<{
+    scale: number;
+    offsetY: number;
+    offsetX: number;
+    locked: boolean;
+  } | null>(null);
   const draftPhotosRef = useRef<PhotoConfig>(siteSettings.photos);
   draftPhotosRef.current = draftPhotos;
 
@@ -320,9 +328,12 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
           ? siteSettings.photos.aboutPhoto
           : '',
     });
-    setHeroScale(siteSettings.heroTransform?.scale ?? 100);
-    setHeroOffsetY(siteSettings.heroTransform?.offsetY ?? 0);
-    setHeroOffsetX(siteSettings.heroTransform?.offsetX ?? 0);
+    if (!isDraggingHeroRef.current && !pendingHeroTransformRef.current) {
+      setHeroScale(siteSettings.heroTransform?.scale ?? 100);
+      setHeroOffsetY(siteSettings.heroTransform?.offsetY ?? 0);
+      setHeroOffsetX(siteSettings.heroTransform?.offsetX ?? 0);
+      setHeroLocked(Boolean(siteSettings.heroTransform?.locked));
+    }
     setProfileForm({
       fullName: siteSettings.fullName,
       degreeName: siteSettings.degreeName,
@@ -1153,22 +1164,72 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
     onToast('Catatan berhasil diunduh sebagai file .txt!');
   };
 
+  const commitHeroTransformNow = (
+    nextScale: number,
+    nextOffsetY: number,
+    nextOffsetX: number,
+    nextLocked: boolean,
+    toastMsg?: string
+  ) => {
+    if (sliderCommitTimerRef.current) {
+      window.clearTimeout(sliderCommitTimerRef.current);
+      sliderCommitTimerRef.current = null;
+    }
+    pendingHeroTransformRef.current = null;
+    isDraggingHeroRef.current = false;
+    onSaveSettings(
+      {
+        ...siteSettings,
+        heroTransform: {
+          scale: nextScale,
+          offsetY: nextOffsetY,
+          offsetX: nextOffsetX,
+          locked: nextLocked,
+        },
+        photos: draftPhotosRef.current,
+      },
+      toastMsg
+    );
+  };
+
   const scheduleHeroTransformSave = (
     nextScale: number,
     nextOffsetY: number,
-    nextOffsetX: number
+    nextOffsetX: number,
+    nextLocked: boolean = heroLocked
   ) => {
+    isDraggingHeroRef.current = true;
+    pendingHeroTransformRef.current = {
+      scale: nextScale,
+      offsetY: nextOffsetY,
+      offsetX: nextOffsetX,
+      locked: nextLocked,
+    };
     if (sliderCommitTimerRef.current) {
       window.clearTimeout(sliderCommitTimerRef.current);
     }
     sliderCommitTimerRef.current = window.setTimeout(() => {
-      onSaveSettings({
-        ...siteSettings,
-        heroTransform: { scale: nextScale, offsetY: nextOffsetY, offsetX: nextOffsetX },
-        photos: draftPhotosRef.current,
-      });
-    }, 240);
+      commitHeroTransformNow(nextScale, nextOffsetY, nextOffsetX, nextLocked);
+    }, 180);
   };
+
+  const flushHeroTransformSave = () => {
+    if (pendingHeroTransformRef.current) {
+      const pending = pendingHeroTransformRef.current;
+      commitHeroTransformNow(pending.scale, pending.offsetY, pending.offsetX, pending.locked);
+    } else {
+      isDraggingHeroRef.current = false;
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (sliderCommitTimerRef.current) {
+        window.clearTimeout(sliderCommitTimerRef.current);
+        sliderCommitTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const processHeroImage = (img: HTMLImageElement, removeBg: boolean, threshold: number) => {
     const resultUrl = removeBg
@@ -1180,7 +1241,12 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
     onSaveSettings(
       {
         ...siteSettings,
-        heroTransform: { scale: heroScale, offsetY: heroOffsetY, offsetX: heroOffsetX },
+        heroTransform: {
+          scale: heroScale,
+          offsetY: heroOffsetY,
+          offsetX: heroOffsetX,
+          locked: heroLocked,
+        },
         photos: nextPhotos,
       },
       "Slot 1 siap! Klik 'Simpan Semua Foto' untuk menyimpan."
@@ -1222,7 +1288,12 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
       onSaveSettings(
         {
           ...siteSettings,
-          heroTransform: { scale: heroScale, offsetY: heroOffsetY, offsetX: heroOffsetX },
+          heroTransform: {
+            scale: heroScale,
+            offsetY: heroOffsetY,
+            offsetX: heroOffsetX,
+            locked: heroLocked,
+          },
           photos: updated,
         },
         "Foto berhasil dimuat! Klik 'Simpan Semua Foto'."
@@ -1246,7 +1317,12 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
     onSaveSettings(
       {
         ...siteSettings,
-        heroTransform: { scale: heroScale, offsetY: heroOffsetY, offsetX: heroOffsetX },
+        heroTransform: {
+          scale: heroScale,
+          offsetY: heroOffsetY,
+          offsetX: heroOffsetX,
+          locked: heroLocked,
+        },
         photos: updated,
       },
       'Slot foto dikosongkan.'
@@ -1264,13 +1340,20 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
       }
     );
     setDraftPhotos(mergedPhotos);
+    pendingHeroTransformRef.current = null;
+    isDraggingHeroRef.current = false;
     onSaveSettings(
       {
         ...siteSettings,
-        heroTransform: { scale: heroScale, offsetY: heroOffsetY, offsetX: heroOffsetX },
+        heroTransform: {
+          scale: heroScale,
+          offsetY: heroOffsetY,
+          offsetX: heroOffsetX,
+          locked: heroLocked,
+        },
         photos: mergedPhotos,
       },
-      'Semua foto berhasil disimpan!'
+      'Semua foto & posisi SLOT 1 berhasil disimpan!'
     );
   };
 
@@ -2711,22 +2794,53 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                           <label className="text-xs font-extrabold text-sky-300">
                             SLOT 1 · Foto Utama Tengah (Hero Menyatu di Belakang Kartu Penulis)
                           </label>
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
                             <button
                               type="button"
+                              id="cmsHeroLockBtn"
                               onClick={() => {
+                                const nextLocked = !heroLocked;
+                                setHeroLocked(nextLocked);
+                                commitHeroTransformNow(
+                                  heroScale,
+                                  heroOffsetY,
+                                  heroOffsetX,
+                                  nextLocked,
+                                  nextLocked
+                                    ? 'Posisi SLOT 1 dikunci & tersimpan permanen!'
+                                    : 'Kunci posisi SLOT 1 dibuka. Anda dapat mengatur ulang.'
+                                );
+                              }}
+                              aria-pressed={heroLocked}
+                              className={`text-[10px] px-3 py-1 rounded-full font-bold cursor-pointer transition border ${
+                                heroLocked
+                                  ? 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border-emerald-400/50'
+                                  : 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border-amber-400/40'
+                              }`}
+                            >
+                              {heroLocked ? '🔒 Terkunci (Klik untuk Buka)' : '🔓 Simpan & Kunci Posisi'}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={heroLocked}
+                              onClick={() => {
+                                if (heroLocked) return;
                                 setHeroScale(100);
                                 setHeroOffsetY(0);
                                 setHeroOffsetX(0);
-                                onSaveSettings(
-                                  {
-                                    ...siteSettings,
-                                    heroTransform: { scale: 100, offsetY: 0, offsetX: 0 },
-                                  },
+                                commitHeroTransformNow(
+                                  100,
+                                  0,
+                                  0,
+                                  false,
                                   'Posisi foto utama direset ke posisi ideal!'
                                 );
                               }}
-                              className="text-[10px] px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-sky-200 font-bold cursor-pointer"
+                              className={`text-[10px] px-2.5 py-1 rounded-full font-bold transition ${
+                                heroLocked
+                                  ? 'bg-white/5 text-slate-500 cursor-not-allowed'
+                                  : 'bg-white/10 hover:bg-white/20 text-sky-200 cursor-pointer'
+                              }`}
                             >
                               ↺ Reset Posisi Ideal
                             </button>
@@ -2825,6 +2939,12 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                             />
                           </div>
                           <div className="space-y-1.5">
+                            {heroLocked && (
+                              <div className="px-2.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-400/35 text-[10px] text-emerald-300 font-semibold">
+                                🔒 Posisi tersimpan &amp; dikunci agar tidak berubah saat reload. Klik{' '}
+                                <strong>Terkunci</strong> di atas jika ingin mengubah lagi.
+                              </div>
+                            )}
                             <div className="flex justify-between text-[10px] text-slate-400">
                               <span>
                                 Skala / Ukuran Foto ({HERO_TRANSFORM_BOUNDS.MIN_SCALE}% – {HERO_TRANSFORM_BOUNDS.MAX_SCALE}%)
@@ -2836,16 +2956,21 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                             <input
                               id="cmsHeroScale"
                               type="range"
+                              disabled={heroLocked}
                               min={HERO_TRANSFORM_BOUNDS.MIN_SCALE}
                               max={HERO_TRANSFORM_BOUNDS.MAX_SCALE}
                               value={heroScale}
                               onChange={(e) => {
+                                if (heroLocked) return;
                                 const val = Number(e.target.value);
                                 setHeroScale(val);
-                                scheduleHeroTransformSave(val, heroOffsetY, heroOffsetX);
+                                scheduleHeroTransformSave(val, heroOffsetY, heroOffsetX, false);
                               }}
+                              onPointerUp={flushHeroTransformSave}
+                              onTouchEnd={flushHeroTransformSave}
+                              onKeyUp={flushHeroTransformSave}
                               aria-label="Skala / Ukuran Foto"
-                              className="w-full accent-sky-500"
+                              className={`w-full accent-sky-500 ${heroLocked ? 'opacity-50 cursor-not-allowed' : ''}`}
                             />
                             <div className="flex justify-between text-[10px] text-slate-400">
                               <span>
@@ -2858,16 +2983,21 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                             <input
                               id="cmsHeroOffsetY"
                               type="range"
+                              disabled={heroLocked}
                               min={HERO_TRANSFORM_BOUNDS.MIN_OFFSET_Y}
                               max={HERO_TRANSFORM_BOUNDS.MAX_OFFSET_Y}
                               value={heroOffsetY}
                               onChange={(e) => {
+                                if (heroLocked) return;
                                 const val = Number(e.target.value);
                                 setHeroOffsetY(val);
-                                scheduleHeroTransformSave(heroScale, val, heroOffsetX);
+                                scheduleHeroTransformSave(heroScale, val, heroOffsetX, false);
                               }}
+                              onPointerUp={flushHeroTransformSave}
+                              onTouchEnd={flushHeroTransformSave}
+                              onKeyUp={flushHeroTransformSave}
                               aria-label="Geser Atas / Bawah"
-                              className="w-full accent-sky-500"
+                              className={`w-full accent-sky-500 ${heroLocked ? 'opacity-50 cursor-not-allowed' : ''}`}
                             />
                             <div className="flex justify-between text-[10px] text-slate-400">
                               <span>
@@ -2880,16 +3010,21 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                             <input
                               id="cmsHeroOffsetX"
                               type="range"
+                              disabled={heroLocked}
                               min={HERO_TRANSFORM_BOUNDS.MIN_OFFSET_X}
                               max={HERO_TRANSFORM_BOUNDS.MAX_OFFSET_X}
                               value={heroOffsetX}
                               onChange={(e) => {
+                                if (heroLocked) return;
                                 const val = Number(e.target.value);
                                 setHeroOffsetX(val);
-                                scheduleHeroTransformSave(heroScale, heroOffsetY, val);
+                                scheduleHeroTransformSave(heroScale, heroOffsetY, val, false);
                               }}
+                              onPointerUp={flushHeroTransformSave}
+                              onTouchEnd={flushHeroTransformSave}
+                              onKeyUp={flushHeroTransformSave}
                               aria-label="Geser Kiri / Kanan"
-                              className="w-full accent-sky-500"
+                              className={`w-full accent-sky-500 ${heroLocked ? 'opacity-50 cursor-not-allowed' : ''}`}
                             />
                           </div>
                         </div>

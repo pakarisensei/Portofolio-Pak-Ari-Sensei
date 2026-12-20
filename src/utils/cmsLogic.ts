@@ -22,6 +22,7 @@ export interface HeroTransform {
   scale: number;
   offsetY: number;
   offsetX: number;
+  locked?: boolean;
 }
 
 export const HERO_TRANSFORM_BOUNDS = {
@@ -36,7 +37,8 @@ export const HERO_TRANSFORM_BOUNDS = {
 export function clampHeroTransform(
   scale?: number,
   offsetY?: number,
-  offsetX?: number
+  offsetX?: number,
+  locked?: boolean
 ): HeroTransform {
   const numScale = Number.isFinite(Number(scale)) ? Number(scale) : 100;
   const numOffsetY = Number.isFinite(Number(offsetY)) ? Number(offsetY) : 0;
@@ -54,6 +56,7 @@ export function clampHeroTransform(
       HERO_TRANSFORM_BOUNDS.MAX_OFFSET_X,
       Math.max(HERO_TRANSFORM_BOUNDS.MIN_OFFSET_X, Math.round(numOffsetX))
     ),
+    locked: Boolean(locked),
   };
 }
 
@@ -700,7 +703,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   aboutBio:
     'Dikenal juga sebagai Ari Sensei, saya adalah seorang pendidik Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK) yang berfokus pada integrasi teknologi pendidikan, desain komunikasi visual, serta pengembangan solusi digital praktis untuk membantu guru dan siswa belajar lebih bermakna.',
   tagline: 'BERBAGI ILMU · BERKARYA · MENGINSPIRASI',
-  heroTransform: { scale: 100, offsetY: 0, offsetX: 0 },
+  heroTransform: { scale: 100, offsetY: 0, offsetX: 0, locked: false },
   photos: { ...PHOTO_CONFIG },
   socials: {
     instagram: 'https://instagram.com/arhykbs',

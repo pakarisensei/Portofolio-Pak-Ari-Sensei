@@ -79,6 +79,7 @@ import {
 
 const STORAGE_KEYS = {
   SETTINGS: 'ari_sensei_site_settings_v1',
+  HERO_TRANSFORM: 'ari_sensei_hero_transform_v1',
   ARTICLES: 'ari_sensei_articles_v1',
   PORTFOLIO: 'ari_sensei_portfolio_v1',
   VAULT: 'ari_sensei_vault_v1',
@@ -86,6 +87,47 @@ const STORAGE_KEYS = {
   NEON_THEME: 'ari_sensei_neon_theme_v1',
   FONT_PRESET: 'ari_sensei_font_preset_v1',
 };
+
+function readSavedHeroTransform(): SiteSettings['heroTransform'] | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.HERO_TRANSFORM);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (
+      parsed &&
+      Number.isFinite(Number(parsed.scale)) &&
+      Number.isFinite(Number(parsed.offsetY)) &&
+      Number.isFinite(Number(parsed.offsetX))
+    ) {
+      return {
+        scale: Number(parsed.scale),
+        offsetY: Number(parsed.offsetY),
+        offsetX: Number(parsed.offsetX),
+        locked: Boolean(parsed.locked),
+      };
+    }
+  } catch {
+    // Ignore parse error
+  }
+  return null;
+}
+
+function persistHeroTransform(transform?: SiteSettings['heroTransform']) {
+  if (!transform) return;
+  try {
+    localStorage.setItem(
+      STORAGE_KEYS.HERO_TRANSFORM,
+      JSON.stringify({
+        scale: Number.isFinite(Number(transform.scale)) ? Number(transform.scale) : 100,
+        offsetY: Number.isFinite(Number(transform.offsetY)) ? Number(transform.offsetY) : 0,
+        offsetX: Number.isFinite(Number(transform.offsetX)) ? Number(transform.offsetX) : 0,
+        locked: Boolean(transform.locked),
+      })
+    );
+  } catch {
+    // Ignore storage error
+  }
+}
 
 const VALID_PAGES: PageName[] = [
   'home',
@@ -133,7 +175,10 @@ export default function App() {
   });
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
+  const lastLocalHeroSaveAtRef = useRef<number>(0);
+
   const [siteSettings, setSiteSettings] = useState<SiteSettings>(() => {
+    const savedHero = readSavedHeroTransform();
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.SETTINGS);
       if (saved) {
@@ -141,6 +186,13 @@ export default function App() {
         return {
           ...DEFAULT_SITE_SETTINGS,
           ...parsed,
+          heroTransform: savedHero
+            ? savedHero
+            : {
+                ...DEFAULT_SITE_SETTINGS.heroTransform,
+                ...(parsed.heroTransform || {}),
+                locked: Boolean(parsed.heroTransform?.locked),
+              },
           photos: { ...DEFAULT_SITE_SETTINGS.photos, ...(parsed.photos || {}) },
           socials: { ...DEFAULT_SITE_SETTINGS.socials, ...(parsed.socials || {}) },
           menuItems:
@@ -161,7 +213,9 @@ export default function App() {
     } catch {
       // Fallback to default
     }
-    return DEFAULT_SITE_SETTINGS;
+    return savedHero
+      ? { ...DEFAULT_SITE_SETTINGS, heroTransform: savedHero }
+      : DEFAULT_SITE_SETTINGS;
   });
 
   const [articles, setArticles] = useState<ContentItem[]>(() => {
@@ -412,9 +466,16 @@ export default function App() {
       aboutBio: (settings.aboutBio || '').slice(0, 3000),
       tagline: (settings.tagline || '').slice(0, 240),
       heroTransform: {
-        scale: Number(settings.heroTransform?.scale) || 100,
-        offsetY: Number(settings.heroTransform?.offsetY) || 0,
-        offsetX: Number(settings.heroTransform?.offsetX) || 0,
+        scale: Number.isFinite(Number(settings.heroTransform?.scale))
+          ? Number(settings.heroTransform.scale)
+          : 100,
+        offsetY: Number.isFinite(Number(settings.heroTransform?.offsetY))
+          ? Number(settings.heroTransform.offsetY)
+          : 0,
+        offsetX: Number.isFinite(Number(settings.heroTransform?.offsetX))
+          ? Number(settings.heroTransform.offsetX)
+          : 0,
+        locked: Boolean(settings.heroTransform?.locked),
       },
       photos: {
         hero: settings.photos?.hero || '',
@@ -485,51 +546,68 @@ export default function App() {
       (snap) => {
         if (snap.exists()) {
           const data = snap.data();
-          const merged: SiteSettings = {
-            ...DEFAULT_SITE_SETTINGS,
-            fullName: data.fullName || DEFAULT_SITE_SETTINGS.fullName,
-            degreeName: data.degreeName || DEFAULT_SITE_SETTINGS.degreeName,
-            brandAlias: data.brandAlias || DEFAULT_SITE_SETTINGS.brandAlias,
-            handle: data.handle ?? DEFAULT_SITE_SETTINGS.handle,
-            subtitle: data.subtitle ?? DEFAULT_SITE_SETTINGS.subtitle,
-            roleLine: data.roleLine ?? DEFAULT_SITE_SETTINGS.roleLine,
-            bioShort: data.bioShort ?? DEFAULT_SITE_SETTINGS.bioShort,
-            introBio: data.introBio ?? DEFAULT_SITE_SETTINGS.introBio,
-            aboutBio: data.aboutBio ?? DEFAULT_SITE_SETTINGS.aboutBio,
-            tagline: data.tagline ?? DEFAULT_SITE_SETTINGS.tagline,
-            heroTransform: {
-              ...DEFAULT_SITE_SETTINGS.heroTransform,
-              ...(data.heroTransform || {}),
-              offsetX: Number(data.heroTransform?.offsetX ?? DEFAULT_SITE_SETTINGS.heroTransform.offsetX) || 0,
-            },
-            photos: {
-              ...DEFAULT_SITE_SETTINGS.photos,
-              ...(data.photos || {}),
-            },
-            socials: {
-              ...DEFAULT_SITE_SETTINGS.socials,
-              ...(data.socials || {}),
-            },
-            menuItems:
-              Array.isArray(data.menuItems) && data.menuItems.length > 0
-                ? data.menuItems
-                : DEFAULT_MENU_ITEMS,
-            digitalWorks: getDigitalWorks(data.digitalWorks),
-            adsense: {
-              ...DEFAULT_ADSENSE_CONFIG,
-              ...(data.adsense || {}),
-            },
-            rtdbConfig: {
-              ...DEFAULT_RTDB_CONFIG,
-              ...(data.rtdbConfig || {}),
-            },
-          };
-          setSiteSettings(merged);
-          try {
-            localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(merged));
-          } catch {
-            // Ignore local storage quota
-          }
+            const savedHero = readSavedHeroTransform();
+            const isRecentLocalSave = Date.now() - lastLocalHeroSaveAtRef.current < 3500;
+            const cloudHeroValid =
+              data.heroTransform &&
+              Number.isFinite(Number(data.heroTransform.scale)) &&
+              Number.isFinite(Number(data.heroTransform.offsetY));
+            const nextHeroTransform = isRecentLocalSave && savedHero
+              ? savedHero
+              : cloudHeroValid
+                ? {
+                    scale: Number(data.heroTransform.scale),
+                    offsetY: Number(data.heroTransform.offsetY),
+                    offsetX: Number.isFinite(Number(data.heroTransform.offsetX))
+                      ? Number(data.heroTransform.offsetX)
+                      : 0,
+                    locked: Boolean(data.heroTransform.locked),
+                  }
+                : savedHero || DEFAULT_SITE_SETTINGS.heroTransform;
+
+            persistHeroTransform(nextHeroTransform);
+
+            const merged: SiteSettings = {
+              ...DEFAULT_SITE_SETTINGS,
+              fullName: data.fullName || DEFAULT_SITE_SETTINGS.fullName,
+              degreeName: data.degreeName || DEFAULT_SITE_SETTINGS.degreeName,
+              brandAlias: data.brandAlias || DEFAULT_SITE_SETTINGS.brandAlias,
+              handle: data.handle ?? DEFAULT_SITE_SETTINGS.handle,
+              subtitle: data.subtitle ?? DEFAULT_SITE_SETTINGS.subtitle,
+              roleLine: data.roleLine ?? DEFAULT_SITE_SETTINGS.roleLine,
+              bioShort: data.bioShort ?? DEFAULT_SITE_SETTINGS.bioShort,
+              introBio: data.introBio ?? DEFAULT_SITE_SETTINGS.introBio,
+              aboutBio: data.aboutBio ?? DEFAULT_SITE_SETTINGS.aboutBio,
+              tagline: data.tagline ?? DEFAULT_SITE_SETTINGS.tagline,
+              heroTransform: nextHeroTransform,
+              photos: {
+                ...DEFAULT_SITE_SETTINGS.photos,
+                ...(data.photos || {}),
+              },
+              socials: {
+                ...DEFAULT_SITE_SETTINGS.socials,
+                ...(data.socials || {}),
+              },
+              menuItems:
+                Array.isArray(data.menuItems) && data.menuItems.length > 0
+                  ? data.menuItems
+                  : DEFAULT_MENU_ITEMS,
+              digitalWorks: getDigitalWorks(data.digitalWorks),
+              adsense: {
+                ...DEFAULT_ADSENSE_CONFIG,
+                ...(data.adsense || {}),
+              },
+              rtdbConfig: {
+                ...DEFAULT_RTDB_CONFIG,
+                ...(data.rtdbConfig || {}),
+              },
+            };
+            setSiteSettings(merged);
+            try {
+              localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(merged));
+            } catch {
+              // Ignore local storage quota
+            }
         }
       },
       (err) => {
@@ -888,11 +966,13 @@ export default function App() {
   };
 
   const handleSaveSettings = (newSettings: SiteSettings, msg?: string) => {
+    lastLocalHeroSaveAtRef.current = Date.now();
+    persistHeroTransform(newSettings.heroTransform);
     setSiteSettings(newSettings);
     try {
       localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(newSettings));
     } catch {
-      // Ignore quota error
+      // Lightweight hero transform key already persisted above
     }
     if (isVerifiedAdminUser(auth.currentUser) && auth.currentUser) {
       setDoc(
@@ -904,6 +984,9 @@ export default function App() {
         } catch {
           // Handled
         }
+        showToast(
+          'Tersimpan di perangkat ini, namun gagal sinkron ke Cloud (periksa ukuran foto / koneksi).'
+        );
       });
     }
     triggerRtdbAutoSyncIfEnabled({
@@ -1227,16 +1310,18 @@ export default function App() {
       >
         {/* TOP NAVIGATION BAR (DINAMIS DARI CMS + SUPPORT LINK & NEW TAB) */}
         <nav
-          className="glass-nav rounded-3xl sm:rounded-full px-3 sm:px-3.5 lg:px-6 py-2 sm:py-2.5 mb-4 sm:mb-5 sticky top-2.5 z-40"
+          className={`glass-nav ${
+            mobileNavOpen ? 'rounded-3xl' : 'rounded-3xl sm:rounded-full'
+          } px-3 sm:px-3.5 lg:px-6 py-2 sm:py-2.5 mb-4 sm:mb-5 sticky top-2.5 z-40`}
           id="topbar"
         >
           <div className="flex items-center justify-between gap-1.5 sm:gap-2 lg:gap-3">
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex sm:hidden items-center gap-2 shrink-0">
               <button
                 type="button"
                 aria-label="Menu"
                 onClick={() => setMobileNavOpen((prev) => !prev)}
-                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center hover:bg-sky-500/15 transition cursor-pointer"
+                className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-sky-500/15 transition cursor-pointer"
               >
                 <svg
                   width="19"
@@ -1264,7 +1349,7 @@ export default function App() {
               {(siteSettings.brandAlias || 'ARI SENSEI').toUpperCase()}
             </button>
 
-            {/* Menu Bar Items (Centered on Tablet & Desktop) */}
+            {/* Menu Bar Items (Centered on Mobile Landscape, Tablet & Desktop) */}
             <div
               id="topNavMenu"
               className="hidden sm:flex items-center justify-center gap-0.5 md:gap-1 lg:gap-3.5 flex-1 min-w-0 overflow-x-auto no-scrollbar text-[10px] md:text-[10.5px] lg:text-xs font-semibold tracking-[0.06em] md:tracking-[0.08em] lg:tracking-[0.14em] py-0.5 font-grotesk"
@@ -1274,16 +1359,43 @@ export default function App() {
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              {/* Mobile Dark / Light Toggle (tersisa satu tombol rapi di kanan atas HP) */}
+              <button
+                type="button"
+                id="themeToggleBtnMobile"
+                onClick={handleToggleTheme}
+                aria-label="Ganti Tema Gelap / Terang"
+                title={theme === 'light' ? 'Beralih ke Mode Gelap' : 'Beralih ke Mode Terang'}
+                className="sm:hidden w-9 h-9 rounded-full border flex items-center justify-center hover:bg-sky-500/15 transition cursor-pointer shrink-0"
+                style={{
+                  borderColor: 'var(--border-strong)',
+                  background: 'var(--pill-bg)',
+                  color: 'var(--text-main)',
+                }}
+              >
+                {theme === 'light' ? (
+                  <svg className="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                  </svg>
+                ) : (
+                  <svg className="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+                  </svg>
+                )}
+              </button>
+
               {/* In-App PWA Install Button */}
               <div className="hidden sm:block">
                 <PWAInstallButton onInstalled={showToast} />
               </div>
 
-              {/* CMS Login (Khusus Admin) */}
+              {/* CMS Login (Tablet & Desktop; di HP diakses lewat tombol sidik jari atau menu ☰) */}
               <button
                 type="button"
+                id="topbarAdminBtn"
                 onClick={() => handleOpenAdmin('overview')}
-                className="px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-full text-[9.5px] lg:text-[11px] font-bold tracking-normal lg:tracking-wider border transition cursor-pointer whitespace-nowrap font-grotesk"
+                className="hidden sm:inline-flex items-center px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-full text-[9.5px] lg:text-[11px] font-bold tracking-normal lg:tracking-wider border transition cursor-pointer whitespace-nowrap font-grotesk"
                 style={{
                   borderColor: 'var(--border-strong)',
                   background: 'var(--pill-bg)',
@@ -1304,12 +1416,12 @@ export default function App() {
             </div>
           </div>
 
-          {/* Mobile Expanded Dropdown */}
+          {/* Mobile Expanded Dropdown (khusus portrait <640px agar tidak duplikat di landscape/tablet) */}
           <div
             id="mobileNav"
             className={`${
               mobileNavOpen ? 'grid' : 'hidden'
-            } md:hidden pt-3 pb-1 border-t mt-2.5 grid-cols-3 gap-2 text-center text-[11px] font-semibold tracking-wider`}
+            } sm:hidden pt-3 pb-1 border-t mt-2.5 grid-cols-3 gap-2 text-center text-[11px] font-semibold tracking-wider`}
             style={{ borderColor: 'var(--border-soft)' }}
           >
             {enabledMenuItems.map((item) => renderMenuEntry(item, true))}
@@ -1319,11 +1431,16 @@ export default function App() {
                 type="button"
                 onClick={() => {
                   setMobileNavOpen(false);
-                  handleOpenAdmin('menubar');
+                  handleOpenAdmin('overview');
                 }}
-                className="px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/30 text-[10px] font-extrabold text-sky-300"
+                className="px-3 py-1.5 rounded-xl border text-[10px] font-extrabold font-grotesk cursor-pointer whitespace-nowrap"
+                style={{
+                  borderColor: 'var(--border-strong)',
+                  background: 'var(--pill-bg)',
+                  color: 'var(--text-main)',
+                }}
               >
-                🧭 ATUR MENU BAR
+                {firebaseUser?.email ? '☁️ ADMIN CLOUD' : 'ADMIN CMS ↗'}
               </button>
             </div>
           </div>

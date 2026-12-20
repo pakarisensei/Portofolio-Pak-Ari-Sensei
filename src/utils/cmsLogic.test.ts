@@ -266,9 +266,24 @@ test('clampHeroTransform supports expanded scale up to 250%, offsetY, and horizo
   assert.equal(HERO_TRANSFORM_BOUNDS.MIN_OFFSET_Y, -280);
   assert.equal(HERO_TRANSFORM_BOUNDS.MIN_OFFSET_X, -180);
   assert.equal(HERO_TRANSFORM_BOUNDS.MAX_OFFSET_X, 180);
-  assert.deepEqual(clampHeroTransform(215, -240), { scale: 215, offsetY: -240, offsetX: 0 });
-  assert.deepEqual(clampHeroTransform(400, -500, 300), { scale: 250, offsetY: -280, offsetX: 180 });
-  assert.deepEqual(clampHeroTransform(20, 300, -320), { scale: 70, offsetY: 180, offsetX: -180 });
+  assert.deepEqual(clampHeroTransform(215, -240), {
+    scale: 215,
+    offsetY: -240,
+    offsetX: 0,
+    locked: false,
+  });
+  assert.deepEqual(clampHeroTransform(400, -500, 300), {
+    scale: 250,
+    offsetY: -280,
+    offsetX: 180,
+    locked: false,
+  });
+  assert.deepEqual(clampHeroTransform(20, 300, -320), {
+    scale: 70,
+    offsetY: 180,
+    offsetX: -180,
+    locked: false,
+  });
 });
 
 test('DIGITAL_WORKS_CATALOG contains all 11 digital, design, and bundle links normalized safely', () => {
@@ -512,3 +527,18 @@ test('FONT_PRESET_OPTIONS and isValidFontPreset validate curated Aa font styles'
   assert.equal(isValidFontPreset(null), false);
 });
 
+test('clampHeroTransform preserves locked state alongside clamped coordinates', () => {
+  const locked = clampHeroTransform(203, -33, 5, true);
+  assert.deepEqual(locked, { scale: 203, offsetY: -33, offsetX: 5, locked: true });
+
+  const unlocked = clampHeroTransform(999, -999, 999, false);
+  assert.deepEqual(unlocked, {
+    scale: HERO_TRANSFORM_BOUNDS.MAX_SCALE,
+    offsetY: HERO_TRANSFORM_BOUNDS.MIN_OFFSET_Y,
+    offsetX: HERO_TRANSFORM_BOUNDS.MAX_OFFSET_X,
+    locked: false,
+  });
+
+  const fallback = clampHeroTransform(undefined, undefined, undefined);
+  assert.deepEqual(fallback, { scale: 100, offsetY: 0, offsetX: 0, locked: false });
+});

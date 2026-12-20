@@ -240,7 +240,7 @@ export const PublicPagesView: React.FC<PublicPagesViewProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-3 gap-2 sm:gap-3">
                   {[
                     { title: 'PJOK', sub: 'Spesialisasi Guru' },
                     { title: 'Design', sub: 'Visual & Konten' },
@@ -252,10 +252,15 @@ export const PublicPagesView: React.FC<PublicPagesViewProps> = ({
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.15 }}
                       transition={{ duration: 0.45, delay: 0.1 + idx * 0.07, ease: EASE_OUT_EXPO }}
-                      className="bento-glass rounded-2xl p-4 text-center"
+                      className="bento-glass rounded-2xl px-2 py-3 sm:p-4 text-center min-w-0 overflow-hidden flex flex-col items-center justify-center"
                     >
-                      <div className="text-xl sm:text-2xl font-extrabold text-sky-400">{stat.title}</div>
-                      <div className="text-[11px] mt-1" style={{ color: 'var(--text-muted)' }}>
+                      <div className="text-[clamp(13px,3.6vw,24px)] font-extrabold text-sky-400 leading-tight whitespace-nowrap max-w-full">
+                        {stat.title}
+                      </div>
+                      <div
+                        className="text-[9.5px] sm:text-[11px] leading-snug mt-1 max-w-full"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
                         {stat.sub}
                       </div>
                     </motion.div>
