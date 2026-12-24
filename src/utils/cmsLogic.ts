@@ -375,6 +375,74 @@ export const DIGITAL_WORKS_CATALOG: DigitalWorkItem[] = [
     ctaLabel: 'Generator Modul Ajar SMA ↗',
     accent: 'indigo',
   },
+  {
+    id: 'work-modul-ajar-pjok-netlify',
+    categoryKey: 'manajemen_pjok',
+    categoryLabel: 'Modul & Perangkat Ajar PJOK',
+    title: 'Modul Ajar PJOK (Web App)',
+    badge: 'APLIKASI MODUL AJAR',
+    description:
+      'Aplikasi web praktis untuk menyusun, meninjau, dan mengelola modul ajar PJOK secara cepat sesuai kebutuhan pembelajaran modern.',
+    url: 'https://modulajarpjok.netlify.app/',
+    ctaLabel: 'Buka Modul Ajar PJOK ↗',
+    accent: 'emerald',
+  },
+  {
+    id: 'work-asisten-pjok-sd',
+    categoryKey: 'perangkat_ajar',
+    categoryLabel: 'Asisten Perangkat Ajar Guru PJOK',
+    title: 'Asisten Perangkat Ajar Guru PJOK — SD/MI',
+    badge: 'SD/MI · LYNK.ID',
+    description:
+      'Asisten perangkat ajar digital khusus guru PJOK jenjang SD/MI untuk menyusun administrasi, modul ajar, dan asesmen lebih cepat & terstruktur.',
+    url: 'https://lynk.id/arisensei/mkxo0ellq4e7',
+    ctaLabel: '🟢 SD/MI — Buka Produk ↗',
+    accent: 'emerald',
+  },
+  {
+    id: 'work-asisten-pjok-smp',
+    categoryKey: 'perangkat_ajar',
+    categoryLabel: 'Asisten Perangkat Ajar Guru PJOK',
+    title: 'Asisten Perangkat Ajar Guru PJOK — SMP/MTs',
+    badge: 'SMP/MTs · LYNK.ID',
+    description:
+      'Asisten perangkat ajar digital khusus guru PJOK jenjang SMP/MTs yang praktis, rapi, dan siap pakai untuk mendukung pembelajaran.',
+    url: 'https://lynk.id/arisensei/zex913z77jl6',
+    ctaLabel: '🔵 SMP/MTs — Buka Produk ↗',
+    accent: 'sky',
+  },
+  {
+    id: 'work-asisten-pjok-sma',
+    categoryKey: 'perangkat_ajar',
+    categoryLabel: 'Asisten Perangkat Ajar Guru PJOK',
+    title: 'Asisten Perangkat Ajar Guru PJOK — SMA/SMK/MA',
+    badge: 'SMA/SMK/MA · LYNK.ID',
+    description:
+      'Asisten perangkat ajar digital khusus guru PJOK jenjang SMA/SMK/MA untuk membantu penyusunan modul ajar dan asesmen autentik.',
+    url: 'https://lynk.id/arisensei/3ge073qk1qxz',
+    ctaLabel: '🟣 SMA/SMK/MA — Buka Produk ↗',
+    accent: 'indigo',
+  },
+  {
+    id: 'work-asisten-pjok-bundle',
+    categoryKey: 'perangkat_ajar',
+    categoryLabel: 'Asisten Perangkat Ajar Guru PJOK',
+    title: 'Asisten Perangkat Ajar Guru PJOK — Bundling Lengkap',
+    badge: 'BUNDLING LENGKAP · LYNK.ID',
+    description:
+      'Paket bundling lengkap Asisten Perangkat Ajar Guru PJOK seluruh jenjang (SD/MI, SMP/MTs, dan SMA/SMK/MA) dalam satu akses hemat.',
+    url: 'https://lynk.id/arisensei/myx2qmlm0602',
+    ctaLabel: '🏆 Bundling Lengkap ↗',
+    accent: 'amber',
+  },
+];
+
+export const NEW_PJOK_CATALOG_IDS: ReadonlyArray<string> = [
+  'work-modul-ajar-pjok-netlify',
+  'work-asisten-pjok-sd',
+  'work-asisten-pjok-smp',
+  'work-asisten-pjok-sma',
+  'work-asisten-pjok-bundle',
 ];
 
 export const MAX_DIGITAL_WORKS = 60;
@@ -453,6 +521,35 @@ export function getDigitalWorks(items?: DigitalWorkItem[]): DigitalWorkItem[] {
     }));
   }
   return DIGITAL_WORKS_CATALOG.map((w) => ({ ...w }));
+}
+
+export function mergeMissingCatalogWorks(
+  existing: DigitalWorkItem[],
+  requiredIds: ReadonlyArray<string> = NEW_PJOK_CATALOG_IDS
+): { items: DigitalWorkItem[]; addedCount: number } {
+  const safeExisting = getDigitalWorks(existing);
+  const existingIds = new Set(safeExisting.map((w) => w.id));
+  const existingUrls = new Set(
+    safeExisting.map((w) => normalizeLink(w.url || '').replace(/\/+$/, '').toLowerCase())
+  );
+  const toAdd: DigitalWorkItem[] = [];
+  for (const id of requiredIds) {
+    const catalogItem = DIGITAL_WORKS_CATALOG.find((w) => w.id === id);
+    if (!catalogItem) continue;
+    const normUrl = normalizeLink(catalogItem.url).replace(/\/+$/, '').toLowerCase();
+    if (!existingIds.has(catalogItem.id) && !existingUrls.has(normUrl)) {
+      toAdd.push({ ...catalogItem });
+      existingIds.add(catalogItem.id);
+      existingUrls.add(normUrl);
+    }
+  }
+  if (toAdd.length === 0) {
+    return { items: safeExisting, addedCount: 0 };
+  }
+  return {
+    items: [...safeExisting, ...toAdd].slice(0, MAX_DIGITAL_WORKS),
+    addedCount: toAdd.length,
+  };
 }
 
 export function upsertDigitalWorkItem(

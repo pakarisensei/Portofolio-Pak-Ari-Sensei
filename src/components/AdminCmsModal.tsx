@@ -821,7 +821,7 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
         ...siteSettings,
         digitalWorks: defaults,
       },
-      'Daftar karya digital dikembalikan ke 11 tautan default!'
+      `Daftar karya digital dikembalikan ke ${defaults.length} tautan default!`
     );
     resetWorkForm();
   };
@@ -2211,7 +2211,7 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                               onClick={handleResetDefaultWorks}
                               className="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold cursor-pointer"
                             >
-                              Ya, Reset 11 Karya
+                              Ya, Reset {DIGITAL_WORKS_CATALOG.length} Karya
                             </button>
                             <button
                               type="button"
@@ -2227,7 +2227,7 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                             onClick={() => setConfirmResetWorks(true)}
                             className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold cursor-pointer"
                           >
-                            ↺ Reset Default (11 Karya)
+                            ↺ Reset Default ({DIGITAL_WORKS_CATALOG.length} Karya)
                           </button>
                         )}
                       </div>

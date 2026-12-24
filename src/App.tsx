@@ -55,8 +55,10 @@ import {
   getDigitalWorks,
   getEnabledMenuItems,
   getLinkHostLabel,
+  NEW_PJOK_CATALOG_IDS,
   isValidFontPreset,
   isValidNeonTheme,
+  mergeMissingCatalogWorks,
   normalizeLink,
   removeContentItem,
   removeVaultItem,
@@ -86,6 +88,8 @@ const STORAGE_KEYS = {
   THEME: 'ari_sensei_theme_v1',
   NEON_THEME: 'ari_sensei_neon_theme_v1',
   FONT_PRESET: 'ari_sensei_font_preset_v1',
+  WORKS_SEED_V2: 'ari_sensei_works_seed_v2',
+  WORKS_SEED_V2_CLOUD: 'ari_sensei_works_seed_v2_cloud',
 };
 
 function readSavedHeroTransform(): SiteSettings['heroTransform'] | null {
@@ -199,7 +203,19 @@ export default function App() {
             Array.isArray(parsed.menuItems) && parsed.menuItems.length > 0
               ? parsed.menuItems
               : DEFAULT_MENU_ITEMS,
-          digitalWorks: getDigitalWorks(parsed.digitalWorks),
+          digitalWorks: (() => {
+            const loaded = getDigitalWorks(parsed.digitalWorks);
+            try {
+              if (localStorage.getItem(STORAGE_KEYS.WORKS_SEED_V2) !== '1') {
+                const mergedWorks = mergeMissingCatalogWorks(loaded, NEW_PJOK_CATALOG_IDS);
+                localStorage.setItem(STORAGE_KEYS.WORKS_SEED_V2, '1');
+                return mergedWorks.items;
+              }
+            } catch {
+              // Ignore storage access errors
+            }
+            return loaded;
+          })(),
           adsense: {
             ...DEFAULT_ADSENSE_CONFIG,
             ...(parsed.adsense || {}),
@@ -567,6 +583,10 @@ export default function App() {
 
             persistHeroTransform(nextHeroTransform);
 
+            const cloudWorks = getDigitalWorks(data.digitalWorks);
+            const mergedWorksResult = mergeMissingCatalogWorks(cloudWorks, NEW_PJOK_CATALOG_IDS);
+            const finalWorks = mergedWorksResult.addedCount > 0 ? mergedWorksResult.items : cloudWorks;
+
             const merged: SiteSettings = {
               ...DEFAULT_SITE_SETTINGS,
               fullName: data.fullName || DEFAULT_SITE_SETTINGS.fullName,
@@ -592,7 +612,7 @@ export default function App() {
                 Array.isArray(data.menuItems) && data.menuItems.length > 0
                   ? data.menuItems
                   : DEFAULT_MENU_ITEMS,
-              digitalWorks: getDigitalWorks(data.digitalWorks),
+              digitalWorks: finalWorks,
               adsense: {
                 ...DEFAULT_ADSENSE_CONFIG,
                 ...(data.adsense || {}),
@@ -602,6 +622,24 @@ export default function App() {
                 ...(data.rtdbConfig || {}),
               },
             };
+
+            if (mergedWorksResult.addedCount > 0 && isVerifiedAdmin && firebaseUser) {
+              try {
+                if (localStorage.getItem(STORAGE_KEYS.WORKS_SEED_V2_CLOUD) !== '1') {
+                  localStorage.setItem(STORAGE_KEYS.WORKS_SEED_V2_CLOUD, '1');
+                  localStorage.setItem(STORAGE_KEYS.WORKS_SEED_V2, '1');
+                  void setDoc(
+                    configDocRef,
+                    buildFirestoreSiteConfigPayload(merged, firebaseUser.uid)
+                  ).catch(() => {
+                    localStorage.removeItem(STORAGE_KEYS.WORKS_SEED_V2_CLOUD);
+                  });
+                }
+              } catch {
+                // Ignore storage access errors
+              }
+            }
+
             setSiteSettings(merged);
             try {
               localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(merged));

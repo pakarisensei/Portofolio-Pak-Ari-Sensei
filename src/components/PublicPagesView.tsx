@@ -58,6 +58,12 @@ export const PublicPagesView: React.FC<PublicPagesViewProps> = ({
   const ruangMuridWorks = digitalWorks.filter((w) => w.categoryKey === 'ruang_murid');
   const designWorks = digitalWorks.filter((w) => w.categoryKey === 'karya_desain');
   const bundleWorks = digitalWorks.filter((w) => w.categoryKey === 'perangkat_ajar');
+  const asistenWorks = bundleWorks.filter(
+    (w) => w.id.startsWith('work-asisten-pjok-') || /asisten perangkat ajar/i.test(w.title)
+  );
+  const generatorWorks = bundleWorks.filter(
+    (w) => !w.id.startsWith('work-asisten-pjok-') && !/asisten perangkat ajar/i.test(w.title)
+  );
 
   const manajemenWork = digitalWorks.find((w) => w.id === 'work-manajemen-guru-pjok')
     || digitalWorks.find((w) => w.categoryKey === 'manajemen_pjok');
@@ -918,7 +924,7 @@ export const PublicPagesView: React.FC<PublicPagesViewProps> = ({
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {bundleWorks.length > 0 ? bundleWorks.map((bundle, idx) => {
+              {generatorWorks.length > 0 ? generatorWorks.map((bundle, idx) => {
                 const badgeCls = getAccentBadgeCls(bundle.accent);
                 const btnCls = getAccentBtnCls(bundle.accent);
                 const jenjangTag =
@@ -969,6 +975,71 @@ export const PublicPagesView: React.FC<PublicPagesViewProps> = ({
               )}
             </div>
           </section>
+
+          {asistenWorks.length > 0 && (
+            <section id="heading-asisten-pjok" aria-labelledby="title-asisten-pjok" className="space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                  <span className="text-[10px] font-extrabold tracking-widest uppercase text-emerald-400">
+                    PRODUK DIGITAL GURU PJOK · LYNK.ID
+                  </span>
+                  <h3 id="title-asisten-pjok" className="font-grotesk text-xl sm:text-2xl font-extrabold">
+                    Asisten Perangkat Ajar Guru PJOK
+                  </h3>
+                </div>
+                <p className="text-xs max-w-md" style={{ color: 'var(--text-sub)' }}>
+                  Tersedia lengkap per jenjang (SD/MI, SMP/MTs, SMA/SMK/MA) maupun paket Bundling Lengkap hemat.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {asistenWorks.map((item, idx) => {
+                  const badgeCls = getAccentBadgeCls(item.accent);
+                  const btnCls = getAccentBtnCls(item.accent);
+                  const tagIcon =
+                    item.id === 'work-asisten-pjok-sd'
+                      ? '🟢'
+                      : item.id === 'work-asisten-pjok-smp'
+                        ? '🔵'
+                        : item.id === 'work-asisten-pjok-sma'
+                          ? '🟣'
+                          : '🏆';
+
+                  return (
+                    <motion.article
+                      key={item.id}
+                      initial={{ opacity: 0, y: 24 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      whileHover={{ y: -4 }}
+                      viewport={{ once: true, amount: 0.12 }}
+                      transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE_OUT_EXPO }}
+                      className="tile-card rounded-3xl p-5 flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <span className="text-xl" aria-hidden="true">{tagIcon}</span>
+                          <span className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full ${badgeCls}`}>
+                            {item.badge}
+                          </span>
+                        </div>
+                        <h4 className="font-grotesk text-sm sm:text-base font-extrabold mb-2">{item.title}</h4>
+                        <p className="text-xs leading-relaxed mb-4" style={{ color: 'var(--text-sub)' }}>
+                          {item.description}
+                        </p>
+                      </div>
+                      <a
+                        href={normalizeLink(item.url)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center justify-center py-2.5 px-3 rounded-xl border text-xs font-extrabold transition ${btnCls}`}
+                      >
+                        {item.ctaLabel}
+                      </a>
+                    </motion.article>
+                  );
+                })}
+              </div>
+            </section>
+          )}
         </div>
       )}
 
@@ -1031,7 +1102,10 @@ export const PublicPagesView: React.FC<PublicPagesViewProps> = ({
                   <span>⚡</span> {productWorks.length} Aplikasi Manajemen &amp; Produk Digital
                 </div>
                 <div className="flex items-center gap-2">
-                  <span>📚</span> {bundleWorks.length} Generator Modul Ajar (SD–SMA)
+                  <span>📚</span> {generatorWorks.length} Generator Modul Ajar (SD–SMA)
+                </div>
+                <div className="flex items-center gap-2">
+                  <span>🏆</span> {asistenWorks.length} Asisten Perangkat Ajar Guru PJOK
                 </div>
                 <div className="flex items-center gap-2">
                   <span>🏅</span> Terbit Resmi di Ruang Murid Kemendikdasmen
@@ -1107,13 +1181,15 @@ export const PublicPagesView: React.FC<PublicPagesViewProps> = ({
                 const badgeCls = getAccentBadgeCls(work.accent);
                 const btnCls = getAccentBtnCls(work.accent);
                 const icon =
-                  work.categoryKey === 'manajemen_pjok'
-                    ? '📋'
-                    : work.id === 'work-prompt-ai-edukasi' || /prompt/i.test(work.title)
-                      ? '✨'
-                      : work.id === 'work-portal-pgri-pulau-sembilan' || /portal|pgri/i.test(work.title)
-                        ? '🌐'
-                        : '🏛️';
+                  work.id === 'work-modul-ajar-pjok-netlify' || /modul ajar pjok/i.test(work.title)
+                    ? '📘'
+                    : work.categoryKey === 'manajemen_pjok'
+                      ? '📋'
+                      : work.id === 'work-prompt-ai-edukasi' || /prompt/i.test(work.title)
+                        ? '✨'
+                        : work.id === 'work-portal-pgri-pulau-sembilan' || /portal|pgri/i.test(work.title)
+                          ? '🌐'
+                          : '🏛️';
 
                 return (
                   <motion.article
@@ -1206,13 +1282,55 @@ export const PublicPagesView: React.FC<PublicPagesViewProps> = ({
                 Generator Modul Ajar &amp; Layanan Kemitraan
               </h3>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4">
               <motion.article
                 initial={{ opacity: 0, y: 26 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 whileHover={{ y: -4 }}
                 viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.5, delay: 0.05, ease: EASE_OUT_EXPO }}
+                transition={{ duration: 0.5, delay: 0.03, ease: EASE_OUT_EXPO }}
+                className="tile-card rounded-3xl p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-2xl">🏆</span>
+                    <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400">
+                      TERBARU
+                    </span>
+                  </div>
+                  <h4 className="font-grotesk text-base font-extrabold mb-1.5">
+                    Asisten Perangkat Ajar Guru PJOK
+                  </h4>
+                  <p className="text-xs sm:text-sm leading-relaxed mb-4" style={{ color: 'var(--text-sub)' }}>
+                    Produk digital lengkap per jenjang maupun bundling hemat di Lynk.id Ari Sensei.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300/80">
+                    Pilih Jenjang / Bundling:
+                  </div>
+                  <div className="space-y-2">
+                    {asistenWorks.map((item) => (
+                      <a
+                        key={item.id}
+                        href={normalizeLink(item.url)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`flex items-center justify-center w-full py-2.5 px-3 rounded-xl border text-xs font-extrabold transition ${getAccentBtnCls(item.accent)}`}
+                      >
+                        {item.ctaLabel}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </motion.article>
+
+              <motion.article
+                initial={{ opacity: 0, y: 26 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -4 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.5, delay: 0.08, ease: EASE_OUT_EXPO }}
                 className="tile-card rounded-3xl p-6 flex flex-col justify-between"
               >
                 <div>
@@ -1232,7 +1350,7 @@ export const PublicPagesView: React.FC<PublicPagesViewProps> = ({
                     Pilih Link Khusus Jenjang (Lynk.id):
                   </div>
                   <div className="space-y-2">
-                    {bundleWorks.map((bundle) => (
+                    {generatorWorks.map((bundle) => (
                       <a
                         key={bundle.id}
                         href={normalizeLink(bundle.url)}

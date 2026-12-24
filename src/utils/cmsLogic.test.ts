@@ -14,6 +14,7 @@ import {
   HERO_TRANSFORM_BOUNDS,
   MAX_DIGITAL_WORKS,
   NEON_THEME_OPTIONS,
+  NEW_PJOK_CATALOG_IDS,
   buildFullBackupPayload,
   clampHeroTransform,
   computeHeroStageLayout,
@@ -33,6 +34,7 @@ import {
   isEmbedBlockedHost,
   isValidFontPreset,
   isValidNeonTheme,
+  mergeMissingCatalogWorks,
   moveDigitalWorkItem,
   moveMenuItem,
   normalizeLink,
@@ -286,8 +288,8 @@ test('clampHeroTransform supports expanded scale up to 250%, offsetY, and horizo
   });
 });
 
-test('DIGITAL_WORKS_CATALOG contains all 11 digital, design, and bundle links normalized safely', () => {
-  assert.equal(DIGITAL_WORKS_CATALOG.length, 11);
+test('DIGITAL_WORKS_CATALOG contains all 16 digital, design, and bundle links normalized safely', () => {
+  assert.equal(DIGITAL_WORKS_CATALOG.length, 16);
   const byCategory = {
     game_pjok: DIGITAL_WORKS_CATALOG.filter((w) => w.categoryKey === 'game_pjok'),
     manajemen_pjok: DIGITAL_WORKS_CATALOG.filter((w) => w.categoryKey === 'manajemen_pjok'),
@@ -297,7 +299,12 @@ test('DIGITAL_WORKS_CATALOG contains all 11 digital, design, and bundle links no
     perangkat_ajar: DIGITAL_WORKS_CATALOG.filter((w) => w.categoryKey === 'perangkat_ajar'),
   };
   assert.equal(byCategory.game_pjok.length, 2);
-  assert.equal(byCategory.manajemen_pjok.length, 1);
+  assert.equal(byCategory.manajemen_pjok.length, 2);
+  assert.ok(
+    byCategory.manajemen_pjok.some(
+      (item) => item.url === 'https://modulajarpjok.netlify.app/'
+    )
+  );
   assert.equal(byCategory.produk_lainnya.length, 3);
   assert.ok(
     byCategory.produk_lainnya.some(
@@ -306,7 +313,7 @@ test('DIGITAL_WORKS_CATALOG contains all 11 digital, design, and bundle links no
   );
   assert.equal(byCategory.ruang_murid.length, 1);
   assert.equal(byCategory.karya_desain.length, 1);
-  assert.equal(byCategory.perangkat_ajar.length, 3);
+  assert.equal(byCategory.perangkat_ajar.length, 7);
   assert.equal(byCategory.karya_desain[0].url, 'https://lynk.id/arisensei/xg8ypq9y8ze6');
   assert.deepEqual(
     byCategory.perangkat_ajar.map((b) => b.url),
@@ -314,10 +321,14 @@ test('DIGITAL_WORKS_CATALOG contains all 11 digital, design, and bundle links no
       'https://lynk.id/arisensei/9rv9rxme12p1',
       'https://lynk.id/arisensei/er75r658j816',
       'https://lynk.id/arisensei/d4nr49g9e9m0',
+      'https://lynk.id/arisensei/mkxo0ellq4e7',
+      'https://lynk.id/arisensei/zex913z77jl6',
+      'https://lynk.id/arisensei/3ge073qk1qxz',
+      'https://lynk.id/arisensei/myx2qmlm0602',
     ]
   );
   assert.deepEqual(
-    byCategory.perangkat_ajar.map((b) => b.title),
+    byCategory.perangkat_ajar.slice(0, 3).map((b) => b.title),
     [
       'Generator Modul Ajar SD',
       'Generator Modul Ajar SMP',
@@ -328,6 +339,31 @@ test('DIGITAL_WORKS_CATALOG contains all 11 digital, design, and bundle links no
     const safe = normalizeLink(item.url);
     assert.ok(safe.startsWith('https://'), `Expected https link for ${item.id}`);
   });
+});
+
+test('mergeMissingCatalogWorks appends only absent catalog items without duplicating existing URLs or IDs', () => {
+  const legacyItems = DIGITAL_WORKS_CATALOG.filter((w) => !NEW_PJOK_CATALOG_IDS.includes(w.id));
+  assert.equal(legacyItems.length, 11);
+
+  const firstMerge = mergeMissingCatalogWorks(legacyItems, NEW_PJOK_CATALOG_IDS);
+  assert.equal(firstMerge.addedCount, 5);
+  assert.equal(firstMerge.items.length, 16);
+
+  const secondMerge = mergeMissingCatalogWorks(firstMerge.items, NEW_PJOK_CATALOG_IDS);
+  assert.equal(secondMerge.addedCount, 0);
+  assert.equal(secondMerge.items.length, 16);
+
+  // Deduplicate by normalized URL even if ID differs
+  const customIdCopy = [
+    {
+      ...DIGITAL_WORKS_CATALOG.find((w) => w.id === 'work-modul-ajar-pjok-netlify')!,
+      id: 'custom-modul-ajar-id',
+      url: 'https://modulajarpjok.netlify.app',
+    },
+  ];
+  const deduped = mergeMissingCatalogWorks(customIdCopy, NEW_PJOK_CATALOG_IDS);
+  assert.equal(deduped.addedCount, 4);
+  assert.equal(deduped.items.length, 5);
 });
 
 test('isValidNeonTheme and toggleNeonTheme switch red, green, blue, yellow neon modes cleanly', () => {
@@ -375,7 +411,7 @@ test('in-app viewer helpers classify embeddable, blocked, and native links accur
 test('digitalWorks CRUD helpers add, edit, reorder, delete, cap, and reject unsafe URLs', () => {
   assert.equal(DIGITAL_WORK_CATEGORIES.length, 6);
   const initial = getDigitalWorks();
-  assert.equal(initial.length, 11);
+  assert.equal(initial.length, 16);
   assert.deepEqual(getDigitalWorks([]), []);
 
   // Reject unsafe protocol or blank title
@@ -389,7 +425,7 @@ test('digitalWorks CRUD helpers add, edit, reorder, delete, cap, and reject unsa
     ctaLabel: 'Open',
     accent: 'sky',
   });
-  assert.equal(rejectedJs.length, 11);
+  assert.equal(rejectedJs.length, 16);
 
   const rejectedBlank = upsertDigitalWorkItem(initial, {
     categoryKey: 'produk_lainnya',
@@ -401,7 +437,7 @@ test('digitalWorks CRUD helpers add, edit, reorder, delete, cap, and reject unsa
     ctaLabel: 'Open',
     accent: 'sky',
   });
-  assert.equal(rejectedBlank.length, 11);
+  assert.equal(rejectedBlank.length, 16);
 
   // Add valid work
   const added = upsertDigitalWorkItem(initial, {
@@ -414,7 +450,7 @@ test('digitalWorks CRUD helpers add, edit, reorder, delete, cap, and reject unsa
     ctaLabel: 'Buka Karya ↗',
     accent: 'emerald',
   });
-  assert.equal(added.length, 12);
+  assert.equal(added.length, 17);
   const created = added[added.length - 1];
   assert.equal(created.url, 'https://example.com/karya-baru');
   assert.equal(created.badge, 'APP BARU');
@@ -429,17 +465,17 @@ test('digitalWorks CRUD helpers add, edit, reorder, delete, cap, and reject unsa
     },
     created.id
   );
-  assert.equal(edited.length, 12);
-  assert.equal(edited[11].title, 'Karya Baru Revisi');
-  assert.equal(edited[11].accent, 'amber');
+  assert.equal(edited.length, 17);
+  assert.equal(edited[16].title, 'Karya Baru Revisi');
+  assert.equal(edited[16].accent, 'amber');
 
   // Move up
   const moved = moveDigitalWorkItem(edited, created.id, 'up');
-  assert.equal(moved[10].id, created.id);
+  assert.equal(moved[15].id, created.id);
 
   // Delete
   const removed = removeDigitalWorkItem(moved, created.id);
-  assert.equal(removed.length, 11);
+  assert.equal(removed.length, 16);
 
   // Respect MAX_DIGITAL_WORKS cap on create
   const fullList = Array.from({ length: MAX_DIGITAL_WORKS }, (_, i) => ({
