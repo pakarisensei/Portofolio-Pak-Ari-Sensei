@@ -45,6 +45,11 @@ import {
   listRtdbSnapshots,
   pushBackupToRtdb,
 } from '../utils/firebase';
+import {
+  ARTICLE_DRAFT_BANK,
+  ArticleDraftTemplate,
+  buildDraftThumbnail,
+} from '../data/articleDraftBank';
 
 export type AdminTab =
   | 'overview'
@@ -266,6 +271,9 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
     seoKeywords: string[];
     monetizationTip: string;
   } | null>(null);
+  const [draftBankFilter, setDraftBankFilter] = useState<
+    'Semua' | ArticleDraftTemplate['category']
+  >('Semua');
 
   // Vault & RTDB Disaster Recovery State
   const [rtdbUrlInput, setRtdbUrlInput] = useState(
@@ -3596,6 +3604,105 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                             </p>
                           </div>
                         )}
+                      </div>
+                    )}
+
+                    {activeTab === 'articles' && (
+                      <div className="mb-6 rounded-2xl border border-sky-400/30 bg-[#071522]/90 p-4 sm:p-5 space-y-3">
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div>
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/35 text-sky-300 text-[10px] font-extrabold tracking-wider uppercase mb-1">
+                              📚 BANK {ARTICLE_DRAFT_BANK.length} DRAF ARTIKEL SIAP PILIH
+                            </span>
+                            <h3 className="text-sm sm:text-base font-extrabold text-white font-grotesk">
+                              Pilih Draf Edukasi, Tambahkan Pengalaman Kelas Anda, Lalu Tayangkan
+                            </h3>
+                            <p className="text-[11px] text-slate-300 mt-0.5">
+                              Klik draf untuk mengisi form editor otomatis (status awal <strong>Draf</strong>). Ganti bagian <code>[Catatan Praktik Guru: ...]</code> dengan 1–2 kalimat pengalaman asli Anda sebelum mempublikasikan.
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-wrap gap-1.5">
+                          {(
+                            [
+                              'Semua',
+                              'Pendidikan PJOK',
+                              'Kurikulum Merdeka',
+                              'EduTech & AI',
+                              'Desain Edukasi',
+                            ] as const
+                          ).map((cat) => (
+                            <button
+                              key={cat}
+                              type="button"
+                              onClick={() => setDraftBankFilter(cat)}
+                              className={
+                                draftBankFilter === cat
+                                  ? 'px-3 py-1 rounded-full bg-sky-400 text-slate-950 text-[11px] font-extrabold cursor-pointer'
+                                  : 'px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-[11px] font-bold cursor-pointer'
+                              }
+                            >
+                              {cat}
+                            </button>
+                          ))}
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[340px] overflow-y-auto pr-1">
+                          {ARTICLE_DRAFT_BANK.filter(
+                            (d) => draftBankFilter === 'Semua' || d.category === draftBankFilter
+                          ).map((draft) => {
+                            const alreadyExists = articles.some(
+                              (a) => a.title.trim().toLowerCase() === draft.title.trim().toLowerCase()
+                            );
+                            return (
+                              <div
+                                key={draft.id}
+                                className="rounded-xl bg-[#06111c] border border-white/10 hover:border-sky-400/40 p-3 flex flex-col justify-between gap-2 transition"
+                              >
+                                <div>
+                                  <div className="flex items-center justify-between gap-2 mb-1">
+                                    <span className="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 text-[10px] font-extrabold">
+                                      {draft.category}
+                                    </span>
+                                    {alreadyExists && (
+                                      <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
+                                        ✓ Sudah ada
+                                      </span>
+                                    )}
+                                  </div>
+                                  <div className="text-xs font-extrabold text-white leading-snug mb-1">
+                                    {draft.title}
+                                  </div>
+                                  <p className="text-[11px] text-slate-400 leading-relaxed line-clamp-2">
+                                    {draft.summary}
+                                  </p>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    resetContentForm();
+                                    setContentTitle(draft.title);
+                                    setContentCategory(draft.category);
+                                    setContentSummary(draft.summary);
+                                    setContentImageUrl(buildDraftThumbnail(draft));
+                                    setContentBody(draft.body);
+                                    setContentPublished('false');
+                                    onToast(
+                                      `Draf "${draft.thumbShortTitle}" dimuat! Lengkapi Catatan Praktik Guru lalu simpan.`
+                                    );
+                                    document
+                                      .getElementById('contentTitle')
+                                      ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                  }}
+                                  className="w-full py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-400 hover:text-slate-950 border border-sky-400/35 text-sky-200 text-[11px] font-extrabold cursor-pointer transition"
+                                >
+                                  📝 Gunakan Draf Ini
+                                </button>
+                              </div>
+                            );
+                          })}
+                        </div>
                       </div>
                     )}
 

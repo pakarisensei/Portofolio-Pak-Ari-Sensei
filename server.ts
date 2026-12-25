@@ -201,8 +201,8 @@ async function startServer() {
         model: 'gemini-4-hydrogen',
         store: false,
         system_instruction:
-          'Anda adalah penulis editorial pendidikan senior & pakar SEO Indonesia. Tulis artikel mendalam 650–900 kata berbahasa Indonesia yang natural, informatif, bebas clickbait, 100% patuh kebijakan Google AdSense, memiliki poin bernomor terstruktur, tips praktis, serta bagian FAQ di akhir. Gunakan teks bersih (tanpa tag HTML mentah) dengan baris baru yang rapi.',
-        input: `Tuliskan artikel lengkap SEO untuk topik: "${topic}", kategori: "${category}", target kata kunci: "${targetKeyword || topic}".`,
+          'Anda adalah editor pendidikan senior dan spesialis konten EduTech berbahasa Indonesia. Tulis artikel mendalam sepanjang 800–1.100 kata yang sangat praktis, spesifik, bebas basa-basi generik, dan benar-benar berguna bagi guru/pembaca. WAJIB sertakan: (1) pembukaan langsung ke masalah nyata di kelas/lapangan, (2) panduan langkah demi langkah bernomor yang konkret lengkap dengan durasi/angka/contoh nyata, (3) bagian "Kesalahan Umum yang Sering Terjadi & Solusinya", (4) checklist evaluasi atau contoh format/rubrik siap pakai, (5) satu penanda "[Catatan Praktik Guru: ...]" agar penulis menambahkan pengalaman asli mereka sendiri sebelum publikasi, dan (6) 3 tanya jawab FAQ tajam. Jangan mengarang klaim pengalaman pribadi palsu. Gunakan teks bersih (tanpa tag HTML mentah) dengan baris baru yang rapi.',
+        input: `Tuliskan artikel editorial mendalam, non-generik, dan bernilai tinggi untuk topik: "${topic}", kategori: "${category}", target kata kunci: "${targetKeyword || topic}".`,
         response_format: {
           type: 'text',
           mime_type: 'application/json',
