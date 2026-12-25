@@ -99,6 +99,8 @@ interface AdminCmsModalProps {
     portfolio?: ContentItem[];
     vaultItems?: VaultItem[];
   }) => void;
+  authErrorNotice?: string;
+  onClearAuthError?: () => void;
   onToast: (msg: string) => void;
 }
 
@@ -123,12 +125,15 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
   onSaveVaultItem,
   onDeleteVaultItem,
   onImportAllData,
+  authErrorNotice,
+  onClearAuthError,
   onToast,
 }) => {
   const [activeTab, setActiveTab] = useState<AdminTab>(initialTab);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
+  const [loginIsError, setLoginIsError] = useState(false);
   const [loginMessage, setLoginMessage] = useState(
     'Firebase Firestore & Google Authentication siap. Klik "LOGIN DENGAN AKUN GOOGLE (GMAIL)" untuk masuk sebagai Administrator dan menyimpan data ke Cloud Firebase.'
   );
@@ -297,6 +302,13 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
   }, [initialTab, isOpen]);
 
   useEffect(() => {
+    if (authErrorNotice) {
+      setLoginIsError(true);
+      setLoginMessage(authErrorNotice);
+    }
+  }, [authErrorNotice]);
+
+  useEffect(() => {
     setMenuItems(
       siteSettings.menuItems?.length ? siteSettings.menuItems : DEFAULT_MENU_ITEMS
     );
@@ -430,15 +442,19 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
 
   const handleEmailLogin = async () => {
     if (!email.trim() || !password.trim()) {
+      setLoginIsError(true);
       setLoginMessage('Masukkan email dan password Anda terlebih dahulu.');
       return;
     }
     if (onEmailLogin) {
       try {
         setAuthLoading(true);
+        setLoginIsError(false);
+        onClearAuthError?.();
         setLoginMessage('Menghubungkan ke Firebase Authentication...');
         await onEmailLogin(email.trim(), password);
       } catch (err) {
+        setLoginIsError(true);
         setLoginMessage(
           err instanceof Error
             ? `Login Email gagal: ${err.message}. Gunakan tombol "LOGIN DENGAN AKUN GOOGLE" di bawah.`
@@ -454,9 +470,12 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
     if (onGoogleLogin) {
       try {
         setAuthLoading(true);
+        setLoginIsError(false);
+        onClearAuthError?.();
         setLoginMessage('Membuka jendela Login Google...');
         await onGoogleLogin();
       } catch (err) {
+        setLoginIsError(true);
         setLoginMessage(
           err instanceof Error
             ? err.message
@@ -472,9 +491,12 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
     if (onGoogleRedirectLogin) {
       try {
         setAuthLoading(true);
+        setLoginIsError(false);
+        onClearAuthError?.();
         setLoginMessage('Mengalihkan browser ke halaman Login Google...');
         await onGoogleRedirectLogin();
       } catch (err) {
+        setLoginIsError(true);
         setLoginMessage(
           err instanceof Error
             ? err.message
@@ -1580,9 +1602,41 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                   LOGIN EMAIL &amp; PASSWORD
                 </button>
               </div>
-              <p id="loginMessage" className="text-xs text-slate-400 mt-3 leading-relaxed">
-                {loginMessage}
-              </p>
+              <div
+                id="loginMessage"
+                className={
+                  loginIsError
+                    ? 'mt-4 rounded-xl border border-rose-400/40 bg-rose-500/15 p-3 text-xs text-rose-100 leading-relaxed space-y-2'
+                    : 'mt-3 text-xs text-slate-400 leading-relaxed'
+                }
+              >
+                <p>{loginMessage}</p>
+                {loginIsError && /authorized domains|belum terdaftar di firebase/i.test(loginMessage) && (
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const host = window.location.hostname;
+                        navigator.clipboard
+                          ?.writeText(host)
+                          .then(() => onToast(`Domain "${host}" disalin!`))
+                          .catch(() => onToast(`Salin manual: ${host}`));
+                      }}
+                      className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-[11px] font-bold text-white cursor-pointer"
+                    >
+                      Salin Domain: {typeof window !== 'undefined' ? window.location.hostname : ''}
+                    </button>
+                    <a
+                      href="https://console.firebase.google.com/project/gen-lang-client-0621748726/authentication/settings"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-[11px] font-bold text-white"
+                    >
+                      Buka Firebase Authorized Domains ↗
+                    </a>
+                  </div>
+                )}
+              </div>
             </div>
           ) : (
             <div id="dashboard" className="grid grid-cols-1 md:grid-cols-[235px_1fr] gap-5 mt-6">

@@ -61,7 +61,12 @@ export default defineConfig(() => {
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           globIgnores: ['**/gh-pages/**', '**/assets/aistudio/**', '**/google*.html'],
-          navigateFallbackDenylist: [/^\/google[a-z0-9]+\.html$/i],
+          navigateFallbackDenylist: [
+            /^\/google[a-z0-9]+\.html$/i,
+            /^\/sitemap\.xml$/i,
+            /^\/robots\.txt$/i,
+            /^\/ads\.txt$/i,
+          ],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

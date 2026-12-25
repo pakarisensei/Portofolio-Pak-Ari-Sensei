@@ -274,6 +274,7 @@ export default function App() {
 
   const [adminOpen, setAdminOpen] = useState(false);
   const [adminInitialTab, setAdminInitialTab] = useState<AdminTab>('overview');
+  const [authErrorNotice, setAuthErrorNotice] = useState('');
   const [isAdmin, setIsAdmin] = useState(false);
   const [demoMode, setDemoMode] = useState(false);
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
@@ -445,6 +446,7 @@ export default function App() {
       .then(async (cred) => {
         if (!cred?.user) return;
         if (isVerifiedAdminUser(cred.user)) {
+          setAuthErrorNotice('');
           setIsAdmin(true);
           setDemoMode(false);
           setAdminOpen(true);
@@ -452,15 +454,19 @@ export default function App() {
           showToast(`Login berhasil: ${cred.user.email} (Tersinkron ke Firebase Cloud)`);
         } else {
           await signOut(auth);
-          showToast(
-            `Akun ${cred.user.email} tidak memiliki akses Administrator.`
-          );
+          const msg = `Akun ${cred.user.email} tidak memiliki akses Administrator. Gunakan akun Google Admin yang terdaftar.`;
+          setAuthErrorNotice(msg);
+          setAdminOpen(true);
+          showToast(msg);
         }
       })
       .catch((err) => {
         const code = extractFirebaseAuthCode(err);
         if (code && code !== 'auth/no-current-user') {
-          showToast(formatFirebaseAuthError(err, window.location.hostname));
+          const msg = formatFirebaseAuthError(err, window.location.hostname);
+          setAuthErrorNotice(msg);
+          setAdminOpen(true);
+          showToast(msg);
         }
       });
 
@@ -1649,6 +1655,8 @@ export default function App() {
         onSaveVaultItem={handleSaveVaultItem}
         onDeleteVaultItem={handleDeleteVaultItem}
         onImportAllData={handleImportAllData}
+        authErrorNotice={authErrorNotice}
+        onClearAuthError={() => setAuthErrorNotice('')}
         onToast={showToast}
       />
 
