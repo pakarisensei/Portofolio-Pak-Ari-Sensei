@@ -29,7 +29,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   }
 
   const currentUrl =
-    typeof window !== 'undefined' ? window.location.href : 'https://portofolio-pak-ari-sensei.vercel.app/';
+    typeof window !== 'undefined' ? window.location.href : 'https://www.arisensei.web.id/';
 
   const handleCopyUrl = async () => {
     try {

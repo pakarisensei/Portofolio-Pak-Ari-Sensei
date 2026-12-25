@@ -259,7 +259,7 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
 
   // AI SEO & High-CPC Article Generator State
   const [aiNiche, setAiNiche] = useState(
-    'Pendidikan PJOK, Aplikasi AI untuk Guru, & Modul Ajar Kurikulum Merdeka'
+    'Pickleball, Materi Olahraga PJOK, Aplikasi AI untuk Guru, & Kurikulum Merdeka'
   );
   const [aiTopicInput, setAiTopicInput] = useState('');
   const [aiKeywordInput, setAiKeywordInput] = useState('');
@@ -3627,25 +3627,33 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                           {(
                             [
                               'Semua',
+                              'Pickleball',
+                              'Materi Olahraga',
                               'Pendidikan PJOK',
                               'Kurikulum Merdeka',
                               'EduTech & AI',
                               'Desain Edukasi',
                             ] as const
-                          ).map((cat) => (
-                            <button
-                              key={cat}
-                              type="button"
-                              onClick={() => setDraftBankFilter(cat)}
-                              className={
-                                draftBankFilter === cat
-                                  ? 'px-3 py-1 rounded-full bg-sky-400 text-slate-950 text-[11px] font-extrabold cursor-pointer'
-                                  : 'px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-[11px] font-bold cursor-pointer'
-                              }
-                            >
-                              {cat}
-                            </button>
-                          ))}
+                          ).map((cat) => {
+                            const count =
+                              cat === 'Semua'
+                                ? ARTICLE_DRAFT_BANK.length
+                                : ARTICLE_DRAFT_BANK.filter((d) => d.category === cat).length;
+                            return (
+                              <button
+                                key={cat}
+                                type="button"
+                                onClick={() => setDraftBankFilter(cat)}
+                                className={
+                                  draftBankFilter === cat
+                                    ? 'px-3 py-1 rounded-full bg-sky-400 text-slate-950 text-[11px] font-extrabold cursor-pointer'
+                                    : 'px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-[11px] font-bold cursor-pointer'
+                                }
+                              >
+                                {cat} ({count})
+                              </button>
+                            );
+                          })}
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[340px] overflow-y-auto pr-1">
@@ -3655,16 +3663,28 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                             const alreadyExists = articles.some(
                               (a) => a.title.trim().toLowerCase() === draft.title.trim().toLowerCase()
                             );
+                            const draftWords = draft.body.trim().split(/\s+/).length;
                             return (
                               <div
                                 key={draft.id}
                                 className="rounded-xl bg-[#06111c] border border-white/10 hover:border-sky-400/40 p-3 flex flex-col justify-between gap-2 transition"
                               >
                                 <div>
-                                  <div className="flex items-center justify-between gap-2 mb-1">
-                                    <span className="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 text-[10px] font-extrabold">
-                                      {draft.category}
-                                    </span>
+                                  <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                                    <div className="flex items-center gap-1.5">
+                                      <span className="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300 text-[10px] font-extrabold">
+                                        {draft.category}
+                                      </span>
+                                      <span
+                                        className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                                          draftWords >= 700
+                                            ? 'bg-emerald-500/15 text-emerald-300'
+                                            : 'bg-white/5 text-slate-300'
+                                        }`}
+                                      >
+                                        ~{draftWords} kata
+                                      </span>
+                                    </div>
                                     {alreadyExists && (
                                       <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
                                         ✓ Sudah ada
@@ -3875,18 +3895,49 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                           <label htmlFor="body" className="block text-[11px] font-bold text-sky-200">
                             Isi Lengkap {activeTab === 'articles' ? 'Artikel (Rekomendasi AdSense: 500+ Kata)' : 'Deskripsi Portofolio'}
                           </label>
-                          <span className="text-[10.5px] text-emerald-300 font-semibold">
-                            {contentBody.trim() ? contentBody.trim().split(/\s+/).length : 0} kata
-                          </span>
+                          {(() => {
+                            const words = contentBody.trim()
+                              ? contentBody.trim().split(/\s+/).length
+                              : 0;
+                            if (activeTab !== 'articles') {
+                              return (
+                                <span className="text-[10.5px] text-emerald-300 font-semibold">
+                                  {words} kata
+                                </span>
+                              );
+                            }
+                            const cls =
+                              words >= 700
+                                ? 'text-emerald-300'
+                                : words >= 400
+                                  ? 'text-sky-300'
+                                  : 'text-amber-300';
+                            const label =
+                              words >= 700
+                                ? 'Panjang ideal AdSense'
+                                : words >= 400
+                                  ? 'Bagus (target ≥ 700 kata)'
+                                  : 'Perlu diperkaya';
+                            return (
+                              <span className={`text-[10.5px] font-semibold ${cls}`}>
+                                {words} kata · {label}
+                              </span>
+                            );
+                          })()}
                         </div>
                         <textarea
                           id="body"
                           rows={8}
                           value={contentBody}
                           onChange={(e) => setContentBody(e.target.value)}
-                          placeholder="Tulis isi lengkap artikel atau gunakan Generator AI di atas..."
+                          placeholder="Tulis isi lengkap artikel atau gunakan Generator AI / Bank Draf di atas..."
                           className="w-full px-3 py-2.5 rounded-xl bg-[#06111c] border border-sky-200/20 text-xs text-white leading-relaxed"
                         />
+                        {activeTab === 'articles' && contentBody.includes('[Catatan Praktik Guru:') && (
+                          <p className="mt-1.5 text-[11px] text-amber-300 leading-relaxed">
+                            💡 Pengingat: bagian <code>[Catatan Praktik Guru: ...]</code> masih belum diganti. Tambahkan 1–2 kalimat pengalaman asli Anda di kelas agar artikel makin autentik sebelum ditayangkan.
+                          </p>
+                        )}
                       </div>
 
                       <div className="flex flex-wrap items-center gap-3 pt-1">
