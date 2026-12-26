@@ -34,13 +34,16 @@ export const AdSenseUnit: React.FC<AdSenseUnitProps> = ({
       ? (adsense?.inArticleSlotId || '').trim()
       : (adsense?.footerSlotId || '').trim();
 
+  const DEMO_SLOT_IDS = new Set(['8829104411', '8829104422', '8829104433']);
+  const isValidSlotId = /^\d{6,20}$/.test(slotId) && !DEMO_SLOT_IDS.has(slotId);
+
   const isLocalhost =
     typeof window !== 'undefined' &&
     (window.location.hostname === 'localhost' ||
       window.location.hostname === '127.0.0.1');
 
   const canRenderLiveAd =
-    enabled && isValidPubId && !isDemoPubId && Boolean(slotId) && !isLocalhost;
+    enabled && isValidPubId && !isDemoPubId && isValidSlotId && !isLocalhost;
 
   useEffect(() => {
     if (!canRenderLiveAd || pushedRef.current) return;

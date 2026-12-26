@@ -700,10 +700,10 @@ export const DEFAULT_ADSENSE_CONFIG: AdSenseConfig = {
   enabled: true,
   publisherId: 'ca-pub-4118464676799234',
   autoAds: true,
-  headerSlotId: '8829104411',
-  inArticleSlotId: '8829104422',
-  footerSlotId: '8829104433',
-  showPlaceholderWhenEmpty: true,
+  headerSlotId: '',
+  inArticleSlotId: '',
+  footerSlotId: '',
+  showPlaceholderWhenEmpty: false,
 };
 
 export const DEFAULT_RTDB_CONFIG: RtdbConfig = {
