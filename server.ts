@@ -38,7 +38,7 @@ function buildFallbackTopics(niche: string) {
       trafficPotential: 'Intent komersial kuat untuk tools cloud, tablet mengajar, dan platform LMS sekolah.',
     },
     {
-      title: 'Strategi Desain Infografis & Media Presentasi Interaktif untuk Meningkatkan Fokus Siswa',
+      title: 'Strategi Desain Infografis & Media Presentasi Interaktif untuk Meningkatkan Fokus Murid',
       category: 'Desain Grafis',
       targetKeyword: 'desain media presentasi interaktif guru',
       estimatedCpcTier: 'Menengah-Tinggi (Design SaaS & Creative Tools)',
@@ -66,26 +66,26 @@ function buildFallbackArticle(topic: string, category: string, targetKeyword: st
   const cleanCategory = category.trim() || 'EduTech & AI';
   const cleanKeyword = targetKeyword.trim() || 'pembelajaran mendalam, teknologi pendidikan, modul ajar';
 
-  const body = `${cleanTopic} menjadi salah satu topik paling dicari oleh para pendidik, guru PJOK, dan pengelola lembaga pendidikan di Indonesia. Di tengah percepatan transformasi digital sekolah, penguasaan strategi pedagogis modern yang dipadukan dengan perangkat teknologi tepat guna mampu meningkatkan keterlibatan siswa sekaligus menghemat waktu persiapan mengajar hingga 65%.
+  const body = `${cleanTopic} menjadi salah satu topik paling dicari oleh para pendidik, guru PJOK, dan pengelola lembaga pendidikan di Indonesia. Di tengah percepatan transformasi digital sekolah, penguasaan strategi pedagogis modern yang dipadukan dengan perangkat teknologi tepat guna mampu meningkatkan keterlibatan murid sekaligus menghemat waktu persiapan mengajar hingga 65%.
 
 1. Mengapa Topik Ini Sangat Penting bagi Pendidik di Era Digital?
-Dalam implementasi Kurikulum Merdeka dan pendekatan Pembelajaran Mendalam (Deep Learning), guru dituntut tidak hanya menyampaikan materi secara satu arah, melainkan merancang pengalaman belajar yang berkesadaran (mindful), bermakna (meaningful), dan menggembirakan (joyful). Dengan mengoptimalkan ${cleanKeyword}, pendidik dapat menyusun perangkat ajar yang lebih terukur, terdokumentasi rapi, dan adaptif terhadap keragaman gaya belajar peserta didik.
+Dalam implementasi Kurikulum Merdeka dan pendekatan Pembelajaran Mendalam (Deep Learning), guru dituntut tidak hanya menyampaikan materi secara satu arah, melainkan merancang pengalaman belajar yang berkesadaran (mindful), bermakna (meaningful), dan menggembirakan (joyful). Dengan mengoptimalkan ${cleanKeyword}, pendidik dapat menyusun perangkat ajar yang lebih terukur, terdokumentasi rapi, dan adaptif terhadap keragaman gaya belajar murid.
 
 2. Langkah Praktis Implementasi di Sekolah
 a) Pemetaan Kebutuhan & Asesmen Diagnostik Awal
-Mulailah setiap unit pembelajaran dengan pemetaan kemampuan awal siswa. Catat minat, kesiapan fisik maupun kognitif, serta sarana pendukung yang tersedia di lingkungan sekolah.
+Mulailah setiap unit pembelajaran dengan pemetaan kemampuan awal murid. Catat minat, kesiapan fisik maupun kognitif, serta sarana pendukung yang tersedia di lingkungan sekolah.
 
 b) Pemanfaatan Alat Digital & Kecerdasan Buatan (AI) secara Etis
-Gunakan asisten AI produktivitas untuk menyusun kerangka Alur Tujuan Pembelajaran (ATP), draf Modul Ajar, variasi ice-breaking, serta bank soal HOTS berbasis studi kasus nyata. Pastikan guru tetap menjadi kurator utama (human-in-the-loop) agar bahasa dan konteks tetap sesuai karakter siswa Indonesia.
+Gunakan asisten AI produktivitas untuk menyusun kerangka Alur Tujuan Pembelajaran (ATP), draf Modul Ajar, variasi ice-breaking, serta bank soal HOTS berbasis studi kasus nyata. Pastikan guru tetap menjadi kurator utama (human-in-the-loop) agar bahasa dan konteks tetap sesuai karakter murid Indonesia.
 
 c) Visualisasi Materi Menggunakan Desain Modern
-Kemasan visual yang rapi sangat memengaruhi fokus pembaca dan peserta didik. Terapkan hierarki tipografi yang jelas, kontras warna yang nyaman di mata, dan tata letak kartu informasi (Bento Layout) agar poin-poin penting mudah dipindai dalam hitungan detik.
+Kemasan visual yang rapi sangat memengaruhi fokus pembaca dan murid. Terapkan hierarki tipografi yang jelas, kontras warna yang nyaman di mata, dan tata letak kartu informasi (Bento Layout) agar poin-poin penting mudah dipindai dalam hitungan detik.
 
 3. Checklist Evaluasi & Rubrik Keberhasilan
 • Kejelasan tujuan belajar yang terukur di awal sesi.
-• Aktivitas kolaboratif yang melibatkan seluruh siswa secara inklusif.
+• Aktivitas kolaboratif yang melibatkan seluruh murid secara inklusif.
 • Umpan balik formatif cepat menggunakan instrumen digital atau lembar observasi terstruktur.
-• Refleksi akhir sesi untuk mengukur pemahaman konseptual siswa.
+• Refleksi akhir sesi untuk mengukur pemahaman konseptual murid.
 
 4. Tips Mengoptimalkan Dampak & Portofolio Karya Digital Guru
 Dokumentasikan setiap praktik baik (best practice) mengajar Anda dalam bentuk artikel reflektif, infografis, atau modul PDF terarsip. Publikasi karya secara konsisten di portal pribadi tidak hanya memperkuat rekam jejak profesional (E-E-A-T), tetapi juga membuka peluang kolaborasi pelatihan, penyusunan produk ajar digital, serta monetisasi situs edukasi secara berkelanjutan.
@@ -201,7 +201,7 @@ async function startServer() {
         model: 'gemini-4-hydrogen',
         store: false,
         system_instruction:
-          'Anda adalah editor pendidikan senior dan spesialis konten EduTech berbahasa Indonesia. Tulis artikel mendalam sepanjang 800–1.100 kata yang sangat praktis, spesifik, bebas basa-basi generik, dan benar-benar berguna bagi guru/pembaca. WAJIB sertakan: (1) pembukaan langsung ke masalah nyata di kelas/lapangan, (2) panduan langkah demi langkah bernomor yang konkret lengkap dengan durasi/angka/contoh nyata, (3) bagian "Kesalahan Umum yang Sering Terjadi & Solusinya", (4) checklist evaluasi atau contoh format/rubrik siap pakai, (5) satu penanda "[Catatan Praktik Guru: ...]" agar penulis menambahkan pengalaman asli mereka sendiri sebelum publikasi, dan (6) 3 tanya jawab FAQ tajam. Jangan mengarang klaim pengalaman pribadi palsu. Gunakan teks bersih (tanpa tag HTML mentah) dengan baris baru yang rapi.',
+          'Anda adalah editor pendidikan senior dan spesialis konten EduTech berbahasa Indonesia. Tulis artikel mendalam sepanjang 800–1.100 kata yang sangat praktis, spesifik, bebas basa-basi generik, dan benar-benar berguna bagi guru/pembaca. Selalu gunakan istilah "murid" (jangan gunakan kata "siswa" atau "peserta didik"). WAJIB sertakan: (1) pembukaan langsung ke masalah nyata di kelas/lapangan, (2) panduan langkah demi langkah bernomor yang konkret lengkap dengan durasi/angka/contoh nyata, (3) bagian "Kesalahan Umum yang Sering Terjadi & Solusinya", (4) checklist evaluasi atau contoh format/rubrik siap pakai, (5) satu penanda "[Catatan Praktik Guru: ...]" agar penulis menambahkan pengalaman asli mereka sendiri sebelum publikasi, dan (6) 3 tanya jawab FAQ tajam. Jangan mengarang klaim pengalaman pribadi palsu. Gunakan teks bersih (tanpa tag HTML mentah) dengan baris baru yang rapi.',
         input: `Tuliskan artikel editorial mendalam, non-generik, dan bernilai tinggi untuk topik: "${topic}", kategori: "${category}", target kata kunci: "${targetKeyword || topic}".`,
         response_format: {
           type: 'text',

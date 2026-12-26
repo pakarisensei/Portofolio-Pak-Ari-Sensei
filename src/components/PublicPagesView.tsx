@@ -739,7 +739,7 @@ export const PublicPagesView: React.FC<PublicPagesViewProps> = ({
               PUSAT BELAJAR · EDUKASI
             </span>
             <h2 className="font-display headline-metallic text-4xl sm:text-5xl uppercase leading-none mb-2">
-              RUANG BELAJAR GURU &amp; SISWA
+              RUANG BELAJAR GURU &amp; MURID
             </h2>
             <p className="text-xs sm:text-sm max-w-2xl" style={{ color: 'var(--text-sub)' }}>
               Pilih jalur belajar yang Anda butuhkan — mulai dari materi praktik PJOK, penyusunan administrasi Kurikulum Merdeka, hingga tutorial teknologi pendidikan.
@@ -825,7 +825,7 @@ export const PublicPagesView: React.FC<PublicPagesViewProps> = ({
                     <span className="text-emerald-400">✓</span> Manajemen Kelas &amp; Presensi PJOK
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-emerald-400">✓</span> Rekap Asesmen &amp; Perkembangan Siswa
+                    <span className="text-emerald-400">✓</span> Rekap Asesmen &amp; Perkembangan Murid
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-emerald-400">✓</span> Aplikasi Web Manajemen Guru PJOK
@@ -1064,7 +1064,7 @@ export const PublicPagesView: React.FC<PublicPagesViewProps> = ({
                   MANAJEMEN &amp; KARYA DIGITAL PJOK
                 </h2>
                 <p className="text-xs sm:text-sm leading-relaxed mb-5" style={{ color: 'var(--text-sub)' }}>
-                  Ekosistem aplikasi karya Ari Sensei: mulai dari platform Manajemen Guru PJOK, gim edukasi interaktif untuk siswa, generator prompt AI pendidikan, CMS lembaga, hingga materi resmi di Ruang Murid Kemendikdasmen.
+                  Ekosistem aplikasi karya Ari Sensei: mulai dari platform Manajemen Guru PJOK, gim edukasi interaktif untuk murid, generator prompt AI pendidikan, CMS lembaga, hingga materi resmi di Ruang Murid Kemendikdasmen.
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <a
@@ -1586,7 +1586,7 @@ export const PublicPagesView: React.FC<PublicPagesViewProps> = ({
                   1. Keamanan Praktik Olahraga &amp; Kurikulum
                 </h3>
                 <p>
-                  Setiap aktivitas fisik dan permainan PJOK yang dicontohkan dalam artikel harus disesuaikan dengan usia, kondisi kesehatan peserta didik, serta standar keselamatan sarana olahraga di sekolah masing-masing.
+                  Setiap aktivitas fisik dan permainan PJOK yang dicontohkan dalam artikel harus disesuaikan dengan usia, kondisi kesehatan murid, serta standar keselamatan sarana olahraga di sekolah masing-masing.
                 </p>
               </div>
               <div className="bento-glass rounded-2xl p-5 space-y-2">

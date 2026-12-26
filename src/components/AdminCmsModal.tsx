@@ -50,6 +50,7 @@ import {
   ArticleDraftTemplate,
   buildDraftThumbnail,
 } from '../data/articleDraftBank';
+import { buildSitemapXml } from '../utils/seo';
 
 export type AdminTab =
   | 'overview'
@@ -3610,7 +3611,7 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                     {activeTab === 'articles' && (
                       <div className="mb-6 rounded-2xl border border-sky-400/30 bg-[#071522]/90 p-4 sm:p-5 space-y-3">
                         <div className="flex flex-wrap items-start justify-between gap-2">
-                          <div>
+                          <div className="min-w-0 flex-1">
                             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/35 text-sky-300 text-[10px] font-extrabold tracking-wider uppercase mb-1">
                               📚 BANK {ARTICLE_DRAFT_BANK.length} DRAF ARTIKEL SIAP PILIH
                             </span>
@@ -3621,6 +3622,29 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                               Klik draf untuk mengisi form editor otomatis (status awal <strong>Draf</strong>). Ganti bagian <code>[Catatan Praktik Guru: ...]</code> dengan 1–2 kalimat pengalaman asli Anda sebelum mempublikasikan.
                             </p>
                           </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const xml = buildSitemapXml(articles);
+                              const blob = new Blob([xml], { type: 'application/xml;charset=utf-8' });
+                              const url = URL.createObjectURL(blob);
+                              const a = document.createElement('a');
+                              a.href = url;
+                              a.download = 'sitemap.xml';
+                              document.body.appendChild(a);
+                              a.click();
+                              a.remove();
+                              URL.revokeObjectURL(url);
+                              const publishedCount = articles.filter((art) => art.published).length;
+                              onToast(
+                                `sitemap.xml diunduh (${publishedCount} artikel tayang). Ganti file public/sitemap.xml lalu push ke GitHub.`
+                              );
+                            }}
+                            className="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-400 hover:text-slate-950 border border-emerald-400/35 text-emerald-200 text-[11px] font-extrabold cursor-pointer transition shrink-0"
+                            title="Ekspor daftar seluruh halaman dan artikel tayang ke file sitemap.xml untuk Google Search Console"
+                          >
+                            🗺️ Unduh sitemap.xml
+                          </button>
                         </div>
 
                         <div className="flex flex-wrap gap-1.5">

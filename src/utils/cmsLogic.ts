@@ -250,7 +250,7 @@ export const DIGITAL_WORKS_CATALOG: DigitalWorkItem[] = [
     title: 'Kebugaran Jasmani Terkait Keterampilan Kelas XI',
     badge: 'GAME EDUKASI PJOK',
     description:
-      'Gim edukasi interaktif materi Kebugaran Jasmani terkait keterampilan (kecepatan, kelincahan, keseimbangan, koordinasi) untuk siswa Kelas XI.',
+      'Gim edukasi interaktif materi Kebugaran Jasmani terkait keterampilan (kecepatan, kelincahan, keseimbangan, koordinasi) untuk murid Kelas XI.',
     url: 'https://gim-edukasi-pjok-kebugaran.vercel.app/',
     ctaLabel: 'Mainkan Game ↗',
     accent: 'sky',
@@ -322,7 +322,7 @@ export const DIGITAL_WORKS_CATALOG: DigitalWorkItem[] = [
     title: 'Petualangan Kebugaran Jasmani (Ruang Murid Kemendikdasmen)',
     badge: 'KEMENDIKDASMEN · RUANG MURID',
     description:
-      'Karya materi pembelajaran resmi yang terbit di platform Ruang Murid Kemendikdasmen untuk membimbing siswa memahami kebugaran jasmani secara menyenangkan.',
+      'Karya materi pembelajaran resmi yang terbit di platform Ruang Murid Kemendikdasmen untuk membimbing murid memahami kebugaran jasmani secara menyenangkan.',
     url: 'https://murid.kemendikdasmen.go.id/sumber-belajar/sub-unit/f2d42a94-cbd0-49dd-a4e8-594f5d781e55/materi/petualangan-kebugaran-jasmani-c55e805c-e9fa-48c9-bc9b-10df6b9e2efa',
     ctaLabel: 'Buka di Ruang Murid ↗',
     accent: 'rose',
@@ -334,7 +334,7 @@ export const DIGITAL_WORKS_CATALOG: DigitalWorkItem[] = [
     title: 'GAME PEMANASAN PJOK SD FASE A KELAS 1-2',
     badge: 'KARYA DESAIN · LYNK.ID',
     description:
-      'Desain media & permainan pemanasan PJOK khusus peserta didik SD Fase A (Kelas 1–2) untuk mengawali pembelajaran gerak dengan seru, terstruktur, dan menarik.',
+      'Desain media & permainan pemanasan PJOK khusus murid SD Fase A (Kelas 1–2) untuk mengawali pembelajaran gerak dengan seru, terstruktur, dan menarik.',
     url: 'https://lynk.id/arisensei/xg8ypq9y8ze6',
     ctaLabel: 'Buka Karya Desain ↗',
     accent: 'amber',
@@ -798,7 +798,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   introBio:
     'Saya Ariansyah Imran, S.Pd., Gr. Seorang pendidik PJOK yang tertarik pada teknologi pendidikan, desain grafis, konten kreatif, dan pengembangan solusi digital untuk guru di Indonesia.',
   aboutBio:
-    'Dikenal juga sebagai Ari Sensei, saya adalah seorang pendidik Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK) yang berfokus pada integrasi teknologi pendidikan, desain komunikasi visual, serta pengembangan solusi digital praktis untuk membantu guru dan siswa belajar lebih bermakna.',
+    'Dikenal juga sebagai Ari Sensei, saya adalah seorang pendidik Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK) yang berfokus pada integrasi teknologi pendidikan, desain komunikasi visual, serta pengembangan solusi digital praktis untuk membantu guru dan murid belajar lebih bermakna.',
   tagline: 'BERBAGI ILMU · BERKARYA · MENGINSPIRASI',
   heroTransform: { scale: 100, offsetY: 0, offsetX: 0, locked: false },
   photos: { ...PHOTO_CONFIG },
@@ -831,30 +831,30 @@ export const DEFAULT_ARTICLES: ContentItem[] = [
       '#38bdf8',
       '#10b981'
     ),
-    body: `Pembelajaran Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK) di era modern tidak lagi sekadar berfokus pada penguasaan keterampilan teknis cabang olahraga semata. Melalui pendekatan Pembelajaran Mendalam (Deep Learning) yang terintegrasi dengan Kurikulum Merdeka, guru PJOK berperan membangun kesadaran gerak, kebugaran sepanjang hayat, serta karakter kolaboratif peserta didik.
+    body: `Pembelajaran Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK) di era modern tidak lagi sekadar berfokus pada penguasaan keterampilan teknis cabang olahraga semata. Melalui pendekatan Pembelajaran Mendalam (Deep Learning) yang terintegrasi dengan Kurikulum Merdeka, guru PJOK berperan membangun kesadaran gerak, kebugaran sepanjang hayat, serta karakter kolaboratif murid.
 
 1. Tiga Pilar Utama Deep Learning dalam PJOK
-• Mindful Learning (Berkesadaran): Siswa memahami alasan ilmiah dan manfaat kesehatan di balik setiap gerakan pemanasan, latihan inti, hingga pendinginan.
+• Mindful Learning (Berkesadaran): Murid memahami alasan ilmiah dan manfaat kesehatan di balik setiap gerakan pemanasan, latihan inti, hingga pendinginan.
 • Meaningful Learning (Bermakna): Aktivitas fisik dikaitkan langsung dengan kebiasaan hidup sehat sehari-hari, ergonomi tubuh, nutrisi, dan manajemen kebugaran mandiri.
-• Joyful Learning (Menggembirakan): Desain permainan yang inklusif sehingga seluruh siswa—baik yang memiliki kemampuan motorik tinggi maupun pemula—merasa aman, tertantang, dan gembira bergerak.
+• Joyful Learning (Menggembirakan): Desain permainan yang inklusif sehingga seluruh murid—baik yang memiliki kemampuan motorik tinggi maupun pemula—merasa aman, tertantang, dan gembira bergerak.
 
 2. Tahapan Implementasi Praktis di Lapangan
 a) Asesmen Diagnostik Kebugaran & Minat Gerak
 Sebelum memulai unit materi permainan bola besar atau atletik, lakukan pemetaan sederhana menggunakan kuesioner kesiapan fisik dan observasi gerak lokomotor dasar.
 
 b) Modifikasi Permainan (Teaching Games for Understanding / TGfU)
-Alih-alih langsung meminta siswa menghafal aturan baku permainan dewasa, gunakan pendekatan TGfU:
+Alih-alih langsung meminta murid menghafal aturan baku permainan dewasa, gunakan pendekatan TGfU:
 • Sajikan permainan modifikasi dengan ukuran lapangan lebih kecil dan bola yang ramah anak.
 • Ajukan pertanyaan pemantik saat jeda minum: "Bagaimana cara agar tim kalian bisa membuka ruang kosong lebih cepat?"
-• Biarkan siswa menemukan konsep taktis terlebih dahulu sebelum melatih teknik passing atau dribbling spesifik.
+• Biarkan murid menemukan konsep taktis terlebih dahulu sebelum melatih teknik passing atau dribbling spesifik.
 
 3. Integrasi Teknologi & Rubrik Asesmen Digital
-Gunakan perangkat tablet atau ponsel untuk merekam gerakan kelompok secara singkat (video feedback), lalu ajak siswa melakukan penilaian sebaya (peer-assessment) menggunakan rubrik 4 kriteria yang transparan.
+Gunakan perangkat tablet atau ponsel untuk merekam gerakan kelompok secara singkat (video feedback), lalu ajak murid melakukan penilaian sebaya (peer-assessment) menggunakan rubrik 4 kriteria yang transparan.
 
 FAQ (Tanya Jawab Seputar Deep Learning PJOK)
 • Apakah Deep Learning memerlukan alat olahraga yang mahal?
-Tidak. Inti Deep Learning terletak pada kualitas pertanyaan pemantik, modifikasi aturan permainan, dan refleksi siswa setelah beraktivitas.
-• Bagaimana cara menilai siswa yang kurang berbakat olahraga?
+Tidak. Inti Deep Learning terletak pada kualitas pertanyaan pemantik, modifikasi aturan permainan, dan refleksi murid setelah beraktivitas.
+• Bagaimana cara menilai murid yang kurang berbakat olahraga?
 Gunakan penilaian berbasis progres individu (growth mindset), partisipasi aktif, sportivitas, dan pemahaman konsep kesehatan.`,
     published: true,
   },
@@ -871,33 +871,33 @@ Gunakan penilaian berbasis progres individu (growth mindset), partisipasi aktif,
       '#818cf8',
       '#38bdf8'
     ),
-    body: `Transformasi digital di dunia pendidikan memberikan peluang besar bagi guru untuk memangkas waktu pengerjaan administrasi hingga 70%. Dengan memanfaatkan Artificial Intelligence (AI) secara etis dan terarah, guru dapat mengalokasikan lebih banyak energi untuk mendampingi perkembangan karakter dan kompetensi siswa di kelas.
+    body: `Transformasi digital di dunia pendidikan memberikan peluang besar bagi guru untuk memangkas waktu pengerjaan administrasi hingga 70%. Dengan memanfaatkan Artificial Intelligence (AI) secara etis dan terarah, guru dapat mengalokasikan lebih banyak energi untuk mendampingi perkembangan karakter dan kompetensi murid di kelas.
 
 1. Mengapa Guru Modern Perlu Menguasai Prompt Engineering?
 Kualitas output dari AI sangat bergantung pada kejelasan instruksi (prompt) yang diberikan. Guru yang menggunakan kerangka prompt terstruktur akan menghasilkan Modul Ajar yang kontekstual dengan kondisi sekolah, bukan sekadar teks generik.
 
 2. Rumus Prompting "R-K-T-F" untuk Perangkat Ajar
 • Role (Peran): "Bertindaklah sebagai Guru PJOK Ahli Kurikulum Merdeka..."
-• Konteks: "Saya mengajar siswa kelas VIII SMP dengan fasilitas lapangan multifungsi dan durasi 3x40 menit..."
+• Konteks: "Saya mengajar murid kelas VIII SMP dengan fasilitas lapangan multifungsi dan durasi 3x40 menit..."
 • Tugas: "Susunlah Modul Ajar materi Permainan Invasi (Bola Basket Modifikasi) lengkap dengan pertanyaan pemantik dan diferensiasi proses..."
 • Format: "Sajikan dalam bentuk tabel terstruktur beserta rubrik penilaian formatif."
 
 3. Rekomendasi Workflow Digital Guru Produktif
 a) Perencanaan ATP & Pemetaan CP: Gunakan asisten AI berbasis teks untuk memecah Capaian Pembelajaran (CP) menjadi indikator tujuan pembelajaran yang terukur.
-b) Desain LKPD & Infografis Visual: Padukan draf materi dengan platform desain visual modern agar lembar kerja siswa tampak profesional dan menarik minat baca.
-c) Generator Bank Soal HOTS & Studi Kasus: Buat skenario masalah nyata (real-world problem) yang melatih daya kritis siswa.
+b) Desain LKPD & Infografis Visual: Padukan draf materi dengan platform desain visual modern agar lembar kerja murid tampak profesional dan menarik minat baca.
+c) Generator Bank Soal HOTS & Studi Kasus: Buat skenario masalah nyata (real-world problem) yang melatih daya kritis murid.
 
 4. Etika dan Validasi Pedagogis
-Pastikan setiap dokumen yang dihasilkan AI selalu ditinjau ulang (human-in-the-loop). Sesuaikan bahasa, nilai kearifan lokal sekolah, serta keamanan fisik peserta didik sebelum diterapkan di kelas.
+Pastikan setiap dokumen yang dihasilkan AI selalu ditinjau ulang (human-in-the-loop). Sesuaikan bahasa, nilai kearifan lokal sekolah, serta keamanan fisik murid sebelum diterapkan di kelas.
 
 FAQ (Tanya Jawab AI untuk Pendidikan)
 • Apakah penggunaan AI untuk membuat modul ajar diperbolehkan?
-Sangat diperbolehkan selama AI digunakan sebagai asisten penyusun kerangka dan guru tetap melakukan kurasi serta penyesuaian sesuai kebutuhan nyata siswa di kelas.`,
+Sangat diperbolehkan selama AI digunakan sebagai asisten penyusun kerangka dan guru tetap melakukan kurasi serta penyesuaian sesuai kebutuhan nyata murid di kelas.`,
     published: true,
   },
   {
     id: 'demo-a3',
-    title: 'Panduan Desain Media Presentasi & Infografis Edukasi yang Memikat Fokus Siswa',
+    title: 'Panduan Desain Media Presentasi & Infografis Edukasi yang Memikat Fokus Murid',
     category: 'Desain Grafis',
     summary:
       'Prinsip hierarki tipografi, psikologi kontras warna, dan tata letak Bento Grid modern agar materi pembelajaran visual mudah dipahami generasi digital.',
@@ -908,7 +908,7 @@ Sangat diperbolehkan selama AI digunakan sebagai asisten penyusun kerangka dan g
       '#f59e0b',
       '#ec4899'
     ),
-    body: `Generasi siswa saat ini tumbuh di tengah ekosistem visual berkecepatan tinggi. Slide presentasi yang penuh dengan paragraf teks panjang tanpa hierarki visual akan membuat perhatian siswa cepat menurun dalam 5 menit pertama pelajaran.
+    body: `Generasi murid saat ini tumbuh di tengah ekosistem visual berkecepatan tinggi. Slide presentasi yang penuh dengan paragraf teks panjang tanpa hierarki visual akan membuat perhatian murid cepat menurun dalam 5 menit pertama pelajaran.
 
 1. Prinsip "Satu Slide, Satu Pesan Utama"
 Hindari memasukkan seluruh isi bab ke dalam satu layar presentasi. Batasi maksimal 35-45 kata per slide dan gunakan poin kunci yang diperkuat dengan ikon atau ilustrasi diagram yang relevan.
@@ -920,13 +920,13 @@ Hindari memasukkan seluruh isi bab ke dalam satu layar presentasi. Batasi maksim
 
 3. Rumus Kontras Warna 60-30-10
 • 60% Warna Dominan (Latar Belakang): Gunakan warna gelap elegan (Deep Navy/Slate) untuk layar proyektor di ruang terang, atau putih bersih (Clean Off-White) untuk modul cetak.
-• 30% Warna Sekunder (Kartu/Panel Bento): Kelompokkan informasi ke dalam kotak-kotak kartu (Bento Grid) agar mata siswa mudah memindai urutan materi.
+• 30% Warna Sekunder (Kartu/Panel Bento): Kelompokkan informasi ke dalam kotak-kotak kartu (Bento Grid) agar mata murid mudah memindai urutan materi.
 • 10% Warna Aksen (Sorotan Penting): Gunakan warna cerah seperti Sky Blue atau Emerald Green khusus untuk kata kunci, rumus penting, atau tombol instruksi.
 
 4. Checklist Sebelum Menampilkan Media di Kelas
 • Uji keterbacaan dari jarak 5 meter.
 • Pastikan setiap gambar memiliki resolusi tajam dan rasio aspek yang tidak gepeng (gunakan object-fit cover).
-• Sisipkan slide kuis interaktif setiap 10 menit untuk menjaga keterlibatan aktif peserta didik.`,
+• Sisipkan slide kuis interaktif setiap 10 menit untuk menjaga keterlibatan aktif murid.`,
     published: true,
   },
 ];
@@ -945,7 +945,7 @@ export const DEFAULT_PORTFOLIO: ContentItem[] = [
       '#38bdf8',
       '#3b82f6'
     ),
-    body: 'Koleksi karya visual edukatif beresolusi tinggi yang dirancang untuk memudahkan siswa memahami biomekanika gerak olahraga, pemanasan dinamis, dan pola hidup sehat.',
+    body: 'Koleksi karya visual edukatif beresolusi tinggi yang dirancang untuk memudahkan murid memahami biomekanika gerak olahraga, pemanasan dinamis, dan pola hidup sehat.',
     published: true,
   },
   {
@@ -961,7 +961,7 @@ export const DEFAULT_PORTFOLIO: ContentItem[] = [
       '#10b981',
       '#06b6d4'
     ),
-    body: 'Sistem berbasis web yang ringan diakses lewat HP maupun laptop, dilengkapi template Kurikulum Merdeka dan kalkulator rubrik kebugaran siswa.',
+    body: 'Sistem berbasis web yang ringan diakses lewat HP maupun laptop, dilengkapi template Kurikulum Merdeka dan kalkulator rubrik kebugaran murid.',
     published: true,
   },
   {
@@ -993,7 +993,7 @@ export const DEFAULT_PORTFOLIO: ContentItem[] = [
       '#f59e0b',
       '#38bdf8'
     ),
-    body: 'Karya desain permainan pemanasan PJOK untuk siswa SD Fase A (Kelas 1–2). Akses langsung karya lengkapnya di https://lynk.id/arisensei/xg8ypq9y8ze6',
+    body: 'Karya desain permainan pemanasan PJOK untuk murid SD Fase A (Kelas 1–2). Akses langsung karya lengkapnya di https://lynk.id/arisensei/xg8ypq9y8ze6',
     published: true,
   },
 ];

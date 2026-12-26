@@ -22,17 +22,17 @@ export interface ArticleDraftTemplate {
 export const ARTICLE_DRAFT_BANK: ArticleDraftTemplate[] = [
   {
     id: 'draft-pjok-pemanasan-sd',
-    title: 'Variasi Permainan Pemanasan PJOK Ramah Anak untuk Siswa SD Fase A (Kelas 1–2)',
+    title: 'Variasi Permainan Pemanasan PJOK Ramah Anak untuk Murid SD Fase A (Kelas 1–2)',
     category: 'Pendidikan PJOK',
     summary:
-      'Kumpulan aktivitas pemanasan dinamis berbentuk permainan tanpa alat mahal agar siswa kelas rendah antusias, aman, dan siap bergerak sejak menit pertama.',
+      'Kumpulan aktivitas pemanasan dinamis berbentuk permainan tanpa alat mahal agar murid kelas rendah antusias, aman, dan siap bergerak sejak menit pertama.',
     accentHex: '#38bdf8',
     secondaryHex: '#10b981',
     thumbShortTitle: 'Pemanasan PJOK SD',
     thumbSubtitle: 'Permainan Dinamis Fase A Kelas 1–2',
     personalNotePrompt:
-      'Ceritakan 1 permainan pemanasan yang paling disukai siswa Anda di lapangan dan durasi idealnya.',
-    body: `Pemanasan di kelas rendah Sekolah Dasar (Fase A, Kelas 1–2) sering menjadi tantangan tersendiri. Jika guru hanya menggunakan barisan statis dengan hitungan satu sampai delapan, konsentrasi siswa cepat terpecah dan antusiasme bergerak menurun. Mengubah pemanasan menjadi permainan terstruktur membantu tubuh siap beraktivitas sekaligus melatih fokus dan kedisiplinan sejak awal pelajaran.
+      'Ceritakan 1 permainan pemanasan yang paling disukai murid Anda di lapangan dan durasi idealnya.',
+    body: `Pemanasan di kelas rendah Sekolah Dasar (Fase A, Kelas 1–2) sering menjadi tantangan tersendiri. Jika guru hanya menggunakan barisan statis dengan hitungan satu sampai delapan, konsentrasi murid cepat terpecah dan antusiasme bergerak menurun. Mengubah pemanasan menjadi permainan terstruktur membantu tubuh siap beraktivitas sekaligus melatih fokus dan kedisiplinan sejak awal pelajaran.
 
 1. Mengapa Pemanasan Berbasis Permainan Lebih Efektif di Fase A?
 Pada usia 6–8 tahun, anak belajar paling baik melalui gerak eksploratif dan cerita imajinatif. Aktivitas yang menyerupai permainan meningkatkan denyut jantung secara bertahap, melatih koordinasi mata-kaki, serta memperkuat kesiapan otot tanpa terasa seperti latihan kaku.
@@ -42,13 +42,13 @@ a) Lampu Lalu Lintas Gerak
 Guru menyebutkan warna atau mengangkat kartu: "Hijau" berarti lari pelan, "Kuning" berarti jalan jinjit atau melompat kecil di tempat, dan "Merah" berarti berhenti seimbang dalam pose patung selama tiga detik.
 
 b) Tiru Hewan di Hutan
-Ajak siswa menirukan cara bergerak hewan secara bergantian: berjalan seperti kepiting, melompat seperti katak, merangkak pelan seperti beruang, dan merentangkan tangan seperti burung terbang. Setiap perpindahan melatih kelompok otot yang berbeda.
+Ajak murid menirukan cara bergerak hewan secara bergantian: berjalan seperti kepiting, melompat seperti katak, merangkak pelan seperti beruang, dan merentangkan tangan seperti burung terbang. Setiap perpindahan melatih kelompok otot yang berbeda.
 
 c) Sentuh Warna Aman
-Sebutkan satu warna yang ada di sekitar lapangan atau penanda kerucut (cone). Siswa berlari santai menyentuh area tersebut tanpa saling mendorong. Permainan ini mudah disesuaikan dengan ukuran halaman sekolah.
+Sebutkan satu warna yang ada di sekitar lapangan atau penanda kerucut (cone). Murid berlari santai menyentuh area tersebut tanpa saling mendorong. Permainan ini mudah disesuaikan dengan ukuran halaman sekolah.
 
 d) Estafet Lingkaran Ceria
-Bagi siswa menjadi beberapa kelompok kecil. Saat musik atau peluit berbunyi, siswa bergiliran berpindah melewati lintasan pendek dengan pola lari zig-zag ringan.
+Bagi murid menjadi beberapa kelompok kecil. Saat musik atau peluit berbunyi, murid bergiliran berpindah melewati lintasan pendek dengan pola lari zig-zag ringan.
 
 3. Checklist Keamanan Sebelum Memulai
 • Pastikan permukaan lapangan bebas dari kerikil tajam, genangan air, atau benda penghalang.
@@ -56,34 +56,34 @@ Bagi siswa menjadi beberapa kelompok kecil. Saat musik atau peluit berbunyi, sis
 • Gunakan aturan sederhana: tidak mendorong teman dan berhenti seketika saat peluit ditiup dua kali.
 • Akhiri pemanasan dengan peregangan dinamis ringan dan tarik napas bersama sebelum masuk ke materi inti.
 
-[Catatan Praktik Guru: Tambahkan 1–2 kalimat pengalaman nyata Anda saat menerapkan pemanasan ini—misalnya reaksi siswa atau penyesuaian ukuran lapangan di sekolah Anda.]
+[Catatan Praktik Guru: Tambahkan 1–2 kalimat pengalaman nyata Anda saat menerapkan pemanasan ini—misalnya reaksi murid atau penyesuaian ukuran lapangan di sekolah Anda.]
 
 FAQ (Pertanyaan Umum)
 • Apakah permainan pemanasan ini membutuhkan alat olahraga khusus?
 Tidak. Sebagian besar aktivitas cukup menggunakan suara peluit, garis lapangan, atau penanda sederhana seperti botol bekas berisi pasir.
-• Berapa lama durasi pemanasan yang ideal untuk siswa SD?
-Cukup 5 hingga 8 menit agar energi utama siswa tetap terjaga untuk aktivitas inti dan pendinginan.`,
+• Berapa lama durasi pemanasan yang ideal untuk murid SD?
+Cukup 5 hingga 8 menit agar energi utama murid tetap terjaga untuk aktivitas inti dan pendinginan.`,
   },
   {
     id: 'draft-pjok-asesmen-autentik',
-    title: 'Menyusun Rubrik Asesmen Autentik PJOK yang Adil untuk Seluruh Kemampuan Siswa',
+    title: 'Menyusun Rubrik Asesmen Autentik PJOK yang Adil untuk Seluruh Kemampuan Murid',
     category: 'Pendidikan PJOK',
     summary:
       'Cara merancang instrumen penilaian gerak yang menilai proses, sportivitas, dan perkembangan individu—bukan sekadar kecepatan atau skor cabang olahraga.',
     accentHex: '#10b981',
     secondaryHex: '#0ea5e9',
     thumbShortTitle: 'Rubrik Asesmen PJOK',
-    thumbSubtitle: 'Penilaian Proses & Progres Siswa',
+    thumbSubtitle: 'Penilaian Proses & Progres Murid',
     personalNotePrompt:
-      'Tuliskan contoh indikator penilaian favorit yang paling mudah Anda amati saat memegang banyak siswa.',
-    body: `Salah satu dilema klasik dalam pengajaran PJOK adalah menilai siswa dengan latar belakang kemampuan fisik yang sangat beragam. Jika penilaian hanya mengandalkan waktu lari tercepat atau jumlah poin masuk, siswa pemula mudah merasa minder meskipun sudah berusaha maksimal. Rubrik asesmen autentik hadir untuk memastikan penilaian berjalan adil, transparan, dan mendorong budaya hidup aktif.
+      'Tuliskan contoh indikator penilaian favorit yang paling mudah Anda amati saat memegang banyak murid.',
+    body: `Salah satu dilema klasik dalam pengajaran PJOK adalah menilai murid dengan latar belakang kemampuan fisik yang sangat beragam. Jika penilaian hanya mengandalkan waktu lari tercepat atau jumlah poin masuk, murid pemula mudah merasa minder meskipun sudah berusaha maksimal. Rubrik asesmen autentik hadir untuk memastikan penilaian berjalan adil, transparan, dan mendorong budaya hidup aktif.
 
 1. Tiga Dimensi Utama Penilaian PJOK
 a) Keterampilan Gerak (Psikomotor)
 Fokus pada kualitas koordinasi, kelancaran rangkaian gerak, dan peningkatan dari pertemuan awal hingga akhir unit.
 
 b) Pemahaman Konsep (Kognitif)
-Mengukur apakah siswa mengerti alasan di balik aturan permainan, teknik dasar yang aman, dan manfaat aktivitas fisik bagi kesehatan.
+Mengukur apakah murid mengerti alasan di balik aturan permainan, teknik dasar yang aman, dan manfaat aktivitas fisik bagi kesehatan.
 
 c) Sikap & Sportivitas (Afektif)
 Mengamati kejujuran saat bermain, kesediaan bekerja sama dalam tim, kepedulian terhadap keselamatan teman, serta kemampuan menerima hasil pertandingan.
@@ -95,11 +95,11 @@ Mengamati kejujuran saat bermain, kesediaan bekerja sama dalam tim, kepedulian t
 • Level 4 (Mahir): Mengombinasikan keterampilan dengan kesadaran taktis, menjaga sportivitas tinggi, serta mampu membantu teman satu tim.
 
 3. Strategi Penilaian Cepat untuk Kelas Besar
-• Gunakan lembar observasi singkat dengan 3–4 nama siswa fokus per sesi permainan (penilaian bergilir).
+• Gunakan lembar observasi singkat dengan 3–4 nama murid fokus per sesi permainan (penilaian bergilir).
 • Manfaatkan penilaian sebaya (peer-assessment) berpasangan untuk latihan teknik dasar sederhana.
 • Simpan catatan awal (diagnostik) agar perkembangan tiap individu benar-benar terlihat di akhir bab.
 
-[Catatan Praktik Guru: Sertakan 1 contoh situasi penilaian di kelas Anda yang menunjukkan kemajuan siswa dari pemula menjadi lebih percaya diri.]
+[Catatan Praktik Guru: Sertakan 1 contoh situasi penilaian di kelas Anda yang menunjukkan kemajuan murid dari pemula menjadi lebih percaya diri.]
 
 FAQ (Pertanyaan Umum)
 • Apakah rubrik ini berlaku untuk SD, SMP, dan SMA?
@@ -110,14 +110,14 @@ Ya. Strukturnya sama, cukup sesuaikan tingkat kesulitan indikator keterampilan g
     title: 'Tips Manajemen Kelas Besar dan Keamanan Lapangan Saat Jam Pelajaran PJOK',
     category: 'Pendidikan PJOK',
     summary:
-      'Strategi menjaga ketertiban, waktu gerak aktif (MVPA), serta standar keselamatan peserta didik ketika mengajar satu rombongan belajar penuh di ruang terbuka.',
+      'Strategi menjaga ketertiban, waktu gerak aktif (MVPA), serta standar keselamatan murid ketika mengajar satu rombongan belajar penuh di ruang terbuka.',
     accentHex: '#0ea5e9',
     secondaryHex: '#6366f1',
     thumbShortTitle: 'Manajemen Lapangan',
     thumbSubtitle: 'Kelas Besar, Tertib & Aktif Bergerak',
     personalNotePrompt:
       'Bagikan aturan isyarat peluit atau formasi baris yang biasa Anda pakai di sekolah.',
-    body: `Mengajar PJOK di luar ruangan memiliki dinamika yang jauh berbeda dibandingkan mengajar di dalam kelas. Ruang yang luas, suara lingkungan sekitar, dan antusiasme siswa dapat membuat waktu pelajaran habis hanya untuk menertibkan barisan. Manajemen kelas yang jelas membuat siswa bergerak lebih banyak dan aman.
+    body: `Mengajar PJOK di luar ruangan memiliki dinamika yang jauh berbeda dibandingkan mengajar di dalam kelas. Ruang yang luas, suara lingkungan sekitar, dan antusiasme murid dapat membuat waktu pelajaran habis hanya untuk menertibkan barisan. Manajemen kelas yang jelas membuat murid bergerak lebih banyak dan aman.
 
 1. Bangun Sistem Isyarat yang Konsisten
 Sepakati kode sederhana sejak minggu pertama semester:
@@ -126,18 +126,18 @@ Sepakati kode sederhana sejak minggu pertama semester:
 • Satu tiupan panjang: Berkumpul di titik setengah lingkaran guru dalam hitungan sepuluh detik.
 
 2. Kurangi Waktu Antre dengan Sistem Pos (Station Rotation)
-Hindari membuat satu antrean panjang berisi 30 siswa untuk satu buah bola. Pecah kelas menjadi 4–5 kelompok kecil yang berpindah pos setiap 5–7 menit. Dengan pola ini, hampir semua siswa aktif bergerak secara bersamaan.
+Hindari membuat satu antrean panjang berisi 30 murid untuk satu buah bola. Pecah kelas menjadi 4–5 kelompok kecil yang berpindah pos setiap 5–7 menit. Dengan pola ini, hampir semua murid aktif bergerak secara bersamaan.
 
 3. Standar Keamanan Praktis di Lapangan
-• Lakukan pengecekan cepat area sebelum siswa keluar kelas (batu, permukaan licin, tiang tanpa pengaman).
-• Arahkan posisi siswa membelakangi sinar matahari saat mendengarkan penjelasan singkat.
+• Lakukan pengecekan cepat area sebelum murid keluar kelas (batu, permukaan licin, tiang tanpa pengaman).
+• Arahkan posisi murid membelakangi sinar matahari saat mendengarkan penjelasan singkat.
 • Jadwalkan jeda minum rutin, terutama pada jam pelajaran siang hari.
 • Siapkan kotak P3K dasar dan pahami prosedur penanganan pertama untuk luka lecet atau keseleo ringan.
 
 4. Penjelasan Singkat, Praktik Lebih Lama
-Usahakan setiap sesi instruksi tidak lebih dari 2–3 menit. Tunjukkan contoh gerakan secara visual agar siswa langsung memahami tugas sebelum kembali aktif bergerak.
+Usahakan setiap sesi instruksi tidak lebih dari 2–3 menit. Tunjukkan contoh gerakan secara visual agar murid langsung memahami tugas sebelum kembali aktif bergerak.
 
-[Catatan Praktik Guru: Tuliskan cara Anda menyiasati keterbatasan alat atau luas lapangan agar seluruh siswa tetap kebagian giliran bergerak.]
+[Catatan Praktik Guru: Tuliskan cara Anda menyiasati keterbatasan alat atau luas lapangan agar seluruh murid tetap kebagian giliran bergerak.]
 
 FAQ (Pertanyaan Umum)
 • Apa yang dilakukan jika cuaca tiba-tiba hujan saat jam PJOK?
@@ -148,20 +148,20 @@ Siapkan skenario cadangan di ruang kelas atau selasar, seperti kuis aturan olahr
     title: 'Membangun Kebiasaan Kebugaran Jasmani Mandiri di Kalangan Pelajar Era Digital',
     category: 'Pendidikan PJOK',
     summary:
-      'Langkah realistis mengajak siswa mengurangi waktu duduk terlalu lama melalui jurnal aktivitas fisik sederhana, tantangan ringan, dan refleksi kesehatan.',
+      'Langkah realistis mengajak murid mengurangi waktu duduk terlalu lama melalui jurnal aktivitas fisik sederhana, tantangan ringan, dan refleksi kesehatan.',
     accentHex: '#22c55e',
     secondaryHex: '#38bdf8',
     thumbShortTitle: 'Kebugaran Mandiri',
     thumbSubtitle: 'Gaya Hidup Aktif untuk Pelajar',
     personalNotePrompt:
-      'Tambahkan contoh kebiasaan sehat sederhana yang sering Anda anjurkan kepada siswa di luar jam sekolah.',
+      'Tambahkan contoh kebiasaan sehat sederhana yang sering Anda anjurkan kepada murid di luar jam sekolah.',
     body: `Waktu layar yang semakin tinggi membuat banyak pelajar menghabiskan sebagian besar hari dalam posisi duduk. Mata pelajaran PJOK memiliki peran strategis untuk tidak hanya melatih gerak selama jam sekolah, tetapi juga menumbuhkan kebiasaan hidup aktif yang bertahan hingga dewasa.
 
 1. Ubah Target dari "Atletis" Menjadi "Aktif Setiap Hari"
-Tidak semua siswa perlu menjadi atlet cabang tertentu. Yang jauh lebih penting adalah membangun rutinitas bergerak 30–60 menit per hari melalui jalan kaki, bersepeda, peregangan pagi, membantu pekerjaan rumah, atau permainan ringan bersama teman.
+Tidak semua murid perlu menjadi atlet cabang tertentu. Yang jauh lebih penting adalah membangun rutinitas bergerak 30–60 menit per hari melalui jalan kaki, bersepeda, peregangan pagi, membantu pekerjaan rumah, atau permainan ringan bersama teman.
 
 2. Gunakan Jurnal Kebugaran Mini 7 Hari
-Ajak siswa mencatat aktivitas fisik ringan selama satu minggu menggunakan format sederhana:
+Ajak murid mencatat aktivitas fisik ringan selama satu minggu menggunakan format sederhana:
 • Jenis aktivitas yang dilakukan.
 • Perkiraan durasi (menit).
 • Perasaan tubuh setelah bergerak (segar, lelah ringan, lebih fokus).
@@ -169,12 +169,12 @@ Ajak siswa mencatat aktivitas fisik ringan selama satu minggu menggunakan format
 Pendekatan ini melatih kesadaran diri tanpa memberi tekanan angka yang memberatkan.
 
 3. Tantangan Kelas Inklusif Tanpa Kompetisi Berlebihan
-Alih-alih membandingkan siapa yang terkuat, buat target bersama satu kelas—misalnya seluruh kelas mengumpulkan total menit gerak aktif dalam seminggu. Siswa yang biasanya pasif akan merasa kontribusinya tetap dihargai.
+Alih-alih membandingkan siapa yang terkuat, buat target bersama satu kelas—misalnya seluruh kelas mengumpulkan total menit gerak aktif dalam seminggu. Murid yang biasanya pasif akan merasa kontribusinya tetap dihargai.
 
 4. Libatkan Edukasi Tidur dan Hidrasi
 Kebugaran jasmani tidak lepas dari pola istirahat dan minum air putih yang cukup. Sisipkan diskusi singkat 3 menit mengenai dampak begadang terhadap fokus belajar dan kesiapan tubuh saat berolahraga pagi.
 
-[Catatan Praktik Guru: Ceritakan tantangan nyata yang paling sering muncul terkait gaya hidup sedentari siswa di sekolah Anda.]
+[Catatan Praktik Guru: Ceritakan tantangan nyata yang paling sering muncul terkait gaya hidup sedentari murid di sekolah Anda.]
 
 FAQ (Pertanyaan Umum)
 • Apakah jurnal kebugaran harus berbentuk aplikasi?
@@ -212,43 +212,43 @@ Pastikan setiap tujuan pembelajaran benar-benar sesuai dengan kalender efektif s
 
 FAQ (Pertanyaan Umum)
 • Apakah ATP boleh diubah di tengah semester?
-Boleh. ATP adalah dokumen kerja yang fleksibel dan dapat disesuaikan berdasarkan hasil refleksi dan kesiapan belajar siswa.`,
+Boleh. ATP adalah dokumen kerja yang fleksibel dan dapat disesuaikan berdasarkan hasil refleksi dan kesiapan belajar murid.`,
   },
   {
     id: 'draft-km-diferensiasi-pjok',
     title: 'Menerapkan Pembelajaran Berdiferensiasi di Kelas PJOK Tanpa Menambah Beban Guru',
     category: 'Kurikulum Merdeka',
     summary:
-      'Contoh nyata diferensiasi proses, alat, dan tingkat tantangan permainan agar siswa mahir tetap tertantang dan siswa pemula tetap percaya diri.',
+      'Contoh nyata diferensiasi proses, alat, dan tingkat tantangan permainan agar murid mahir tetap tertantang dan murid pemula tetap percaya diri.',
     accentHex: '#818cf8',
     secondaryHex: '#10b981',
     thumbShortTitle: 'Diferensiasi PJOK',
     thumbSubtitle: 'Strategi Inklusif di Lapangan',
     personalNotePrompt:
-      'Berikan contoh modifikasi aturan atau alat yang pernah berhasil membantu siswa pemula di kelas Anda.',
-    body: `Di dalam satu kelas PJOK, selalu ada siswa yang sudah aktif di klub olahraga berdampingan dengan siswa yang baru pertama kali mencoba teknik dasar. Pembelajaran berdiferensiasi bukan berarti guru harus menyiapkan 30 rencana berbeda, melainkan menyediakan pilihan tantangan yang pas pada aktivitas yang sama.
+      'Berikan contoh modifikasi aturan atau alat yang pernah berhasil membantu murid pemula di kelas Anda.',
+    body: `Di dalam satu kelas PJOK, selalu ada murid yang sudah aktif di klub olahraga berdampingan dengan murid yang baru pertama kali mencoba teknik dasar. Pembelajaran berdiferensiasi bukan berarti guru harus menyiapkan 30 rencana berbeda, melainkan menyediakan pilihan tantangan yang pas pada aktivitas yang sama.
 
 1. Diferensiasi Alat (Equipment Modification)
 Gunakan ukuran bola, tinggi net, atau berat alat yang bervariasi. Contohnya, saat belajar passing bola voli, kelompok pemula dapat memakai bola ringan yang memantul lebih pelan, sementara kelompok mahir menggunakan bola standar.
 
 2. Diferensiasi Jarak dan Target
-Dalam aktivitas lempar tangkap atau menembak ke sasaran, sediakan tiga garis jarak berbeda (dekat, sedang, jauh). Siswa bebas memulai dari garis yang sesuai dengan kesiapan masing-masing lalu naik tingkat setelah merasa nyaman.
+Dalam aktivitas lempar tangkap atau menembak ke sasaran, sediakan tiga garis jarak berbeda (dekat, sedang, jauh). Murid bebas memulai dari garis yang sesuai dengan kesiapan masing-masing lalu naik tingkat setelah merasa nyaman.
 
 3. Diferensiasi Aturan Permainan (Prinsip STEP)
 Gunakan panduan Space (ruang), Task (tugas), Equipment (alat), dan People (jumlah pemain) untuk mengatur tingkat kesulitan tanpa memisahkan kelas menjadi kelompok yang terasa memberi label.
 
 4. Umpan Balik yang Fokus pada Usaha & Strategi
-Berikan apresiasi spesifik, misalnya "Posisi lututmu sudah lebih siap saat menerima bola," alih-alih sekadar "Bagus" atau "Kurang tepat." Umpan balik konkret membantu setiap siswa tahu langkah perbaikan berikutnya.
+Berikan apresiasi spesifik, misalnya "Posisi lututmu sudah lebih siap saat menerima bola," alih-alih sekadar "Bagus" atau "Kurang tepat." Umpan balik konkret membantu setiap murid tahu langkah perbaikan berikutnya.
 
-[Catatan Praktik Guru: Ceritakan satu contoh bagaimana modifikasi kecil membuat siswa yang sebelumnya ragu jadi lebih berani mencoba.]
+[Catatan Praktik Guru: Ceritakan satu contoh bagaimana modifikasi kecil membuat murid yang sebelumnya ragu jadi lebih berani mencoba.]
 
 FAQ (Pertanyaan Umum)
 • Apakah memberi pilihan jarak berbeda terasa tidak adil?
-Justru sebaliknya. Keadilan dalam pembelajaran berarti setiap siswa mendapat peluang sukses dan tantangan yang sesuai dengan titik awal kemampuannya.`,
+Justru sebaliknya. Keadilan dalam pembelajaran berarti setiap murid mendapat peluang sukses dan tantangan yang sesuai dengan titik awal kemampuannya.`,
   },
   {
     id: 'draft-km-refleksi-akhir',
-    title: '5 Pertanyaan Refleksi Akhir Jam PJOK yang Membangun Kesadaran Gerak Siswa',
+    title: '5 Pertanyaan Refleksi Akhir Jam PJOK yang Membangun Kesadaran Gerak Murid',
     category: 'Kurikulum Merdeka',
     summary:
       'Panduan menutup sesi olahraga selama 3–5 menit dengan tanya jawab bermakna agar pembelajaran tidak berhenti di aktivitas fisik semata.',
@@ -257,8 +257,8 @@ Justru sebaliknya. Keadilan dalam pembelajaran berarti setiap siswa mendapat pel
     thumbShortTitle: 'Refleksi Akhir PJOK',
     thumbSubtitle: 'Penutup Bermakna 3–5 Menit',
     personalNotePrompt:
-      'Tambahkan satu kalimat pertanyaan penutup yang paling sering Anda tanyakan ke siswa saat pendinginan.',
-    body: `Banyak jam pelajaran PJOK berakhir terburu-buru saat bel berbunyi tanpa momen pendinginan mental dan refleksi. Padahal, jeda 3–5 menit terakhir adalah waktu emas untuk membantu siswa mengaitkan pengalaman bermain dengan pemahaman hidup sehat dan nilai karakter.
+      'Tambahkan satu kalimat pertanyaan penutup yang paling sering Anda tanyakan ke murid saat pendinginan.',
+    body: `Banyak jam pelajaran PJOK berakhir terburu-buru saat bel berbunyi tanpa momen pendinginan mental dan refleksi. Padahal, jeda 3–5 menit terakhir adalah waktu emas untuk membantu murid mengaitkan pengalaman bermain dengan pemahaman hidup sehat dan nilai karakter.
 
 1. Lima Pertanyaan Refleksi Siap Pakai
 1. "Bagian gerakan mana yang hari ini paling menantang bagimu, dan cara apa yang kamu coba untuk mengatasinya?"
@@ -268,17 +268,17 @@ Justru sebaliknya. Keadilan dalam pembelajaran berarti setiap siswa mendapat pel
 5. "Satu kebiasaan gerak sederhana apa yang bisa kamu praktikkan di rumah minggu ini?"
 
 2. Cara Melakukannya Tanpa Menghabiskan Waktu
-• Ajak siswa menjawab dengan isyarat jempol (atas/tengah/bawah) sebelum memilih 1–2 siswa untuk bercerita singkat.
+• Ajak murid menjawab dengan isyarat jempol (atas/tengah/bawah) sebelum memilih 1–2 murid untuk bercerita singkat.
 • Lakukan bersamaan dengan gerakan peregangan statis dan pengaturan napas.
 • Untuk jenjang SMP/SMA, sesekali gunakan kartu keluar (exit slip) satu kalimat di buku catatan.
 
 3. Manfaat bagi Guru
-Jawaban singkat siswa memberi umpan balik langsung mengenai apakah instruksi sudah jelas, apakah tingkat permainan terlalu sulit, dan materi mana yang perlu diulang pada pertemuan berikutnya.
+Jawaban singkat murid memberi umpan balik langsung mengenai apakah instruksi sudah jelas, apakah tingkat permainan terlalu sulit, dan materi mana yang perlu diulang pada pertemuan berikutnya.
 
-[Catatan Praktik Guru: Tulis satu jawaban menarik dari siswa Anda yang menunjukkan pemahaman mereka mulai berkembang.]
+[Catatan Praktik Guru: Tulis satu jawaban menarik dari murid Anda yang menunjukkan pemahaman mereka mulai berkembang.]
 
 FAQ (Pertanyaan Umum)
-• Bagaimana jika siswa malu berbicara di depan kelas?
+• Bagaimana jika murid malu berbicara di depan kelas?
 Mulailah dari berbagi dengan teman sebangku/pasangan terlebih dahulu selama 30 detik (think-pair-share) sebelum meminta perwakilan bicara.`,
   },
   {
@@ -297,13 +297,13 @@ Mulailah dari berbagi dengan teman sebangku/pasangan terlebih dahulu selama 30 d
 
 1. Tiga Ide Proyek Kolaboratif yang Mudah Dijalankan
 a) Festival Permainan Tradisional Inklusif
-Siswa meriset permainan tradisional daerah, menulis panduan aturan ramah anak, mendesain poster ajakan, lalu memandu adik kelas bermain bersama.
+Murid meriset permainan tradisional daerah, menulis panduan aturan ramah anak, mendesain poster ajakan, lalu memandu adik kelas bermain bersama.
 
 b) Kampanye "Istirahat Aktif 10 Menit"
-Kelompok siswa menyusun rangkaian peregangan sederhana di kelas atau koridor untuk membantu teman-teman mengatasi pegal akibat belajar duduk lama.
+Kelompok murid menyusun rangkaian peregangan sederhana di kelas atau koridor untuk membantu teman-teman mengatasi pegal akibat belajar duduk lama.
 
 c) Media Edukasi Anti-Perundungan di Lapangan
-Siswa membuat infografis, video pendek, atau slogan positif tentang budaya saling menyemangati dan menerima kekalahan secara sportif saat pertandingan sekolah.
+Murid membuat infografis, video pendek, atau slogan positif tentang budaya saling menyemangati dan menerima kekalahan secara sportif saat pertandingan sekolah.
 
 2. Tahapan Pelaksanaan Singkat
 • Pengenalan isu: amati kebiasaan gerak atau interaksi bermain di sekolah.
@@ -315,21 +315,21 @@ Siswa membuat infografis, video pendek, atau slogan positif tentang budaya salin
 
 FAQ (Pertanyaan Umum)
 • Apakah proyek seperti ini wajib mengeluarkan biaya besar?
-Tidak. Prioritaskan barang sederhana, kreativitas siswa, serta fasilitas yang sudah dimiliki sekolah.`,
+Tidak. Prioritaskan barang sederhana, kreativitas murid, serta fasilitas yang sudah dimiliki sekolah.`,
   },
   {
     id: 'draft-edutech-ai-etis',
     title: 'Panduan Etis Menggunakan AI untuk Menyusun Perangkat Ajar Tanpa Kehilangan Sentuhan Guru',
     category: 'EduTech & AI',
     summary:
-      'Kerangka kerja praktis memanfaatkan kecerdasan buatan sebagai asisten draf administrasi sekaligus menjaga kualitas pedagogis dan konteks nyata siswa.',
+      'Kerangka kerja praktis memanfaatkan kecerdasan buatan sebagai asisten draf administrasi sekaligus menjaga kualitas pedagogis dan konteks nyata murid.',
     accentHex: '#818cf8',
     secondaryHex: '#0ea5e9',
     thumbShortTitle: 'AI Etis untuk Guru',
     thumbSubtitle: 'Human-in-the-Loop Perangkat Ajar',
     personalNotePrompt:
       'Tambahkan contoh bagian mana dari modul ajar yang selalu Anda revisi sendiri agar sesuai kondisi sekolah.',
-    body: `Kecerdasan buatan (AI) dapat membantu guru menghemat banyak waktu saat merancang kerangka dokumen pembelajaran. Namun, hasil dari AI hanyalah draf awal yang bersifat umum. Sentuhan profesional guru—memahami karakter kelas, budaya lokal, serta batas keamanan siswa—tetap menjadi kunci utama kualitas pendidikan.
+    body: `Kecerdasan buatan (AI) dapat membantu guru menghemat banyak waktu saat merancang kerangka dokumen pembelajaran. Namun, hasil dari AI hanyalah draf awal yang bersifat umum. Sentuhan profesional guru—memahami karakter kelas, budaya lokal, serta batas keamanan murid—tetap menjadi kunci utama kualitas pendidikan.
 
 1. Prinsip "Human-in-the-Loop"
 Perlakukan AI seperti asisten pembuat kerangka, bukan pengambil keputusan akhir. Setiap tujuan pembelajaran, soal evaluasi, dan instruksi aktivitas fisik wajib dibaca ulang serta diuji kelayakannya oleh guru.
@@ -337,17 +337,17 @@ Perlakukan AI seperti asisten pembuat kerangka, bukan pengambil keputusan akhir.
 2. Hal yang Efektif Dibantu oleh AI
 • Menyusun kerangka awal Alur Tujuan Pembelajaran dan daftar ide permainan modifikasi.
 • Merumuskan variasi pertanyaan pemantik dan rubrik deskriptif 4 level.
-• Menyederhanakan bahasa materi agar cocok dengan jenjang usia siswa.
+• Menyederhanakan bahasa materi agar cocok dengan jenjang usia murid.
 • Menghasilkan daftar ide proyek lintas mata pelajaran.
 
 3. Hal yang Wajib Disesuaikan Manual oleh Guru
-• Kondisi sarana lapangan, jumlah alat, dan jumlah siswa aktual.
+• Kondisi sarana lapangan, jumlah alat, dan jumlah murid aktual.
 • Keamanan fisik gerakan untuk anak dengan kebutuhan khusus atau riwayat cedera.
 • Konteks lokal, nama permainan daerah, dan nilai karakter sekolah.
 • Verifikasi fakta ilmiah kesehatan atau regulasi kurikulum terbaru agar selalu akurat.
 
-4. Lindungi Privasi Data Siswa
-Hindari memasukkan nama lengkap, alamat, nilai pribadi, atau identitas sensitif siswa ke dalam alat AI publik. Gunakan kode anonim (misalnya "Siswa A") saat meminta bantuan pengolahan format instrumen.
+4. Lindungi Privasi Data Murid
+Hindari memasukkan nama lengkap, alamat, nilai pribadi, atau identitas sensitif murid ke dalam alat AI publik. Gunakan kode anonim (misalnya "Murid A") saat meminta bantuan pengolahan format instrumen.
 
 [Catatan Praktik Guru: Tulis satu pengalaman nyata saat AI memberi ide awal yang bagus namun tetap perlu Anda ubah agar cocok di lapangan.]
 
@@ -366,27 +366,27 @@ Tidak, asalkan guru aktif melakukan kurasi, penyuntingan bahasa, dan penyesuaian
     thumbShortTitle: 'Game Edukasi Web',
     thumbSubtitle: 'Belajar Teori PJOK Secara Interaktif',
     personalNotePrompt:
-      'Bagikan respons siswa Anda saat mencoba kuis atau game edukasi interaktif di kelas.',
+      'Bagikan respons murid Anda saat mencoba kuis atau game edukasi interaktif di kelas.',
     body: `Tidak semua materi PJOK dipraktikkan di lapangan. Topik seperti konsep kebugaran jasmani terkait keterampilan, nutrisi seimbang, pertolongan pertama, serta peraturan pertandingan sering memerlukan penguatan teori di dalam kelas. Game edukasi berbasis web membuat sesi teori terasa lebih hidup dan mudah diingat.
 
 1. Keunggulan Media Berbasis Web Ringan
-• Tidak perlu instalasi rumit: siswa cukup membuka tautan melalui browser ponsel atau komputer laboratorium.
-• Umpan balik langsung: siswa langsung mengetahui alasan di balik jawaban benar atau keliru.
+• Tidak perlu instalasi rumit: murid cukup membuka tautan melalui browser ponsel atau komputer laboratorium.
+• Umpan balik langsung: murid langsung mengetahui alasan di balik jawaban benar atau keliru.
 • Ramah untuk belajar ulang di rumah maupun sebagai permainan beregu di depan layar proyektor kelas.
 
 2. Cara Mengintegrasikan Game ke dalam 15 Menit Teori
 • 3 menit pertama: ajukan pertanyaan pengantar terkait materi hari itu.
-• 8 menit inti: siswa memainkan tantangan secara berpasangan atau berkelompok sambil berdiskusi.
+• 8 menit inti: murid memainkan tantangan secara berpasangan atau berkelompok sambil berdiskusi.
 • 4 menit akhir: guru meluruskan konsep yang paling sering keliru dari hasil permainan.
 
 3. Menjaga Keseimbangan dengan Aktivitas Fisik
-Gunakan gim edukasi sebagai penguat konsep sebelum atau sesudah praktik di lapangan—bukan pengganti waktu gerak fisik siswa. Kombinasi belajar konsep yang menyenangkan dan praktik lapangan menghasilkan pemahaman yang lebih utuh.
+Gunakan gim edukasi sebagai penguat konsep sebelum atau sesudah praktik di lapangan—bukan pengganti waktu gerak fisik murid. Kombinasi belajar konsep yang menyenangkan dan praktik lapangan menghasilkan pemahaman yang lebih utuh.
 
-[Catatan Praktik Guru: Ceritakan satu materi teori PJOK yang dulu sulit diingat siswa lalu menjadi lebih mudah lewat media interaktif.]
+[Catatan Praktik Guru: Ceritakan satu materi teori PJOK yang dulu sulit diingat murid lalu menjadi lebih mudah lewat media interaktif.]
 
 FAQ (Pertanyaan Umum)
-• Bagaimana jika tidak semua siswa membawa ponsel ke sekolah?
-Gunakan satu layar proyektor di depan kelas dan mainkan secara beregu sehingga seluruh siswa tetap terlibat aktif tanpa memerlukan banyak perangkat.`,
+• Bagaimana jika tidak semua murid membawa ponsel ke sekolah?
+Gunakan satu layar proyektor di depan kelas dan mainkan secara beregu sehingga seluruh murid tetap terlibat aktif tanpa memerlukan banyak perangkat.`,
   },
   {
     id: 'draft-edutech-administrasi-digital',
@@ -407,7 +407,7 @@ Buat satu folder utama per tahun ajaran dengan empat subfolder tetap:
 • 01_Perangkat_Ajar (CP, ATP, Modul Ajar, Prota, Prosem).
 • 02_Asesmen_dan_Nilai (Rubrik, Daftar Nilai, Analisis Diagnostik).
 • 03_Jurnal_dan_Refleksi (Catatan Pertemuan, Presensi, Program Remedial).
-• 04_Dokumentasi_Praktik_Baik (Foto Kegiatan, Karya Siswa, Bahan Ajar).
+• 04_Dokumentasi_Praktik_Baik (Foto Kegiatan, Karya Murid, Bahan Ajar).
 
 2. Aturan Penamaan File yang Mudah Dicari
 Gunakan pola konsisten: "[Jenjang]_[Kelas]_[Topik]_[Tanggal/Revisi]".
@@ -447,33 +447,33 @@ Mulai cukup dari dokumen semester berjalan saja selama 20–30 menit. Tidak perl
 
 2. Contoh Perbandingan Prompt
 Kurang tepat: "Buatkan soal tentang kebugaran jasmani."
-Lebih baik: "Sebagai guru PJOK kelas VII SMP, buatkan 3 soal studi kasus tentang cara menyusun jadwal jalan kaki dan peregangan bagi siswa yang sering duduk lama. Sajikan dalam format: Skenario Singkat, Pertanyaan, dan Kunci Jawaban Analitis."
+Lebih baik: "Sebagai guru PJOK kelas VII SMP, buatkan 3 soal studi kasus tentang cara menyusun jadwal jalan kaki dan peregangan bagi murid yang sering duduk lama. Sajikan dalam format: Skenario Singkat, Pertanyaan, dan Kunci Jawaban Analitis."
 
 3. Iterasi Cepat dalam 2 Menit
-Jika draf pertama masih terlalu panjang atau terlalu teknis bahasanya, cukup lanjutkan dengan perintah perbaikan: "Ringkas agar muat satu halaman cetak" atau "Gunakan bahasa yang lebih mudah dipahami siswa kelas IV SD."
+Jika draf pertama masih terlalu panjang atau terlalu teknis bahasanya, cukup lanjutkan dengan perintah perbaikan: "Ringkas agar muat satu halaman cetak" atau "Gunakan bahasa yang lebih mudah dipahami murid kelas IV SD."
 
-[Catatan Praktik Guru: Bagikan satu tips kecil agar soal atau LKPD tetap sesuai dengan tingkat baca siswa di kelas Anda.]
+[Catatan Praktik Guru: Bagikan satu tips kecil agar soal atau LKPD tetap sesuai dengan tingkat baca murid di kelas Anda.]
 
 FAQ (Pertanyaan Umum)
-• Apakah soal hasil AI bisa langsung diberikan ke siswa?
-Selalu periksa ulang akurasi kunci jawaban, kejelasan kalimat, dan kesesuaian konteks sebelum dibagikan kepada peserta didik.`,
+• Apakah soal hasil AI bisa langsung diberikan ke murid?
+Selalu periksa ulang akurasi kunci jawaban, kejelasan kalimat, dan kesesuaian konteks sebelum dibagikan kepada murid.`,
   },
   {
     id: 'draft-desain-lkpd-rapi',
     title: 'Prinsip Mendesain LKPD Edukasi yang Jelas, Menarik, dan Hemat Tinta Saat Dicetak',
     category: 'Desain Edukasi',
     summary:
-      'Panduan tata letak lembar kerja siswa (margin, ruang tulis, hierarki judul, dan kontras hitam-putih) agar nyaman dibaca dan mudah digunakan di lapangan.',
+      'Panduan tata letak lembar kerja murid (margin, ruang tulis, hierarki judul, dan kontras hitam-putih) agar nyaman dibaca dan mudah digunakan di lapangan.',
     accentHex: '#f59e0b',
     secondaryHex: '#ec4899',
     thumbShortTitle: 'Desain LKPD Rapi',
     thumbSubtitle: 'Nyaman Dibaca & Hemat Tinta',
     personalNotePrompt:
-      'Ceritakan apakah siswa di sekolah Anda lebih nyaman memakai LKPD cetak satu halaman atau digital.',
-    body: `Lembar Kerja Peserta Didik (LKPD) yang tampak menarik di layar laptop belum tentu nyaman dipakai saat dicetak hitam-putih dan dibawa ke lapangan olahraga. Desain LKPD yang efektif selalu mengutamakan kejelasan instruksi dan ruang gerak tangan siswa saat menulis.
+      'Ceritakan apakah murid di sekolah Anda lebih nyaman memakai LKPD cetak satu halaman atau digital.',
+    body: `Lembar Kerja Murid (LKPD) yang tampak menarik di layar laptop belum tentu nyaman dipakai saat dicetak hitam-putih dan dibawa ke lapangan olahraga. Desain LKPD yang efektif selalu mengutamakan kejelasan instruksi dan ruang gerak tangan murid saat menulis.
 
 1. Prioritaskan Latar Putih dan Garis Bersih
-Hindari blok warna gelap besar di belakang teks karena menghabiskan banyak tinta dan menyulitkan siswa membaca hasil fotokopi. Gunakan kotak garis tipis (outline) dan warna aksen secukupnya pada judul bagian saja.
+Hindari blok warna gelap besar di belakang teks karena menghabiskan banyak tinta dan menyulitkan murid membaca hasil fotokopi. Gunakan kotak garis tipis (outline) dan warna aksen secukupnya pada judul bagian saja.
 
 2. Beri Ruang Kosong (Whitespace) yang Cukup
 • Atur margin minimal 1,5 cm di tiap sisi halaman.
@@ -481,16 +481,16 @@ Hindari blok warna gelap besar di belakang teks karena menghabiskan banyak tinta
 • Gunakan ukuran huruf isi minimal 11–12 pt dengan jarak baris lega (1,3–1,5).
 
 3. Susun Instruksi dengan Urutan Visual Jelas
-Letakkan identitas siswa (Nama, Kelas, Tanggal) di bagian atas. Kelompokkan tugas ke dalam 2–3 blok bernomor dengan ikon sederhana (misalnya: Amati, Lakukan, Refleksikan).
+Letakkan identitas murid (Nama, Kelas, Tanggal) di bagian atas. Kelompokkan tugas ke dalam 2–3 blok bernomor dengan ikon sederhana (misalnya: Amati, Lakukan, Refleksikan).
 
 4. Uji Cetak Satu Lembar Terlebih Dahulu
-Sebelum memperbanyak untuk satu kelas, selalu cetak satu lembar uji coba untuk memeriksa ketajaman ikon, keterbacaan garis tabel, dan kecukupan ruang tulisan siswa.
+Sebelum memperbanyak untuk satu kelas, selalu cetak satu lembar uji coba untuk memeriksa ketajaman ikon, keterbacaan garis tabel, dan kecukupan ruang tulisan murid.
 
-[Catatan Praktik Guru: Tulis elemen desain favorit Anda yang membuat siswa lebih semangat mengisi LKPD.]
+[Catatan Praktik Guru: Tulis elemen desain favorit Anda yang membuat murid lebih semangat mengisi LKPD.]
 
 FAQ (Pertanyaan Umum)
 • Berapa halaman ideal untuk satu kali pertemuan LKPD?
-Satu halaman (atau bolak-balik maksimal dua halaman) biasanya paling praktis dan tidak membebani siswa saat dibawa keluar kelas.`,
+Satu halaman (atau bolak-balik maksimal dua halaman) biasanya paling praktis dan tidak membebani murid saat dibawa keluar kelas.`,
   },
   {
     id: 'draft-desain-poster-lapangan',
@@ -503,8 +503,8 @@ Satu halaman (atau bolak-balik maksimal dua halaman) biasanya paling praktis dan
     thumbShortTitle: 'Poster Edukasi PJOK',
     thumbSubtitle: 'Keterbacaan & Kontras Tinggi',
     personalNotePrompt:
-      'Tambahkan contoh lokasi pemasangan poster edukasi yang paling sering dibaca siswa di sekolah Anda.',
-    body: `Poster edukasi yang dipasang di dinding sekolah atau papan informasi lapangan hanya memiliki waktu 3–5 detik untuk menarik perhatian siswa yang sedang berjalan. Jika penuh paragraf panjang dan warna yang saling bertabrakan, pesan keselamatan atau teknik gerak tidak akan terbaca.
+      'Tambahkan contoh lokasi pemasangan poster edukasi yang paling sering dibaca murid di sekolah Anda.',
+    body: `Poster edukasi yang dipasang di dinding sekolah atau papan informasi lapangan hanya memiliki waktu 3–5 detik untuk menarik perhatian murid yang sedang berjalan. Jika penuh paragraf panjang dan warna yang saling bertabrakan, pesan keselamatan atau teknik gerak tidak akan terbaca.
 
 1. Aturan 3 Tingkat Ukuran Informasi
 • Judul Utama: Pendek (3–6 kata), menggunakan huruf tebal tanpa dekorasi rumit agar jelas dari jarak 3–5 meter.
@@ -520,7 +520,7 @@ Poster pengingat yang efektif langsung menyampaikan tindakan konkret—contohnya
 4. Sesuaikan Ukuran Resolusi Cetak
 Pastikan file gambar memiliki ketajaman tinggi (umumnya 300 DPI untuk ukuran A3/A4) agar tulisan dan ilustrasi tidak pecah saat dicetak untuk mading atau ruang UKS.
 
-[Catatan Praktik Guru: Ceritakan satu tema poster olahraga yang paling sering ditanyakan atau diperhatikan siswa.]
+[Catatan Praktik Guru: Ceritakan satu tema poster olahraga yang paling sering ditanyakan atau diperhatikan murid.]
 
 FAQ (Pertanyaan Umum)
 • Berapa banyak jenis huruf yang sebaiknya dipakai dalam satu poster?
@@ -528,7 +528,7 @@ Cukup maksimal dua jenis huruf: satu huruf tegas untuk judul dan satu huruf sede
   },
   {
     id: 'draft-desain-slide-pjok',
-    title: 'Menata Slide Presentasi Materi Teori PJOK agar Tidak Membuat Siswa Cepat Bosan',
+    title: 'Menata Slide Presentasi Materi Teori PJOK agar Tidak Membuat Murid Cepat Bosan',
     category: 'Desain Edukasi',
     summary:
       'Panduan menyederhanakan teks di slide, memadukan diagram gerak, dan menyisipkan jeda interaksi singkat agar kelas teori tetap aktif.',
@@ -537,20 +537,20 @@ Cukup maksimal dua jenis huruf: satu huruf tegas untuk judul dan satu huruf sede
     thumbShortTitle: 'Slide Teori PJOK',
     thumbSubtitle: 'Ringkas, Visual & Interaktif',
     personalNotePrompt:
-      'Sisipkan cara favorit Anda mengajak siswa berinteraksi di tengah penayangan slide presentasi.',
-    body: `Salah satu penyebab utama siswa mengantuk saat jam teori PJOK di dalam kelas adalah slide presentasi yang penuh salinan teks buku. Presentasi yang baik bukan berfungsi sebagai pengganti catatan penuh, melainkan panduan visual yang membantu guru bercerita dan mengajak siswa berdiskusi.
+      'Sisipkan cara favorit Anda mengajak murid berinteraksi di tengah penayangan slide presentasi.',
+    body: `Salah satu penyebab utama murid mengantuk saat jam teori PJOK di dalam kelas adalah slide presentasi yang penuh salinan teks buku. Presentasi yang baik bukan berfungsi sebagai pengganti catatan penuh, melainkan panduan visual yang membantu guru bercerita dan mengajak murid berdiskusi.
 
 1. Gunakan Prinsip Ringkas per Slide
 Usahakan satu slide hanya memuat satu gagasan pokok dengan 3–4 poin pendek. Simpan detail panjang di catatan pembicara (speaker notes) guru agar layar proyektor tetap lega dan rapi.
 
 2. Perbesar Ukuran Huruf untuk Layar Proyektor
-Gunakan minimal ukuran 28–32 pt untuk judul dan 20–24 pt untuk poin penjelasan supaya siswa yang duduk di bangku belakang tetap bisa membaca dengan nyaman tanpa menyipitkan mata.
+Gunakan minimal ukuran 28–32 pt untuk judul dan 20–24 pt untuk poin penjelasan supaya murid yang duduk di bangku belakang tetap bisa membaca dengan nyaman tanpa menyipitkan mata.
 
 3. Sisipkan Slide Tanya Jawab Tiap 5–7 Menit
-Setelah menjelaskan dua atau tiga konsep, tampilkan satu slide berisi studi kasus foto atau pertanyaan tebak aturan. Minta siswa berdiskusi singkat dengan teman sebangku sebelum menampilkan jawabannya.
+Setelah menjelaskan dua atau tiga konsep, tampilkan satu slide berisi studi kasus foto atau pertanyaan tebak aturan. Minta murid berdiskusi singkat dengan teman sebangku sebelum menampilkan jawabannya.
 
 4. Akhiri dengan Ringkasan Satu Layar
-Tutup presentasi dengan satu slide rangkuman berisi tiga poin utama yang wajib diingat siswa dan kaitannya dengan praktik lapangan pada pertemuan berikutnya.
+Tutup presentasi dengan satu slide rangkuman berisi tiga poin utama yang wajib diingat murid dan kaitannya dengan praktik lapangan pada pertemuan berikutnya.
 
 [Catatan Praktik Guru: Tulis satu tips sederhana agar perpindahan dari penjelasan teori ke praktik lapangan tetap mulus.]
 
@@ -569,39 +569,39 @@ Ruang kelas yang terang dan banyak jendela biasanya lebih terbaca menggunakan te
     thumbShortTitle: 'Zona Denyut Nadi',
     thumbSubtitle: 'Rumus Praktis & Protokol Aman',
     personalNotePrompt:
-      'Tambahkan contoh aktivitas peregangan atau lari ringan yang biasa Anda gunakan untuk mengukur denyut nadi siswa.',
-    body: `Meminta siswa "berlari secukupnya" sering membuat latihan terlalu berat bagi sebagian siswa dan terlalu ringan bagi yang lain. Mengajarkan cara mengukur denyut nadi sendiri memberi bekal literasi kesehatan seumur hidup sekaligus memenuhi aspek ilmiah dalam pembelajaran PJOK jenjang SMA/SMK.
+      'Tambahkan contoh aktivitas peregangan atau lari ringan yang biasa Anda gunakan untuk mengukur denyut nadi murid.',
+    body: `Meminta murid "berlari secukupnya" sering membuat latihan terlalu berat bagi sebagian murid dan terlalu ringan bagi yang lain. Mengajarkan cara mengukur denyut nadi sendiri memberi bekal literasi kesehatan seumur hidup sekaligus memenuhi aspek ilmiah dalam pembelajaran PJOK jenjang SMA/SMK.
 
 1. Rumus Dasar yang Mudah Dipahami Pelajar
-• Denyut Nadi Maksimal (DNM) estimasi: 220 − usia (tahun). Contoh untuk siswa usia 16 tahun: 220 − 16 = 204 denyut per menit (dpm).
+• Denyut Nadi Maksimal (DNM) estimasi: 220 − usia (tahun). Contoh untuk murid usia 16 tahun: 220 − 16 = 204 denyut per menit (dpm).
 • Zona Pemanasan Ringan (50–60% DNM): sekitar 102–122 dpm.
 • Zona Kebugaran Aerobik Sedang (60–75% DNM): sekitar 122–153 dpm — paling ideal untuk melatih daya tahan jantung dan paru-paru pelajar.
 • Zona Intensitas Tinggi (di atas 80% DNM): cukup dipakai secara singkat pada atlet terlatih dan tidak wajib untuk jam kelas umum.
 
 2. Cara Mengukur Nadi Secara Akurat di Lapangan (Metode 15 Detik)
-a) Minta siswa meraba arteri radialis di pergelangan tangan (sisi ibu jari) menggunakan ujung jari telunjuk dan jari tengah — jangan memakai ibu jari karena memiliki denyut sendiri.
+a) Minta murid meraba arteri radialis di pergelangan tangan (sisi ibu jari) menggunakan ujung jari telunjuk dan jari tengah — jangan memakai ibu jari karena memiliki denyut sendiri.
 b) Hitung denyut selama 15 detik menggunakan stopwatch guru.
 c) Kalikan hasilnya dengan 4 untuk memperoleh perkiraan denyut per menit.
 Contoh: jika dalam 15 detik terhitung 28 denyut, maka 28 × 4 = 112 dpm.
 
 3. Kesalahan Umum yang Sering Terjadi & Solusinya
-• Siswa menekan pergelangan terlalu keras sehingga denyut tidak terasa → arahkan untuk menyentuh ringan sampai detak berirama ditemukan sebelum aba-aba "Mulai".
+• Murid menekan pergelangan terlalu keras sehingga denyut tidak terasa → arahkan untuk menyentuh ringan sampai detak berirama ditemukan sebelum aba-aba "Mulai".
 • Mengukur terlalu lama setelah berhenti sehingga nadi sudah turun → beri instruksi langsung mencari nadi dalam 5 detik pertama setelah peluit berhenti.
-• Memaksakan target angka seragam untuk seluruh kelas → tekankan bahwa setiap siswa memantau progres pribadinya masing-masing.
+• Memaksakan target angka seragam untuk seluruh kelas → tekankan bahwa setiap murid memantau progres pribadinya masing-masing.
 
 4. Lembar Pengamatan Tiga Tahap (Siap Pakai)
-Minta siswa mencatat tiga angka pada satu kartu kecil:
+Minta murid mencatat tiga angka pada satu kartu kecil:
 • Nadi Istirahat (sebelum pemanasan, duduk tenang 2 menit).
 • Nadi Latihan (tepat setelah aktivitas inti 6–8 menit).
 • Nadi Pemulihan (2 menit setelah pendinginan).
 
-[Catatan Praktik Guru: Ceritakan 1 pertanyaan siswa yang paling sering muncul saat pertama kali belajar menghitung nadi sendiri.]
+[Catatan Praktik Guru: Ceritakan 1 pertanyaan murid yang paling sering muncul saat pertama kali belajar menghitung nadi sendiri.]
 
 FAQ (Pertanyaan Umum)
-• Apakah siswa wajib memiliki smartwatch atau jam pelacak detak jantung?
-Tidak. Metode perabaan manual 15 detik akurat untuk edukasi dasar, gratis, dan melatih siswa lebih peka terhadap respons tubuh sendiri.
-• Apa yang harus dilakukan jika siswa mengeluh pusing atau sesak saat latihan?
-Hentikan aktivitas siswa tersebut seketika, arahkan duduk di tempat teduh dengan posisi nyaman, beri minum bertahap, dan hubungi petugas UKS atau orang tua sesuai prosedur sekolah.`,
+• Apakah murid wajib memiliki smartwatch atau jam pelacak detak jantung?
+Tidak. Metode perabaan manual 15 detik akurat untuk edukasi dasar, gratis, dan melatih murid lebih peka terhadap respons tubuh sendiri.
+• Apa yang harus dilakukan jika murid mengeluh pusing atau sesak saat latihan?
+Hentikan aktivitas murid tersebut seketika, arahkan duduk di tempat teduh dengan posisi nyaman, beri minum bertahap, dan hubungi petugas UKS atau orang tua sesuai prosedur sekolah.`,
   },
   {
     id: 'draft-edutech-panduan-laptop-guru',
@@ -658,23 +658,23 @@ Tidak perlu, kecuali mengajar mata pelajaran desain 3D berat atau editing video 
     thumbSubtitle: 'Objektif, Adil & Transparan',
     personalNotePrompt:
       'Ceritakan cara Anda menyampaikan kriteria penilaian praktik sebelum hari ujian berlangsung.',
-    body: `Ujian praktik PJOK kerap memicu kebingungan nilai apabila kriteria tidak diumumkan sejak awal atau guru menguji puluhan siswa sendirian dengan satu alur antrean panjang. Dengan sistem penilaian terstruktur, ujian berjalan lancar, selesai tepat waktu, dan setiap siswa memahami dasar skor yang diterimanya.
+    body: `Ujian praktik PJOK kerap memicu kebingungan nilai apabila kriteria tidak diumumkan sejak awal atau guru menguji puluhan murid sendirian dengan satu alur antrean panjang. Dengan sistem penilaian terstruktur, ujian berjalan lancar, selesai tepat waktu, dan setiap murid memahami dasar skor yang diterimanya.
 
 1. Bagikan Rubrik Minimal Satu Minggu Sebelum Ujian
-Berikan siswa gambaran jelas mengenai tiga hal:
+Berikan murid gambaran jelas mengenai tiga hal:
 • Gerakan atau rangkaian tugas apa yang akan diuji.
 • Empat level skor beserta contoh deskripsi konkretnya (misalnya: sikap awal, pelaksanaan, akhiran, dan kepatuhan aturan).
-• Jumlah kesempatan percobaan yang adil bagi setiap siswa.
+• Jumlah kesempatan percobaan yang adil bagi setiap murid.
 
 2. Terapkan Format 2 Pos Paralel untuk Efisiensi Waktu
-Jika menguji satu kelas berisi 32–36 siswa dalam 2 jam pelajaran:
+Jika menguji satu kelas berisi 32–36 murid dalam 2 jam pelajaran:
 • Pos A: Pengujian utama yang diamati langsung oleh guru.
 • Pos B: Pemanasan mandiri, latihan berpasangan, atau tugas refleksi singkat tertulis untuk kelompok yang menunggu giliran.
-Dengan pola ini, siswa yang menunggu tetap tertib dan siap secara fisik saat dipanggil.
+Dengan pola ini, murid yang menunggu tetap tertib dan siap secara fisik saat dipanggil.
 
 3. Kesalahan Umum Saat Ujian Praktik & Cara Menghindarinya
 • Menilai hanya dari hasil akhir bola masuk tanpa memperhatikan proses teknik → beri bobot seimbang (misalnya 60% kualitas gerak, 25% konsistensi/hasil, 15% sikap & keselamatan).
-• Tidak menyediakan sesi susulan terencana bagi siswa yang sedang sakit → siapkan satu jadwal khusus dan alternatif tugas analisis gerak jika kondisi fisik belum pulih.
+• Tidak menyediakan sesi susulan terencana bagi murid yang sedang sakit → siapkan satu jadwal khusus dan alternatif tugas analisis gerak jika kondisi fisik belum pulih.
 • Tidak mencatat skor langsung di tempat → gunakan tabel cetak sederhana atau spreadsheet di tablet dengan kolom nilai terpisah per indikator.
 
 4. Contoh Pembobotan Skor Sumatif yang Seimbang
@@ -683,10 +683,10 @@ Dengan pola ini, siswa yang menunggu tetap tertib dan siap secara fisik saat dip
 • Sportivitas, Kehadiran & Kesiapan: 15%
 • Refleksi / Pemahaman Konsep: 10%
 
-[Catatan Praktik Guru: Tulis satu tips kecil Anda untuk menenangkan siswa yang gugup saat ujian praktik berlangsung.]
+[Catatan Praktik Guru: Tulis satu tips kecil Anda untuk menenangkan murid yang gugup saat ujian praktik berlangsung.]
 
 FAQ (Pertanyaan Umum)
-• Apakah siswa dengan keterbatasan fisik sementara tetap bisa dinilai?
+• Apakah murid dengan keterbatasan fisik sementara tetap bisa dinilai?
 Bisa. Berikan bentuk asesmen alternatif yang setara seperti observasi aturan permainan, peran pencatat skor, atau analisis video teknik dasar dengan rubrik terpisah.`,
   },
   {
@@ -732,32 +732,32 @@ Bisa. Fokus utama guru pembeli adalah kerapian isi, keakuratan konsep kurikulum,
   },
   {
     id: 'draft-pjok-keamanan-asma-cedera',
-    title: 'Checklist Aman Mengajar PJOK bagi Siswa dengan Asma, Alergi, atau Pemulihan Cedera Ringan',
+    title: 'Checklist Aman Mengajar PJOK bagi Murid dengan Asma, Alergi, atau Pemulihan Cedera Ringan',
     category: 'Pendidikan PJOK',
     summary:
       'Prosedur praktis pemetaan riwayat kesehatan awal semester, penyesuaian intensitas aktivitas, serta tanda peringatan yang wajib diketahui setiap pendidik olahraga.',
     accentHex: '#ef4444',
     secondaryHex: '#0ea5e9',
-    thumbShortTitle: 'Keselamatan Siswa PJOK',
+    thumbShortTitle: 'Keselamatan Murid PJOK',
     thumbSubtitle: 'Penyesuaian Asma & Cedera Ringan',
     personalNotePrompt:
       'Tuliskan alur koordinasi sederhana antara guru PJOK, wali kelas, dan UKS di sekolah Anda.',
-    body: `Keamanan peserta didik selalu berada di atas target kurikulum maupun skor kompetisi. Dalam setiap kelas PJOK, bisa saja terdapat siswa dengan riwayat asma, alergi debu lapangan, atau sedang dalam masa pemulihan keseleo ringan. Kesiapan guru mengenali batas aman membuat seluruh siswa tetap terlayani secara manusiawi.
+    body: `Keamanan murid selalu berada di atas target kurikulum maupun skor kompetisi. Dalam setiap kelas PJOK, bisa saja terdapat murid dengan riwayat asma, alergi debu lapangan, atau sedang dalam masa pemulihan keseleo ringan. Kesiapan guru mengenali batas aman membuat seluruh murid tetap terlayani secara manusiawi.
 
 1. Pemetaan Riwayat Kesehatan Secara Rahasia di Awal Semester
 Bagikan lembar singkat kepada orang tua/wali (atau koordinasi bersama wali kelas dan UKS) untuk mengetahui:
 • Riwayat asma, pusing berulang, atau kondisi jantung yang memerlukan pengawasan dokter.
 • Cedera sendi/tulang dalam 6 bulan terakhir.
-• Obat pribadi yang perlu dibawa siswa (misalnya inhaler yang disarankan dokter).
-Simpan catatan ini secara pribadi—jangan diumumkan di depan kelas agar privasi siswa tetap terjaga.
+• Obat pribadi yang perlu dibawa murid (misalnya inhaler yang disarankan dokter).
+Simpan catatan ini secara pribadi—jangan diumumkan di depan kelas agar privasi murid tetap terjaga.
 
 2. Strategi Penyesuaian Aktivitas yang Tetap Bermakna
 • Terapkan pemanasan bertahap lebih panjang dan hindari lonjakan aktivitas intens secara mendadak.
-• Berikan opsi istirahat pendek tanpa rasa malu ketika siswa memberi isyarat mulai sesak atau nyeri.
-• Untuk siswa yang belum boleh berlari penuh, libatkan sebagai pencatat statistik gerak, asisten pengatur alat, atau pengamat teknik agar tetap belajar konsep materi.
+• Berikan opsi istirahat pendek tanpa rasa malu ketika murid memberi isyarat mulai sesak atau nyeri.
+• Untuk murid yang belum boleh berlari penuh, libatkan sebagai pencatat statistik gerak, asisten pengatur alat, atau pengamat teknik agar tetap belajar konsep materi.
 
 3. Tanda Peringatan Wajib Berhenti Seketika
-Segera hentikan siswa dari aktivitas fisik dan aktifkan prosedur bantuan UKS/medis sekolah apabila muncul:
+Segera hentikan murid dari aktivitas fisik dan aktifkan prosedur bantuan UKS/medis sekolah apabila muncul:
 • Napas berbunyi mengi, batuk terus-menerus, atau kesulitan mengucapkan satu kalimat penuh.
 • Pusing berat, wajah sangat pucat, atau mual hebat.
 • Nyeri tajam pada sendi/otot disertai pembengkakan.
@@ -765,12 +765,12 @@ Segera hentikan siswa dari aktivitas fisik dan aktifkan prosedur bantuan UKS/med
 4. Komunikasi Tertulis dengan Orang Tua
 Apabila terjadi kejadian medis ringan selama jam PJOK, selalu sampaikan laporan singkat faktual kepada wali kelas dan orang tua pada hari yang sama—termasuk tindakan pertolongan pertama yang telah diberikan.
 
-[Catatan Praktik Guru: Tambahkan satu kebiasaan pengecekan kesiapan siswa yang selalu Anda lakukan sebelum memulai pemanasan.]
+[Catatan Praktik Guru: Tambahkan satu kebiasaan pengecekan kesiapan murid yang selalu Anda lakukan sebelum memulai pemanasan.]
 
 FAQ (Pertanyaan Umum)
-• Apakah siswa penderita asma selalu dilarang mengikuti PJOK?
-Tidak selalu, tergantung anjuran dokter yang menangani siswa tersebut. Banyak siswa tetap dapat mengikuti aktivitas intensitas ringan hingga sedang secara aman dengan pemanasan cukup dan pengawasan baik.
-• Siapa yang menentukan siswa boleh kembali latihan penuh setelah cedera?
+• Apakah murid penderita asma selalu dilarang mengikuti PJOK?
+Tidak selalu, tergantung anjuran dokter yang menangani murid tersebut. Banyak murid tetap dapat mengikuti aktivitas intensitas ringan hingga sedang secara aman dengan pemanasan cukup dan pengawasan baik.
+• Siapa yang menentukan murid boleh kembali latihan penuh setelah cedera?
 Keputusan pemulihan penuh harus mengikuti rekomendasi orang tua atau tenaga medis, bukan perkiraan subjektif di lapangan.`,
   },
   // ============================================================
@@ -787,7 +787,7 @@ Keputusan pemulihan penuh harus mengikuti rekomendasi orang tua atau tenaga medi
     thumbShortTitle: 'Pickleball Pemula',
     thumbSubtitle: 'Aturan, Skor & Area Kitchen',
     personalNotePrompt:
-      'Ceritakan kesan pertama Anda atau siswa saat mencoba reli pickleball pertama kali di sekolah atau komunitas.',
+      'Ceritakan kesan pertama Anda atau murid saat mencoba reli pickleball pertama kali di sekolah atau komunitas.',
     body: `Pickleball menjadi salah satu olahraga raket dengan pertumbuhan tercepat di dunia, termasuk di Indonesia. Perpaduan elemen bulu tangkis, tenis, dan tenis meja membuat olahraga ini ramah bagi pemula, pelajar, hingga orang dewasa dari berbagai tingkat kebugaran. Kunci utama agar cepat menikmati permainan adalah memahami aturan dasar, sistem skor, dan istilah khasnya sejak sesi pertama.
 
 1. Mengapa Pickleball Sangat Mudah Dikuasai Pemula?
@@ -836,7 +836,7 @@ Contoh praktis: jika wasit atau penyaji menyebut "4-2-1", artinya tim penyaji un
 6. Tips Latihan 15 Menit Pertama untuk Pemula
 Mulailah dengan reli pendek dua pemain tepat di belakang garis kitchen menggunakan pukulan dink lembut selama 5 menit. Lanjutkan dengan latihan servis diagonal dan pengembalian ke arah belakang selama 5 menit. Akhiri dengan simulasi permainan singkat sampai skor 7 poin agar aturan dua pantulan dan rotasi skor langsung melekat secara alami.
 
-[Catatan Praktik Guru: Tambahkan 1–2 kalimat pengalaman Anda saat pertama kali memperkenalkan pickleball kepada siswa atau teman komunitas, termasuk bagian aturan mana yang paling cepat dipahami.]
+[Catatan Praktik Guru: Tambahkan 1–2 kalimat pengalaman Anda saat pertama kali memperkenalkan pickleball kepada murid atau teman komunitas, termasuk bagian aturan mana yang paling cepat dipahami.]
 
 FAQ (Pertanyaan Umum)
 • Apakah bola yang menyentuh net saat servis lalu masuk ke kotak lawan harus diulang?
@@ -904,7 +904,7 @@ Langkah pengerjaan:
 • Panjang total sisi luar sudah terukur mendekati 13,41 m dan lebar 6,10 m.
 • Jarak garis kitchen dari tengah net tepat 2,13 m di kedua sisi dan diberi warna berbeda dari garis bulu tangkis bila berdekatan.
 • Ketinggian net bagian tengah (86,4 cm) sedikit lebih rendah daripada tiang samping (91,4 cm).
-• Tidak ada genangan air, debu licin, atau barang tas siswa di zona aman minimal 1,5 meter di luar garis samping.
+• Tidak ada genangan air, debu licin, atau barang tas murid di zona aman minimal 1,5 meter di luar garis samping.
 
 [Catatan Praktik Guru: Ceritakan ukuran ruang terbuka atau aula yang tersedia di sekolah Anda dan berapa lapangan modifikasi yang dapat dibuat sekaligus.]
 
@@ -926,7 +926,7 @@ Dengan memanfaatkan lapangan bulu tangkis yang ada dan lakban lantai warna, biay
     thumbSubtitle: '6 Pukulan Fundamental & Drill',
     personalNotePrompt:
       'Tuliskan teknik dasar mana yang biasanya paling lama dikuasai pemula di kelas atau grup latihan Anda.',
-    body: `Sekilas pickleball terlihat sederhana, tetapi kontrol pukulan yang konsisten jauh lebih menentukan kemenangan dibandingkan tenaga semata. Sebelum masuk ke variasi pukulan rumit, setiap pemain maupun siswa perlu membangun fondasi pegangan paddle (grip) yang netral dan enam teknik dasar berikut.
+    body: `Sekilas pickleball terlihat sederhana, tetapi kontrol pukulan yang konsisten jauh lebih menentukan kemenangan dibandingkan tenaga semata. Sebelum masuk ke variasi pukulan rumit, setiap pemain maupun murid perlu membangun fondasi pegangan paddle (grip) yang netral dan enam teknik dasar berikut.
 
 Pegangan Dasar (Continental / Handshake Grip)
 Pegang gagang paddle seolah sedang berjabat tangan secara santai. Jangan menggenggam terlalu kencang: skala kekuatan genggaman ideal berada di angka 4 hingga 5 dari 10 agar pergelangan tangan tidak cepat lelah dan sentuhan bola lembut lebih akurat.
@@ -986,13 +986,13 @@ Checklist Evaluasi Mandiri Pemula (Setelah 4 Pertemuan)
 • Mampu membedakan kapan harus melakukan pukulan keras (drive) ketika bola di atas net dan kapan harus mengembalikan lembut (dink/reset) saat bola rendah.
 • Selalu kembali ke posisi siap dengan paddle di depan dada setiap selesai memukul.
 
-[Catatan Praktik Guru: Bagikan 1 modifikasi drill berpasangan yang paling membantu siswa Anda cepat menangkap arah pukulan.]
+[Catatan Praktik Guru: Bagikan 1 modifikasi drill berpasangan yang paling membantu murid Anda cepat menangkap arah pukulan.]
 
 FAQ (Pertanyaan Umum)
 • Apakah boleh memukul dengan tangan kiri maupun kanan saat bermain?
 Ya, aturan memperbolehkan pemain memindahkan paddle ke tangan lain atau memakai pukulan dua tangan (two-handed backhand) selama tidak memakai dua paddle sekaligus.
-• Teknik mana yang sebaiknya diajarkan paling awal kepada siswa?
-Mulailah dari dink dan reli pendek tanpa servis agar siswa terbiasa merasakan pantulan bola ringan dan koordinasi mata-tangan terlebih dahulu.`,
+• Teknik mana yang sebaiknya diajarkan paling awal kepada murid?
+Mulailah dari dink dan reli pendek tanpa servis agar murid terbiasa merasakan pantulan bola ringan dan koordinasi mata-tangan terlebih dahulu.`,
   },
   {
     id: 'draft-pickleball-pilih-paddle-bola',
@@ -1016,14 +1016,14 @@ b) Carbon Fiber / Graphite
 Menawarkan kontrol arah lebih presisi, permukaan ringan, dan rasa pukulan konsisten. Banyak dipilih pemain menengah hingga mahir yang mengandalkan permainan dink dan third shot drop.
 
 c) Kayu (Wood Paddle)
-Merupakan opsi paling hemat dan tahan banting untuk pengenalan awal di sekolah dengan jumlah siswa banyak. Kekurangannya adalah bobot lebih berat dan kontrol bola kurang halus dibandingkan komposit atau karbon.
+Merupakan opsi paling hemat dan tahan banting untuk pengenalan awal di sekolah dengan jumlah murid banyak. Kekurangannya adalah bobot lebih berat dan kontrol bola kurang halus dibandingkan komposit atau karbon.
 
 2. Memahami Ketebalan Inti (Core Thickness)
 • Inti tipis (± 13 mm hingga 14 mm): terasa lebih bertenaga dan responsif (power-oriented), cocok untuk pemain yang senang reli cepat.
 • Inti tebal (± 16 mm): menyerap getaran lebih baik, lebih stabil, dan memberikan kontrol bola lembut (control-oriented). Sangat direkomendasikan bagi pemula karena memperbesar titik nyaman pukulan (sweet spot).
 
 3. Berat Ideal Paddle untuk Berbagai Kebutuhan
-• Ringan (200–215 gram / 7,0–7,6 oz): lincah untuk volley di dekat net dan ramah bagi siswa SD/SMP serta pemain dengan keluhan pergelangan tangan.
+• Ringan (200–215 gram / 7,0–7,6 oz): lincah untuk volley di dekat net dan ramah bagi murid SD/SMP serta pemain dengan keluhan pergelangan tangan.
 • Sedang (215–235 gram / 7,6–8,3 oz): keseimbangan terbaik antara tenaga dan kendali; pilihan paling aman untuk mayoritas pemain dewasa dan pelajar SMA.
 • Berat (di atas 235 gram): pukulan dasar kuat, tetapi dapat membuat lengan cepat lelah bila belum terbiasa.
 
@@ -1047,7 +1047,7 @@ Jangan sampai tertukar memilih jenis bola karena jumlah lubang dan kekerasannya 
 • Pelajar SD/SMP & Pemula Murni: pilih paddle ringan (200–215 gram) dengan inti 16 mm berbahan fiberglass atau komposit ekonomis agar ayunan terasa enteng dan sweet spot lebar.
 • Guru PJOK / Pengelola Sekolah: utamakan daya tahan rangka (edge guard tebal), bobot seragam agar adil saat dipinjamkan, serta stok bola outdoor cadangan bila kegiatan dominan di halaman terbuka.
 • Pemain Komunitas Rutin (2–3 kali seminggu): pertimbangkan permukaan raw carbon fiber dengan inti 16 mm untuk meningkatkan kontrol spin, dink, dan kestabilan blok saat menghadapi pukulan cepat lawan.
-• Anggaran Terbatas untuk Kelompok Besar: paket paddle kayu untuk pengenalan minggu pertama tetap sangat sah, asalkan siswa diberi jeda peregangan pergelangan tangan agar lengan tidak cepat pegal.
+• Anggaran Terbatas untuk Kelompok Besar: paket paddle kayu untuk pengenalan minggu pertama tetap sangat sah, asalkan murid diberi jeda peregangan pergelangan tangan agar lengan tidak cepat pegal.
 
 [Catatan Praktik Guru: Tambahkan rekomendasi kisaran jumlah paddle ideal yang cukup untuk satu kelas jika Anda menerapkan sistem rotasi pos.]
 
@@ -1069,31 +1069,31 @@ Tergantung permukaan lantai dan intensitas pukulan. Di lapangan outdoor semen ya
     thumbSubtitle: 'Sesi 2 JP & Rubrik Autentik',
     personalNotePrompt:
       'Sesuaikan pembagian jumlah pos dengan ukuran halaman dan jumlah paddle yang tersedia di sekolah Anda.',
-    body: `Memasukkan cabang olahraga modern seperti pickleball ke dalam jam pelajaran PJOK merupakan cara jitu meningkatkan antusiasme bergerak siswa SMP maupun SMA. Tantangan utamanya biasanya terletak pada rasio siswa dan jumlah paddle yang terbatas. Dengan desain rotasi pos (station rotation), satu kelas berisi 32 siswa tetap dapat aktif bergerak secara adil dan terarah.
+    body: `Memasukkan cabang olahraga modern seperti pickleball ke dalam jam pelajaran PJOK merupakan cara jitu meningkatkan antusiasme bergerak murid SMP maupun SMA. Tantangan utamanya biasanya terletak pada rasio murid dan jumlah paddle yang terbatas. Dengan desain rotasi pos (station rotation), satu kelas berisi 32 murid tetap dapat aktif bergerak secara adil dan terarah.
 
 1. Identitas & Tujuan Sesi (Durasi 2 JP / 80–90 Menit)
-• Sasaran: Peserta didik Fase D (SMP) atau Fase E–F (SMA).
+• Sasaran: Murid Fase D (SMP) atau Fase E–F (SMA).
 • Fokus kompetensi: mempraktikkan kontrol pukulan dasar (dink, servis bawah, return), memahami aturan dua pantulan serta area kitchen, dan menunjukkan sportivitas dalam permainan ganda modifikasi.
 • Perlengkapan minimal: 8–12 paddle (bisa ditambah paddle kayu buatan/alternatif), 10–15 bola pickleball, lakban lantai, cone penanda, dan peluit.
 
 2. Alokasi Waktu Sesi Praktik
 a) Pendahuluan & Pemanasan Dinamis (15 Menit)
-• Salam, cek kehadiran, dan pengecekan kondisi kesiapan fisik siswa.
+• Salam, cek kehadiran, dan pengecekan kondisi kesiapan fisik murid.
 • Pemanasan dinamis 5 menit: joging keliling garis, ayunan bahu, langkah geser samping (shuffle), serta peregangan pergelangan tangan.
 • Aktivitas pembuka "Pelihara Bola": setiap kelompok kecil bergiliran memantulkan bola ke atas di permukaan paddle sambil berjalan pelan untuk merasakan titik tengah raket.
 
 b) Demonstrasi Singkat & Aturan Keselamatan (10 Menit)
-Tunjukkan 3 aturan paling inti saja agar siswa tidak kewalahan teori:
+Tunjukkan 3 aturan paling inti saja agar murid tidak kewalahan teori:
 1) Servis dilakukan dari bawah secara menyilang.
 2) Aturan dua pantulan sebelum volley.
 3) Dilarang menginjak garis kitchen saat memukul bola di udara.
 
 c) Inti: Sistem Rotasi 4 Pos (40 Menit — 10 Menit per Pos)
-Bagi 32 siswa menjadi 4 kelompok (masing-masing 8 siswa):
-• Pos 1 (Pengenalan Dink Berpasangan): siswa berbaris berhadapan di dekat garis kitchen memukul lembut bolak-balik menggunakan 4 pasang paddle atau bergantian setiap 10 pukulan.
-• Pos 2 (Target Servis Diagonal): siswa bergiliran mengarahkan servis bawah ke area kotak yang diberi target cone/lingkaran kapur.
-• Pos 3 (Game Modifikasi 2 vs 2 Pendek): dua pasangan bermain reli hingga skor 5 poin, sementara 4 siswa lainnya menjadi pencatat skor, pengawas garis kitchen, dan bergiliran masuk saat satu set selesai.
-• Pos 4 (Kebugaran & Footwork Non-Paddle): latihan langkah geser lateral, koordinasi lempar-tangkap bola plastik ringan, dan pemahaman singkat kartu aturan pickleball agar siswa tetap aktif walau alat terbatas.
+Bagi 32 murid menjadi 4 kelompok (masing-masing 8 murid):
+• Pos 1 (Pengenalan Dink Berpasangan): murid berbaris berhadapan di dekat garis kitchen memukul lembut bolak-balik menggunakan 4 pasang paddle atau bergantian setiap 10 pukulan.
+• Pos 2 (Target Servis Diagonal): murid bergiliran mengarahkan servis bawah ke area kotak yang diberi target cone/lingkaran kapur.
+• Pos 3 (Game Modifikasi 2 vs 2 Pendek): dua pasangan bermain reli hingga skor 5 poin, sementara 4 murid lainnya menjadi pencatat skor, pengawas garis kitchen, dan bergiliran masuk saat satu set selesai.
+• Pos 4 (Kebugaran & Footwork Non-Paddle): latihan langkah geser lateral, koordinasi lempar-tangkap bola plastik ringan, dan pemahaman singkat kartu aturan pickleball agar murid tetap aktif walau alat terbatas.
 
 d) Pendinginan & Refleksi Akhir (15 Menit)
 • Peregangan statis ringan lengan, bahu, punggung, dan betis.
@@ -1108,7 +1108,7 @@ d) Pendinginan & Refleksi Akhir (15 Menit)
 4. Modifikasi Jika Jumlah Net Terbatas
 Jika hanya tersedia satu net di sekolah, bentangkan tali rafia berwarna terang dengan pita pengaman setinggi 86–90 cm melintasi halaman untuk area latihan dink dan servis, sementara net utama digunakan khusus pada pos permainan 2 vs 2.
 
-5. Lembar Refleksi Singkat Siswa (Diisi Lisan atau di Buku Catatan)
+5. Lembar Refleksi Singkat Murid (Diisi Lisan atau di Buku Catatan)
 • Sebutkan satu perbedaan utama antara servis pickleball dan servis bulu tangkis.
 • Mengapa pemain dilarang menginjak garis kitchen ketika memukul bola di udara (volley)?
 • Pada pertandingan ganda, apa arti skor "6-4-2"?
@@ -1117,11 +1117,11 @@ Jika hanya tersedia satu net di sekolah, bentangkan tali rafia berwarna terang d
 6. Antisipasi Kendala Lapangan Saat Hujan atau Angin Kencang
 Apabila cuaca memburuk di halaman terbuka, alihkan sesi ke selasar atau ruang kelas. Anda dapat mengadakan latihan kontrol pantulan bola lembut ke dinding dari jarak 1,5 meter, kuis interaktif perhitungan skor ganda, serta analisis posisi berdiri melalui sketsa mini lapangan di papan tulis.
 
-[Catatan Praktik Guru: Tuliskan bagaimana siswa di sekolah Anda merespons sistem rotasi pos dan penyesuaian waktu perpindahan antarpos yang paling efektif.]
+[Catatan Praktik Guru: Tuliskan bagaimana murid di sekolah Anda merespons sistem rotasi pos dan penyesuaian waktu perpindahan antarpos yang paling efektif.]
 
 FAQ (Pertanyaan Umum)
-• Apakah siswa yang belum pernah memegang raket akan kesulitan mengikuti sesi ini?
-Biasanya tidak, karena bola pickleball melaju lebih pelan daripada bulu tangkis atau tenis dan pegangannya ringan, sehingga sebagian besar siswa sudah mampu melakukan reli pendek pada pertemuan pertama.
+• Apakah murid yang belum pernah memegang raket akan kesulitan mengikuti sesi ini?
+Biasanya tidak, karena bola pickleball melaju lebih pelan daripada bulu tangkis atau tenis dan pegangannya ringan, sehingga sebagian besar murid sudah mampu melakukan reli pendek pada pertemuan pertama.
 • Apakah rubrik ini bisa digabungkan dengan penilaian pengetahuan?
 Bisa. Tambahkan kuis singkat 3–5 soal mengenai ukuran area kitchen dan cara membaca skor tiga angka pada lembar refleksi akhir.`,
   },
@@ -1192,7 +1192,7 @@ Karena jika bola melaju keluar sedikit saja atau mudah diblok di atas garis kitc
     thumbShortTitle: 'Pickleball vs Lainnya',
     thumbSubtitle: 'Banding Tenis, Padel & Bultang',
     personalNotePrompt:
-      'Bagikan pendapat pribadi Anda mengenai cabang olahraga raket mana yang paling diminati peserta didik di lingkungan Anda.',
+      'Bagikan pendapat pribadi Anda mengenai cabang olahraga raket mana yang paling diminati murid di lingkungan Anda.',
     body: `Belakangan ini masyarakat Indonesia dihadapkan pada semakin banyak pilihan olahraga raket modern. Selain bulu tangkis dan tenis yang sudah akrab sejak lama, kini hadir padel dan pickleball yang sama-sama naik daun. Agar tidak bingung memilih untuk kebutuhan hobi, komunitas, maupun program sekolah, mari bandingkan keempatnya secara objektif.
 
 1. Ukuran Lapangan & Kemudahan Fasilitas
@@ -1226,10 +1226,10 @@ Karena jika bola melaju keluar sedikit saja atau mudah diblok di atas garis kitc
 
 6. Ringkasan Cepat untuk Pengambil Keputusan Komunitas & Sekolah
 • Efisiensi ruang per 1 lapangan tenis: area seluas satu lapangan tenis besar bahkan bisa menampung hingga 3–4 lapangan pickleball berdampingan (dengan jarak aman terkelola), sehingga jauh lebih banyak peserta bisa bermain serentak.
-• Aksesibilitas lintas usia: karakter pantulan bola yang tidak secepat tenis membuat siswa pemula, guru, dan orang tua dapat bermain bersama dalam satu sesi persahabatan sekolah tanpa jarak kemampuan terlalu ekstrem.
+• Aksesibilitas lintas usia: karakter pantulan bola yang tidak secepat tenis membuat murid pemula, guru, dan orang tua dapat bermain bersama dalam satu sesi persahabatan sekolah tanpa jarak kemampuan terlalu ekstrem.
 • Nilai sosial & retensi peserta: durasi satu set yang ringkas (sekitar 10–15 menit) membuat antrean rotasi lapangan berjalan cepat dan suasana komunitas tetap hangat.
 
-[Catatan Praktik Guru: Tambahkan alasan Anda memperkenalkan lebih dari satu cabang olahraga raket agar siswa mendapat pengalaman gerak yang beragam.]
+[Catatan Praktik Guru: Tambahkan alasan Anda memperkenalkan lebih dari satu cabang olahraga raket agar murid mendapat pengalaman gerak yang beragam.]
 
 FAQ (Pertanyaan Umum)
 • Apakah atlet bulu tangkis atau tenis biasanya cepat jago bermain pickleball?
@@ -1251,8 +1251,8 @@ Sangat bisa. Gunakan lakban lantai warna berbeda untuk menandai garis kitchen da
     thumbShortTitle: 'Materi Kebugaran',
     thumbSubtitle: '10 Komponen + Soal & Bahasan',
     personalNotePrompt:
-      'Tambahkan tips singkat cara Anda membantu siswa menghafal perbedaan komponen kebugaran kesehatan dan keterampilan.',
-    body: `Kebugaran jasmani merupakan salah satu materi inti PJOK yang paling sering muncul pada ulangan harian, asesmen sumatif semester, hingga ujian akhir jenjang SD, SMP, dan SMA. Agar mudah dipelajari baik oleh guru maupun peserta didik, materi ini membagi komponen kebugaran ke dalam dua kelompok besar beserta sepuluh contoh soal latihan.
+      'Tambahkan tips singkat cara Anda membantu murid menghafal perbedaan komponen kebugaran kesehatan dan keterampilan.',
+    body: `Kebugaran jasmani merupakan salah satu materi inti PJOK yang paling sering muncul pada ulangan harian, asesmen sumatif semester, hingga ujian akhir jenjang SD, SMP, dan SMA. Agar mudah dipelajari baik oleh guru maupun murid, materi ini membagi komponen kebugaran ke dalam dua kelompok besar beserta sepuluh contoh soal latihan.
 
 1. Kebugaran yang Berkaitan dengan Kesehatan (Health-Related Fitness)
 a) Daya tahan jantung-paru (cardiorespiratory endurance): kemampuan tubuh menyalurkan oksigen saat beraktivitas lama, dilatih dengan lari santai, bersepeda, atau berenang.
@@ -1312,19 +1312,19 @@ Jawaban: B.
 A. Jenis pakaian yang dipakai | B. Beban maksimal sekali angkat vs kemampuan bekerja berulang | C. Lokasi lapangan | D. Jumlah wasit
 Jawaban: B.
 
-10) Setelah selesai berlari cepat, siswa dianjurkan melakukan pendinginan (cooling down) agar...
+10) Setelah selesai berlari cepat, murid dianjurkan melakukan pendinginan (cooling down) agar...
 A. Denyut jantung turun secara bertahap dan otot kembali rileks | B. Tubuh langsung berkeringat lebih banyak | C. Otot menjadi kaku | D. Lapangan cepat bersih
 Jawaban: A.
 
 5. Tips Belajar & Menghadapi Ujian Teori PJOK
 • Buat tabel dua kolom sederhana di buku catatan: kolom kiri "Kebugaran Kesehatan" (5 komponen) dan kolom kanan "Kebugaran Keterampilan" (6 komponen), lalu tempelkan satu contoh gerakan nyata pada tiap item.
-• Latih soal studi kasus harian, misalnya: "Seorang siswa sering terengah-engah saat naik tangga lantai dua. Komponen apa yang perlu ditingkatkan dan latihan FITT apa yang cocok?"
+• Latih soal studi kasus harian, misalnya: "Seorang murid sering terengah-engah saat naik tangga lantai dua. Komponen apa yang perlu ditingkatkan dan latihan FITT apa yang cocok?"
 
 [Catatan Praktik Guru: Anda dapat menambahkan 2 soal studi kasus kontekstual sesuai jenjang kelas yang sedang diajar saat ini.]
 
 FAQ (Pertanyaan Umum)
-• Apakah siswa wajib langsung menghafal seluruh definisi di luar kepala?
-Lebih efektif bila siswa memahami langsung lewat praktik: minta mereka menyebutkan otot dan komponen apa yang bekerja tepat setelah mencoba gerakan push-up, zig-zag, atau plank.`,
+• Apakah murid wajib langsung menghafal seluruh definisi di luar kepala?
+Lebih efektif bila murid memahami langsung lewat praktik: minta mereka menyebutkan otot dan komponen apa yang bekerja tepat setelah mencoba gerakan push-up, zig-zag, atau plank.`,
   },
   {
     id: 'draft-materi-bola-voli',
@@ -1337,7 +1337,7 @@ Lebih efektif bila siswa memahami langsung lewat praktik: minta mereka menyebutk
     thumbShortTitle: 'Materi Bola Voli',
     thumbSubtitle: 'Aturan, Teknik & Rotasi Pemain',
     personalNotePrompt:
-      'Tuliskan modifikasi bola atau tinggi net yang sering Anda gunakan agar siswa pemula tidak takut saat melakukan passing bawah.',
+      'Tuliskan modifikasi bola atau tinggi net yang sering Anda gunakan agar murid pemula tidak takut saat melakukan passing bawah.',
     body: `Bola voli adalah salah satu permainan bola besar net yang hampir selalu hadir dalam kurikulum PJOK dari tingkat SD (dengan modifikasi) hingga SMA. Selain melatih koordinasi gerak, permainan ini menanamkan kerja sama erat karena satu pemain dilarang menyentuh bola dua kali berturut-turut.
 
 1. Ukuran Lapangan & Tinggi Net Standar
@@ -1385,11 +1385,11 @@ Aturan rotasi: setiap kali tim berhasil merebut kembali hak servis (side-out) da
 
 6. Drill Progresif 15 Menit untuk Menguasai Passing Bawah
 • Menit 1–5 (Sendiri): pantulkan bola ke atas secara rendah dengan lengan bawah lurus sebanyak 10 kali berturut-turut, fokus pada kontrol ketinggian setinggi mata.
-• Menit 6–10 (Berpasangan): satu siswa melempar bola lambung pelan, pasangan mengembalikan dengan passing bawah terarah ke dada pelempar (ganti peran tiap 10 lemparan).
+• Menit 6–10 (Berpasangan): satu murid melempar bola lambung pelan, pasangan mengembalikan dengan passing bawah terarah ke dada pelempar (ganti peran tiap 10 lemparan).
 • Menit 11–15 (Lingkaran Mini 4 Orang): bentuk lingkaran berjarak 2,5 meter, pertahankan bola tetap melayang dengan passing bawah atau atas tanpa menyentuh lantai.
 
 7. Modifikasi Bola Voli untuk Kelas Inklusif
-Untuk siswa SD atau kelas pemula yang masih ragu menghadapi bola standar, gunakan bola spons ringan atau bola plastik voli lunak. Tambahkan aturan "satu pantulan diperbolehkan" pada sesi awal agar siswa fokus pada posisi kaki dan kerja sama tiga sentuhan.
+Untuk murid SD atau kelas pemula yang masih ragu menghadapi bola standar, gunakan bola spons ringan atau bola plastik voli lunak. Tambahkan aturan "satu pantulan diperbolehkan" pada sesi awal agar murid fokus pada posisi kaki dan kerja sama tiga sentuhan.
 
 [Catatan Praktik Guru: Bagikan satu permainan modifikasi voli sederhana (misalnya bola boleh memantul sekali) yang berhasil membuat kelas lebih aktif.]
 
@@ -1410,8 +1410,8 @@ Tim diperbolehkan memainkan satu pemain libero (seragam warna berbeda) khusus un
     thumbShortTitle: 'Materi Bulu Tangkis',
     thumbSubtitle: 'Grip, Servis, Footwork & Skor',
     personalNotePrompt:
-      'Tuliskan drills langkah kaki atau latihan pukulan berpasangan favorit Anda untuk siswa pemula.',
-    body: `Bulu tangkis bukan hanya olahraga prestasi kebanggaan Indonesia, tetapi juga materi permainan net yang sangat digemari siswa di sekolah. Mengajarkan pegangan raket dan langkah kaki yang benar sejak awal membuat peserta didik jauh lebih mudah memukul kok dengan nyaman tanpa membuang tenaga berlebihan.
+      'Tuliskan drills langkah kaki atau latihan pukulan berpasangan favorit Anda untuk murid pemula.',
+    body: `Bulu tangkis bukan hanya olahraga prestasi kebanggaan Indonesia, tetapi juga materi permainan net yang sangat digemari murid di sekolah. Mengajarkan pegangan raket dan langkah kaki yang benar sejak awal membuat murid jauh lebih mudah memukul kok dengan nyaman tanpa membuang tenaga berlebihan.
 
 1. Ukuran Lapangan & Tinggi Net
 • Panjang lapangan: 13,40 meter.
@@ -1459,7 +1459,7 @@ Jika halaman sekolah berangin, arahkan latihan pada kontrol reli pendek di dekat
 • Berdiri sejajar menghadap net saat memukul lob forehand alih-alih menyampingkan bahu.
 • Diam di belakang setelah memukul bola jauh dan lupa kembali ke titik tengah lapangan.
 
-[Catatan Praktik Guru: Ceritakan tips sederhana Anda saat membantu siswa membedakan batas garis servis tunggal dan ganda.]
+[Catatan Praktik Guru: Ceritakan tips sederhana Anda saat membantu murid membedakan batas garis servis tunggal dan ganda.]
 
 FAQ (Pertanyaan Umum)
 • Bolehkah kepala raket menyentuh net saat berusaha mengembalikan kok?
@@ -1472,18 +1472,18 @@ Di area sedikit berangin, gunakan kok plastik (nylon) agar lebih awet dan tidak 
     title: 'Materi Permainan Invasi Sepak Bola & Futsal Mini di Sekolah: Teknik Dasar, Posisi & Modifikasi Aturan',
     category: 'Materi Olahraga',
     summary:
-      'Panduan menyusun materi sepak bola kecil (small-sided games) agar semua siswa aktif menyentuh bola, aman dari tabrakan, dan cepat memahami taktik dasar.',
+      'Panduan menyusun materi sepak bola kecil (small-sided games) agar semua murid aktif menyentuh bola, aman dari tabrakan, dan cepat memahami taktik dasar.',
     accentHex: '#10b981',
     secondaryHex: '#f59e0b',
     thumbShortTitle: 'Sepak Bola Mini',
     thumbSubtitle: 'Small-Sided Games untuk PJOK',
     personalNotePrompt:
       'Bagikan aturan fair-play atau sistem pergantian tim yang paling efektif Anda terapkan saat bermain bola di sekolah.',
-    body: `Saat mengajar sepak bola di sekolah dengan lapangan ukuran terbatas, format 11 lawan 11 hampir tidak pernah efektif: mayoritas siswa hanya berlari mengikuti kerumunan dan jarang menyentuh bola. Solusi terbaik dalam pendekatan PJOK modern adalah small-sided games atau permainan futsal/sepak bola mini (4 vs 4 atau 5 vs 5).
+    body: `Saat mengajar sepak bola di sekolah dengan lapangan ukuran terbatas, format 11 lawan 11 hampir tidak pernah efektif: mayoritas murid hanya berlari mengikuti kerumunan dan jarang menyentuh bola. Solusi terbaik dalam pendekatan PJOK modern adalah small-sided games atau permainan futsal/sepak bola mini (4 vs 4 atau 5 vs 5).
 
 1. Mengapa Format Permainan Mini Lebih Efektif?
-• Jumlah sentuhan bola per siswa meningkat berkali-kali lipat dibanding laga lapangan besar.
-• Siswa lebih cepat belajar membaca ruang kosong, membuka opsi umpan segitiga, dan berpindah dari menyerang ke bertahan.
+• Jumlah sentuhan bola per murid meningkat berkali-kali lipat dibanding laga lapangan besar.
+• Murid lebih cepat belajar membaca ruang kosong, membuka opsi umpan segitiga, dan berpindah dari menyerang ke bertahan.
 • Lebih mudah diawasi guru dari sisi keamanan dan sportivitas.
 
 2. Empat Teknik Dasar Utama
@@ -1508,46 +1508,46 @@ Utamakan ketepatan sudut tembakan lebih dulu sebelum mengejar kekuatan penuh, te
 4. Modifikasi Aturan Khusus Kelas PJOK (Aman & Inklusif)
 • Aturan "no sliding tackle": tekel meluncur dilarang keras demi mencegah cedera gesek dan benturan pergelangan kaki.
 • Aturan "minimal 3 umpan sebelum mencetak gol": memaksa kerja sama tim dan mencegah satu pemain mahir mendominasi seluruh permainan.
-• Batas waktu 5–7 menit per pertandingan (atau 2 gol selesai): menjaga rotasi tim di pinggir lapangan tetap cepat sehingga tidak ada siswa menunggu terlalu lama.
+• Batas waktu 5–7 menit per pertandingan (atau 2 gol selesai): menjaga rotasi tim di pinggir lapangan tetap cepat sehingga tidak ada murid menunggu terlalu lama.
 
 5. Poin Keselamatan Wajib
-• Pastikan siswa memakai sepatu olahraga bertali rapi (bukan sandal) dan melepas aksesoris logam/jam tangan.
+• Pastikan murid memakai sepatu olahraga bertali rapi (bukan sandal) dan melepas aksesoris logam/jam tangan.
 • Hindari bermain saat permukaan semen/aspal sangat licin setelah hujan.
 • Gunakan bola dengan pantulan rendah (bola futsal atau bola plastik berlapis busa lembut) agar pantulan di area kecil lebih terkendali.
 
 6. Tiga Variasi Permainan Mini untuk Mengasah Taktik
 • Rondo 4 vs 1: empat pemain berjaga di sisi kotak 6 m × 6 m untuk saling mengoper satu atau dua sentuhan, sementara satu pemain di tengah berusaha memotong umpan. Sangat ampuh melatih passing cepat dan pandangan luas.
-• Dua Gawang Kecil (Four-Goal Game): tempatkan dua gawang kecil di tiap sisi agar siswa belajar berpindah arah serangan ke sisi kosong saat satu sisi dijaga ketat.
+• Dua Gawang Kecil (Four-Goal Game): tempatkan dua gawang kecil di tiap sisi agar murid belajar berpindah arah serangan ke sisi kosong saat satu sisi dijaga ketat.
 • Rotasi Tiga Tim "Winner Stays" Singkat: tim yang mencetak 2 gol lebih dulu atau unggul setelah 4 menit tetap bermain, sementara tim tunggu masuk secara bergiliran sambil melakukan pemanasan juggling atau passing berpasangan.
 
 7. Rubrik Singkat Penilaian Keterampilan
 Amati tiga indikator utama selama permainan mini: (a) ketepatan umpan datar kaki bagian dalam, (b) keberanian mencari ruang kosong tanpa bola (off-the-ball movement), dan (c) sikap fair play serta kesediaan mengakui pelanggaran ringan tanpa berdebat.
 
-[Catatan Praktik Guru: Tambahkan satu variasi aturan poin tambahan yang paling disukai siswa Anda saat bermain mini soccer.]
+[Catatan Praktik Guru: Tambahkan satu variasi aturan poin tambahan yang paling disukai murid Anda saat bermain mini soccer.]
 
 FAQ (Pertanyaan Umum)
-• Apa yang dilakukan jika dalam satu kelas terdapat siswi yang kurang percaya diri bermain sepak bola bersama siswa laki-laki?
+• Apa yang dilakukan jika dalam satu kelas terdapat murid perempuan yang kurang percaya diri bermain sepak bola bersama murid laki-laki?
 Gunakan sistem kelompok terpisah sesekali atau terapkan aturan kolaborasi, misalnya gol yang tercipta dari umpan tim campuran mendapat nilai poin ganda untuk membangun inklusivitas.
 • Berapa ukuran gawang ideal untuk permainan 4 vs 4 di halaman sekolah?
 Cukup gunakan dua cone atau tiang portabel berjarak 2 sampai 3 meter.`,
   },
   {
     id: 'draft-materi-tes-kebugaran-tkji-bleep',
-    title: 'Panduan Pengukuran Kebugaran Jasmani Siswa: Push-Up, Sit-Up, Lari 60m & Bleep Test yang Aman',
+    title: 'Panduan Pengukuran Kebugaran Jasmani Murid: Push-Up, Sit-Up, Lari 60m & Bleep Test yang Aman',
     category: 'Materi Olahraga',
     summary:
       'Cara menyiapkan, melaksanakan, dan mencatat hasil tes kebugaran jasmani pelajar secara objektif tanpa menimbulkan stres maupun risiko kelelahan berlebihan.',
     accentHex: '#6366f1',
     secondaryHex: '#0ea5e9',
-    thumbShortTitle: 'Tes Kebugaran Siswa',
+    thumbShortTitle: 'Tes Kebugaran Murid',
     thumbSubtitle: 'Prosedur Aman & Pencatatan',
     personalNotePrompt:
-      'Ceritakan bagaimana Anda memotivasi siswa agar fokus memperbaiki skor pribadi dibanding membandingkan diri dengan teman.',
-    body: `Pengukuran kebugaran jasmani bukan bertujuan mempermalukan siswa dengan skor rendah atau memberi label "tidak atletis". Fungsi utamanya adalah memberikan gambaran awal (baseline) agar guru dan siswa sama-sama tahu aspek mana yang sudah baik dan aspek mana yang perlu dilatih secara bertahap.
+      'Ceritakan bagaimana Anda memotivasi murid agar fokus memperbaiki skor pribadi dibanding membandingkan diri dengan teman.',
+    body: `Pengukuran kebugaran jasmani bukan bertujuan mempermalukan murid dengan skor rendah atau memberi label "tidak atletis". Fungsi utamanya adalah memberikan gambaran awal (baseline) agar guru dan murid sama-sama tahu aspek mana yang sudah baik dan aspek mana yang perlu dilatih secara bertahap.
 
 1. Persiapan Wajib Sebelum Hari Pengukuran
-• Lakukan pemeriksaan kondisi kesehatan singkat: siswa yang sedang demam, baru sembuh dari sakit, sesak napas, atau cedera sendi wajib dijadwalkan ulang atau diberi tugas alternatif.
-• Pastikan siswa sudah sarapan ringan 1,5–2 jam sebelumnya dan membawa air minum pribadi.
+• Lakukan pemeriksaan kondisi kesehatan singkat: murid yang sedang demam, baru sembuh dari sakit, sesak napas, atau cedera sendi wajib dijadwalkan ulang atau diberi tugas alternatif.
+• Pastikan murid sudah sarapan ringan 1,5–2 jam sebelumnya dan membawa air minum pribadi.
 • Berikan pemanasan dinamis menyeluruh minimal 8–10 menit sebelum memulai pos uji.
 • Jelaskan kriteria gerakan yang sah (misalnya teknik push-up/sit-up standar) dan beri kesempatan mencoba 2–3 kali repetisi sebelum waktu resmi berjalan.
 
@@ -1556,28 +1556,28 @@ a) Lari Cepat (Sprint 40m / 50m / 60m) — Mengukur Kecepatan
 Lintasan harus lurus, rata, dan tidak licin. Gunakan stopwatch akurat atau pasangan pencatat yang dilatih aba-aba mulai dengan jelas (angkat tangan atau bendera, bukan hanya suara bila jarak jauh).
 
 b) Push-Up (30 atau 60 detik) — Kekuatan & Daya Tahan Otot Lengan/Dada
-Posisi tubuh membentuk garis lurus dari bahu hingga lutut/tumit. Hitung hanya pengulangan yang turun dengan kendali dan kembali lurus penuh. Untuk siswa pemula atau opsi modifikasi, push-up bertumpu pada lutut dapat dicatat dengan keterangan terpisah.
+Posisi tubuh membentuk garis lurus dari bahu hingga lutut/tumit. Hitung hanya pengulangan yang turun dengan kendali dan kembali lurus penuh. Untuk murid pemula atau opsi modifikasi, push-up bertumpu pada lutut dapat dicatat dengan keterangan terpisah.
 
 c) Sit-Up / Curl-Up (30 atau 60 detik) — Daya Tahan Otot Perut
-Pastikan siswa tidak menarik paksa bagian belakang leher saat mengangkat badan. Letakkan tangan menyilang di dada atau di samping telinga tanpa saling mengunci jari kuat-kuat.
+Pastikan murid tidak menarik paksa bagian belakang leher saat mengangkat badan. Letakkan tangan menyilang di dada atau di samping telinga tanpa saling mengunci jari kuat-kuat.
 
 d) Bleep Test (Multi-Stage Fitness Test / Lari 20m Bertahap) — Daya Tahan Kardiorespirasi
-Siswa berlari bolak-balik sejauh 20 meter mengikuti aba-aba bunyi "bleep" yang temponya meningkat tiap level. Siswa berhenti apabila dua kali berturut-turut gagal mencapai garis saat bunyi terdengar, atau jika merasa pusing/nyeri/sesak napas.
+Murid berlari bolak-balik sejauh 20 meter mengikuti aba-aba bunyi "bleep" yang temponya meningkat tiap level. Murid berhenti apabila dua kali berturut-turut gagal mencapai garis saat bunyi terdengar, atau jika merasa pusing/nyeri/sesak napas.
 
 3. Strategi Pencatatan Rapi untuk Kelas Besar
-• Terapkan penilaian berpasangan: siswa A melakukan tes, siswa B menjadi penghitung objektif dan pengingat teknik aman.
+• Terapkan penilaian berpasangan: murid A melakukan tes, murid B menjadi penghitung objektif dan pengingat teknik aman.
 • Gunakan lembar tabel sederhana berisi kolom: Nama, Skor Awal Semester, Target Pribadi (+10%), Skor Akhir Semester, dan Catatan Kemajuan.
 • Fokuskan rapor maupun umpan balik pada persentase peningkatan individu (growth mindset).
 
 4. Tanda Wajib Menghentikan Tes Seketika
-Segera hentikan siswa dari lintasan dan bantu pendinginan di area teduh apabila terlihat wajah sangat pucat, langkah goyah, mual, pusing berputar, atau napas terengah tidak wajar.
+Segera hentikan murid dari lintasan dan bantu pendinginan di area teduh apabila terlihat wajah sangat pucat, langkah goyah, mual, pusing berputar, atau napas terengah tidak wajar.
 
 5. Contoh Pembagian Tugas & Alur 4 Pos agar Waktu Efektif
-Jika satu rombel terdiri dari 32 siswa dan hanya ada 45 menit efektif di lapangan:
+Jika satu rombel terdiri dari 32 murid dan hanya ada 45 menit efektif di lapangan:
 • Menit 1–10: pemanasan bersama dan peragaan teknik push-up/sit-up yang sah.
-• Menit 11–38: pecah siswa menjadi 4 kelompok (8 anak per kelompok) berotasi antarpos tiap 6–7 menit: Pos A (push-up berpasangan), Pos B (sit-up berpasangan), Pos C (sprint 40m/50m bergiliran), Pos D (kelenturan duduk cium lutut / sit-and-reach).
+• Menit 11–38: pecah murid menjadi 4 kelompok (8 anak per kelompok) berotasi antarpos tiap 6–7 menit: Pos A (push-up berpasangan), Pos B (sit-up berpasangan), Pos C (sprint 40m/50m bergiliran), Pos D (kelenturan duduk cium lutut / sit-and-reach).
 • Menit 39–45: pendinginan, cek ulang kelengkapan kartu skor, dan simpan rekap digital di hari yang sama.
-Untuk Bleep Test, jadwalkan pada pertemuan terpisah agar seluruh siswa memiliki kondisi energi optimal.
+Untuk Bleep Test, jadwalkan pada pertemuan terpisah agar seluruh murid memiliki kondisi energi optimal.
 
 6. Cara Menyampaikan Hasil Tes Secara Mendidik
 Hindari membacakan peringkat skor terendah di depan kelas. Gunakan umpan balik tertutup atau tertulis yang memberi satu pujian kekuatan serta satu saran latihan rumah ringan 10 menit sehari (misalnya jalan cepat, lompat tali, atau plank bertahap).
@@ -1587,7 +1587,7 @@ Hindari membacakan peringkat skor terendah di depan kelas. Gunakan umpan balik t
 FAQ (Pertanyaan Umum)
 • Apakah seluruh item tes harus diselesaikan dalam satu pertemuan?
 Tidak disarankan. Memecah tes menjadi dua pertemuan (misalnya kekuatan otot di hari pertama, daya tahan lari di hari kedua) membuat hasil lebih akurat dan aman bagi pelajar.
-• Mengapa skor siswa perlu dibandingkan dengan catatan awalnya sendiri?
+• Mengapa skor murid perlu dibandingkan dengan catatan awalnya sendiri?
 Karena laju pertumbuhan fisik remaja sangat beragam; membandingkan progres diri sendiri jauh lebih adil dan memotivasi jangka panjang.`,
   },
   {
@@ -1601,28 +1601,28 @@ Karena laju pertumbuhan fisik remaja sangat beragam; membandingkan progres diri 
     thumbShortTitle: 'Senam & Atletik Dasar',
     thumbSubtitle: 'Tahapan Aman Ujian Praktik',
     personalNotePrompt:
-      'Sebutkan persiapan posisi guru saat membantu (spotting) siswa yang pertama kali mencoba guling depan di matras.',
-    body: `Senam lantai dan atletik dasar merupakan dua cabang olahraga fundamental dalam PJOK yang membutuhkan ketelitian prosedur keselamatan. Dengan tahapan belajar yang benar, rasa takut siswa melakukan guling depan (forward roll) maupun cedera engkel saat lompat jauh dapat ditekan seminimal mungkin.
+      'Sebutkan persiapan posisi guru saat membantu (spotting) murid yang pertama kali mencoba guling depan di matras.',
+    body: `Senam lantai dan atletik dasar merupakan dua cabang olahraga fundamental dalam PJOK yang membutuhkan ketelitian prosedur keselamatan. Dengan tahapan belajar yang benar, rasa takut murid melakukan guling depan (forward roll) maupun cedera engkel saat lompat jauh dapat ditekan seminimal mungkin.
 
 1. Standar Keselamatan Senam Lantai (Guling Depan / Roll Depan)
 • Pastikan matras memiliki ketebalan memadai, tidak bergeser saat diinjak, dan diletakkan jauh dari sudut meja, tembok, atau tiang.
-• Pastikan siswa melepas kaca mata, jepit rambut tajam, bros, atau benda di dalam saku sebelum menyentuh matras.
-• Jangan memaksa siswa menempelkan ubun-ubun kepala sebagai tumpuan utama! Tekankan bahwa dagu harus menempel rapat ke dada sehingga yang menyentuh matras adalah tengkuk dan punggung bagian atas.
+• Pastikan murid melepas kaca mata, jepit rambut tajam, bros, atau benda di dalam saku sebelum menyentuh matras.
+• Jangan memaksa murid menempelkan ubun-ubun kepala sebagai tumpuan utama! Tekankan bahwa dagu harus menempel rapat ke dada sehingga yang menyentuh matras adalah tengkuk dan punggung bagian atas.
 
 2. Tahapan Progresif Belajar Guling Depan
 a) Tahap 1 — Ayunan Punggung (Rocking)
-Siswa duduk memeluk lutut, menggulingkan punggung membulat ke belakang lalu kembali duduk tanpa menghentak.
+Murid duduk memeluk lutut, menggulingkan punggung membulat ke belakang lalu kembali duduk tanpa menghentak.
 
 b) Tahap 2 — Guling di Bidang Miring (Incline)
-Jika memungkinkan, tumpuk alas empuk agar jalur turun sedikit miring sehingga dorongan gravitasi membantu siswa merasakan putaran yang mulus.
+Jika memungkinkan, tumpuk alas empuk agar jalur turun sedikit miring sehingga dorongan gravitasi membantu murid merasakan putaran yang mulus.
 
 c) Tahap 3 — Guling Penuh dengan Pengawasan (Spotting)
 Berdirilah berlutut di samping matras. Gunakan satu tangan untuk membantu menjaga dagu tetap menempel ke dada dan tangan lain mendorong halus panggul ke depan saat putaran dimulai.
 
 3. Alternatif Nomor Atletik Dasar yang Ramah Fasilitas Sekolah
 • Lari Sprint 40–60 meter: fokus pada posisi start jongkok dasar ("Bersedia – Siap – Ya"), ayunan lengan lurus ke depan-belakang, dan tidak menoleh ke samping saat mendekati garis finis.
-• Lompat Jauh Gaya Jongkok: bagi siswa yang belum nyaman dengan bak pasir sempit, latih dulu irama awalan 5–7 langkah dan tolakan satu kaki terkuat di atas batas garis aman.
-• Lempar Turbo / Bola Berekor (Kid's Athletics): alternatif aman pengganti lempar lembing asli di halaman sekolah yang sangat aman bagi siswa SD dan SMP.
+• Lompat Jauh Gaya Jongkok: bagi murid yang belum nyaman dengan bak pasir sempit, latih dulu irama awalan 5–7 langkah dan tolakan satu kaki terkuat di atas batas garis aman.
+• Lempar Turbo / Bola Berekor (Kid's Athletics): alternatif aman pengganti lempar lembing asli di halaman sekolah yang sangat aman bagi murid SD dan SMP.
 
 4. Indikator Penilaian Praktik yang Jelas
 Daripada menilai hanya dari seberapa jauh atau seberapa cepat, gunakan bobot seimbang:
@@ -1632,19 +1632,19 @@ Daripada menilai hanya dari seberapa jauh atau seberapa cepat, gunakan bobot sei
 • 10% sportivitas dan kesediaan saling membantu merapikan matras/alat.
 
 5. Kesalahan Tersering pada Ujian Guling Depan & Cara Memperbaikinya
-• Kepala miring ke salah satu sisi sehingga arah putaran keluar dari jalur matras: latih siswa memfokuskan pandangan tepat di antara kedua paha/lutut sebelum mendorong kaki.
-• Tangan menumpu terlalu dekat dengan ujung jari kaki: minta siswa meletakkan kedua telapak tangan selebar bahu sekitar 30–40 cm di depan ujung kaki agar lengkungan punggung lebih leluasa.
+• Kepala miring ke salah satu sisi sehingga arah putaran keluar dari jalur matras: latih murid memfokuskan pandangan tepat di antara kedua paha/lutut sebelum mendorong kaki.
+• Tangan menumpu terlalu dekat dengan ujung jari kaki: minta murid meletakkan kedua telapak tangan selebar bahu sekitar 30–40 cm di depan ujung kaki agar lengkungan punggung lebih leluasa.
 • Lutut terbuka melebar saat bangkit berdiri: selipkan bola busa atau gulungan kertas ringan di antara lutut selama latihan awal agar kaki tetap rapat.
 
 6. Persiapan Alat & Tata Letak Ruang Ujian
-Susun matras secara berjajar memanjang sesuai arah gerak satu arah (antre dari belakang, keluar dari sisi samping jauh dari jalur tunggu). Pastikan guru berada pada posisi diagonal di depan samping agar tetap mampu memantau seluruh barisan sekaligus siap membantu siswa yang sedang tampil.
+Susun matras secara berjajar memanjang sesuai arah gerak satu arah (antre dari belakang, keluar dari sisi samping jauh dari jalur tunggu). Pastikan guru berada pada posisi diagonal di depan samping agar tetap mampu memantau seluruh barisan sekaligus siap membantu murid yang sedang tampil.
 
-[Catatan Praktik Guru: Tuliskan cara Anda meyakinkan siswa yang masih ragu mencoba guling depan agar tidak merasa terpaksa.]
+[Catatan Praktik Guru: Tuliskan cara Anda meyakinkan murid yang masih ragu mencoba guling depan agar tidak merasa terpaksa.]
 
 FAQ (Pertanyaan Umum)
-• Apa yang harus dilakukan jika siswa mengeluhkan nyeri leher atau pernah mengalami cedera tulang belakang?
-Siswa tersebut tidak boleh melakukan guling depan atau belakang; alihkan ke latihan keseimbangan statis, sikap lilin terkendali sesuai saran medis, atau tugas pengamat/juri teknik.
-• Bagaimana mencegah siswa menabrak teman saat ujian lari atau lompat?
+• Apa yang harus dilakukan jika murid mengeluhkan nyeri leher atau pernah mengalami cedera tulang belakang?
+Murid tersebut tidak boleh melakukan guling depan atau belakang; alihkan ke latihan keseimbangan statis, sikap lilin terkendali sesuai saran medis, atau tugas pengamat/juri teknik.
+• Bagaimana mencegah murid menabrak teman saat ujian lari atau lompat?
 Pastikan selalu hanya satu jalur pelari per aba-aba dengan ruang berhenti aman minimal 5–8 meter setelah garis finis.`,
   },
   {
@@ -1659,7 +1659,7 @@ Pastikan selalu hanya satu jalur pelari per aba-aba dengan ruang berhenti aman m
     thumbSubtitle: 'Kerangka Latihan 1 Semester',
     personalNotePrompt:
       'Ceritakan tantangan tersering dalam menjaga konsistensi kehadiran anggota ekstrakurikuler sepanjang satu semester.',
-    body: `Banyak kegiatan ekstrakurikuler olahraga di sekolah hanya berisi "langsung tanding" setiap minggu tanpa arah perkembangan yang jelas. Akibatnya, siswa baru sulit menyusul kemampuan senior dan prestasi tim jalan di tempat. Dengan merancang silabus sederhana satu semester (sekitar 16–18 pertemuan), kualitas pembinaan menjadi jauh lebih terukur dan mudah dilaporkan ke sekolah.
+    body: `Banyak kegiatan ekstrakurikuler olahraga di sekolah hanya berisi "langsung tanding" setiap minggu tanpa arah perkembangan yang jelas. Akibatnya, murid baru sulit menyusul kemampuan senior dan prestasi tim jalan di tempat. Dengan merancang silabus sederhana satu semester (sekitar 16–18 pertemuan), kualitas pembinaan menjadi jauh lebih terukur dan mudah dilaporkan ke sekolah.
 
 1. Struktur Tiga Fase dalam Satu Semester
 a) Fase 1: Pondasi & Adaptasi (Minggu 1–5)
@@ -1685,14 +1685,14 @@ c) Fase 3: Simulasi Pertandingan & Evaluasi (Minggu 13–17)
 • 10 menit: Pendinginan, evaluasi singkat satu kalimat per hal baik & hal perbaikan, serta merapikan alat bersama.
 
 3. Cara Menjaga Motivasi Anggota Lama & Baru Sekaligus
-• Beri tugas mentor singkat kepada siswa kelas atas untuk membantu membetulkan teknik dasar adik kelas selama 10 menit pertama.
+• Beri tugas mentor singkat kepada murid kelas atas untuk membantu membetulkan teknik dasar adik kelas selama 10 menit pertama.
 • Adakan tantangan mini bulanan (misalnya rekor passing beruntun terbanyak satu tim) untuk menciptakan suasana seru dan inklusif.
 • Libatkan orang tua atau pihak sekolah lewat laporan kegiatan satu halaman di akhir semester.
 
 4. Administrasi Minimal yang Wajib Ada
 • Daftar hadir + catatan izin/cedera.
 • Daftar inventaris alat (jumlah awal, kondisi, dan kebutuhan penggantian).
-• Program tahunan/semester satu lembar yang mencantumkan jadwal libur ujian agar tidak berbenturan dengan jadwal akademik siswa.
+• Program tahunan/semester satu lembar yang mencantumkan jadwal libur ujian agar tidak berbenturan dengan jadwal akademik murid.
 
 5. Contoh Indikator Keberhasilan Program di Akhir Semester
 Keberhasilan ekskul tidak hanya diukur dari piala kejuaraan. Gunakan indikator seimbang agar pembinaan tetap sehat:
@@ -1702,15 +1702,15 @@ Keberhasilan ekskul tidak hanya diukur dari piala kejuaraan. Gunakan indikator s
 • Terbentuknya budaya saling menghargai antara anggota senior, junior, dan lawan saat laga persahabatan.
 
 6. Tips Membangun Dukungan Sekolah & Orang Tua
-Publikasikan dokumentasi singkat kegiatan (misalnya poster jadwal latihan dan rangkuman capaian semester tanpa membuka data pribadi siswa) di mading atau kanal resmi sekolah. Transparansi membuat sekolah lebih percaya saat pengajuan perawatan alat atau izin pertandingan persahabatan.
+Publikasikan dokumentasi singkat kegiatan (misalnya poster jadwal latihan dan rangkuman capaian semester tanpa membuka data pribadi murid) di mading atau kanal resmi sekolah. Transparansi membuat sekolah lebih percaya saat pengajuan perawatan alat atau izin pertandingan persahabatan.
 
 [Catatan Praktik Guru: Bagikan satu kebiasaan sederhana yang membuat anggota ekskul lebih disiplin mengembalikan bola dan alat setelah latihan.]
 
 FAQ (Pertanyaan Umum)
 • Berapa kali seminggu frekuensi ideal ekstrakurikuler olahraga di sekolah?
-Untuk pembinaan umum dan kebugaran, 2 kali seminggu berdurasi 75–90 menit sudah sangat baik agar tidak mengganggu waktu belajar dan istirahat siswa.
+Untuk pembinaan umum dan kebugaran, 2 kali seminggu berdurasi 75–90 menit sudah sangat baik agar tidak mengganggu waktu belajar dan istirahat murid.
 • Bagaimana jika banyak anggota tidak hadir saat mendekati masa ujian sekolah?
-Kurangi intensitas latihan fisik menjelang ujian atau alihkan menjadi sesi istirahat aktif ringan agar siswa tetap segar mengikuti penilaian akademik.`,
+Kurangi intensitas latihan fisik menjelang ujian atau alihkan menjadi sesi istirahat aktif ringan agar murid tetap segar mengikuti penilaian akademik.`,
   },
   {
     id: 'draft-materi-cedera-pertolongan-pertama',
@@ -1728,7 +1728,7 @@ Kurangi intensitas latihan fisik menjelang ujian atau alihkan menjadi sesi istir
 
 1. Empat Kebiasaan Utama Mencegah Cedera Pelajar
 • Pemanasan dinamis yang relevan: lakukan gerak yang meniru cabang olahraga hari itu (sekitar 5–8 menit), bukan sekadar meregangkan kaki sambil duduk.
-• Pengecekan area & sepatu: singkirkan kerikil, periksa genangan licin, dan pastikan tali sepatu siswa terikat kencang.
+• Pengecekan area & sepatu: singkirkan kerikil, periksa genangan licin, dan pastikan tali sepatu murid terikat kencang.
 • Hidrasi terjadwal: sediakan jeda minum singkat setiap 15–20 menit terutama ketika suhu lapangan terik.
 • Prinsip peningkatan bertahap: jangan langsung memaksa lari maksimal atau melompat tinggi pada pertemuan pertama setelah libur panjang.
 
@@ -1748,7 +1748,7 @@ b) Kram Otot Mendadak
 Hentikan gerakan, bantu peregangan pasif yang perlahan dan tenang pada otot yang menegang (misalnya mendorong pelan ujung telapak kaki saat betis kram), lalu berikan minum air putih setelah rasa nyeri mereda.
 
 c) Mimisan Saat Aktivitas Panas
-Dudukan siswa tegak dengan tubuh dan kepala sedikit menunduk ke depan (bukan mendongak ke belakang agar darah tidak tertelan). Tekan lembut bagian lunak hidung selama 10 menit sambil bernapas lewat mulut dan kompres dingin di pangkal hidung bila tersedia.
+Dudukan murid tegak dengan tubuh dan kepala sedikit menunduk ke depan (bukan mendongak ke belakang agar darah tidak tertelan). Tekan lembut bagian lunak hidung selama 10 menit sambil bernapas lewat mulut dan kompres dingin di pangkal hidung bila tersedia.
 
 4. Tanda Bahaya Wajib Segera Merujuk ke Fasilitas Medis / UGD
 Jangan menangani sendiri apabila terjadi:
@@ -1768,14 +1768,14 @@ Agar tidak panik saat dibutuhkan, periksa kelengkapan dasar ini setiap awal bula
 • Nomor kontak darurat yang mudah dibaca: petugas UKS, wali kelas, kepala sekolah, puskesmas/RS terdekat, dan ambulans daerah.
 
 7. Prinsip Utama Bagi Guru di Situasi Darurat
-Tetap tenang, amankan area sekitar agar siswa lain tidak berkerumun menghalangi sirkulasi udara, dan utamakan keselamatan jangka panjang dibanding melanjutkan permainan. Jika ragu mengenai tingkat keparahan cedera, selalu pilih langkah paling aman: istirahatkan dan minta penilaian tenaga kesehatan.
+Tetap tenang, amankan area sekitar agar murid lain tidak berkerumun menghalangi sirkulasi udara, dan utamakan keselamatan jangka panjang dibanding melanjutkan permainan. Jika ragu mengenai tingkat keparahan cedera, selalu pilih langkah paling aman: istirahatkan dan minta penilaian tenaga kesehatan.
 
 [Catatan Praktik Guru: Bagikan 1 daftar barang wajib dalam tas P3K lapangan sekolah Anda.]
 
 FAQ (Pertanyaan Umum)
 • Apakah boleh mengoleskan balsam panas pada pergelangan kaki yang baru saja keseleo?
 Sebaiknya tidak pada fase akut (hari pertama), karena rasa hangat dapat melebarkan pembuluh darah di sekitar jaringan cedera dan meningkatkan bengkak.
-• Siapa yang berwenang memutuskan siswa boleh kembali bertanding pasca cedera berat?
+• Siapa yang berwenang memutuskan murid boleh kembali bertanding pasca cedera berat?
 Selalu ikuti evaluasi dokter atau tenaga kesehatan profesional beserta persetujuan orang tua/wali.`,
   },
 ];

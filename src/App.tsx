@@ -78,6 +78,13 @@ import {
   OperationType,
   pushBackupToRtdb,
 } from './utils/firebase';
+import {
+  applyDocumentSeoMeta,
+  buildArticleUrl,
+  findArticleBySlug,
+  getArticleSlug,
+  getPageSeoMeta,
+} from './utils/seo';
 
 const STORAGE_KEYS = {
   SETTINGS: 'ari_sensei_site_settings_v1',
@@ -174,6 +181,14 @@ export default function App() {
   });
 
   const [activePage, setActivePage] = useState<PageName>(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const pageParam = (params.get('page') || '').trim() as PageName;
+      if (VALID_PAGES.includes(pageParam)) return pageParam;
+      if (params.get('artikel')) return 'writer';
+    } catch {
+      // Ignore URL parsing errors
+    }
     const hash = window.location.hash.replace('#', '').trim() as PageName;
     return VALID_PAGES.includes(hash) ? hash : 'home';
   });
@@ -326,28 +341,81 @@ export default function App() {
     }
   }, [fontPreset]);
 
+  const pendingArticleSlugRef = useRef<string | null>(
+    (() => {
+      try {
+        return new URLSearchParams(window.location.search).get('artikel');
+      } catch {
+        return null;
+      }
+    })()
+  );
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setDetailModal(null);
       }
     };
-    const onHashChange = () => {
+    const syncFromUrl = () => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const articleSlug = params.get('artikel');
+        if (articleSlug) {
+          const found = findArticleBySlug(articles, articleSlug);
+          if (found) {
+            setActivePage('writer');
+            setDetailModal({ kind: 'articles', item: found });
+            return;
+          }
+        }
+        const pageParam = (params.get('page') || '').trim() as PageName;
+        if (VALID_PAGES.includes(pageParam)) {
+          setDetailModal(null);
+          setActivePage(pageParam);
+          return;
+        }
+      } catch {
+        // Ignore URL parsing errors
+      }
       const hash = window.location.hash.replace('#', '').trim() as PageName;
       if (VALID_PAGES.includes(hash)) {
+        setDetailModal(null);
         setActivePage(hash);
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', syncFromUrl);
+    window.addEventListener('popstate', syncFromUrl);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('hashchange', syncFromUrl);
+      window.removeEventListener('popstate', syncFromUrl);
       if (toastTimerRef.current) {
         window.clearTimeout(toastTimerRef.current);
       }
     };
-  }, []);
+  }, [articles]);
+
+  // Auto-open article when loaded directly from ?artikel=<slug> (e.g. Google Search or shared link)
+  useEffect(() => {
+    const slug = pendingArticleSlugRef.current;
+    if (!slug || articles.length === 0) return;
+    const found = findArticleBySlug(articles, slug);
+    if (found) {
+      pendingArticleSlugRef.current = null;
+      setActivePage('writer');
+      setDetailModal({ kind: 'articles', item: found });
+    }
+  }, [articles]);
+
+  // Dynamically update document title, meta description, canonical URL, OpenGraph & Schema.org JSON-LD
+  useEffect(() => {
+    const activeArticle =
+      detailModal?.kind === 'articles' ? detailModal.item : undefined;
+    const seoMeta = getPageSeoMeta(activePage, siteSettings, activeArticle);
+    applyDocumentSeoMeta(seoMeta);
+  }, [activePage, detailModal, siteSettings]);
 
   // Intercept external links globally so users stay inside the PWA with Back / Home controls
   useEffect(() => {
@@ -835,14 +903,46 @@ export default function App() {
     const target = VALID_PAGES.includes(pageName) ? pageName : 'home';
     setActivePage(target);
     try {
-      const nextHash = `#${target}`;
-      if (window.location.hash !== nextHash) {
-        window.history.replaceState(null, '', nextHash);
+      const nextUrl =
+        target === 'home'
+          ? window.location.pathname
+          : `${window.location.pathname}?page=${encodeURIComponent(target)}`;
+      if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
+        window.history.pushState(null, '', nextUrl);
       }
     } catch {
       // Ignore history error in restricted frame
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenDetail = (kind: 'articles' | 'portfolio', item: ContentItem) => {
+    setDetailModal({ kind, item });
+    if (kind === 'articles') {
+      try {
+        const slug = getArticleSlug(item);
+        const nextUrl = `${window.location.pathname}?artikel=${encodeURIComponent(slug)}`;
+        window.history.pushState({ ariArticle: slug }, '', nextUrl);
+      } catch {
+        // Ignore history error in restricted frame
+      }
+    }
+  };
+
+  const handleCloseDetail = () => {
+    setDetailModal(null);
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has('artikel')) {
+        const nextUrl =
+          activePage === 'home'
+            ? window.location.pathname
+            : `${window.location.pathname}?page=${encodeURIComponent(activePage)}`;
+        window.history.replaceState(null, '', nextUrl);
+      }
+    } catch {
+      // Ignore history error in restricted frame
+    }
   };
 
   const handleJump = (target: PageName | 'contact') => {
@@ -1514,7 +1614,7 @@ export default function App() {
           portfolio={portfolio}
           onNavigatePage={handleNavigatePage}
           onJump={handleJump}
-          onOpenDetail={(kind, item) => setDetailModal({ kind, item })}
+          onOpenDetail={handleOpenDetail}
         />
       </div>
 
@@ -1523,7 +1623,7 @@ export default function App() {
         <div
           id="detailModal"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setDetailModal(null);
+            if (e.target === e.currentTarget) handleCloseDetail();
           }}
           className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md p-4 overflow-y-auto flex items-center justify-center"
         >
@@ -1567,14 +1667,35 @@ export default function App() {
                   </span>
                 </div>
               </div>
-              <button
-                type="button"
-                aria-label="Tutup Detail"
-                onClick={() => setDetailModal(null)}
-                className="w-9 h-9 rounded-full bg-sky-500/15 hover:bg-sky-500/25 flex items-center justify-center font-bold shrink-0 cursor-pointer"
-              >
-                ✕
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                {detailModal.kind === 'articles' && (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const shareUrl = buildArticleUrl(detailModal.item);
+                      try {
+                        await navigator.clipboard.writeText(shareUrl);
+                        showToast('Link artikel berhasil disalin!');
+                      } catch {
+                        showToast(`Link: ${shareUrl}`);
+                      }
+                    }}
+                    className="px-3 h-9 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-[11px] font-bold text-sky-300 flex items-center gap-1.5 cursor-pointer transition"
+                    title="Salin Link Artikel untuk dibagikan atau diinspeksi di Google Search Console"
+                  >
+                    <span>🔗</span>
+                    <span className="hidden sm:inline">Salin Link</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  aria-label="Tutup Detail"
+                  onClick={handleCloseDetail}
+                  className="w-9 h-9 rounded-full bg-sky-500/15 hover:bg-sky-500/25 flex items-center justify-center font-bold shrink-0 cursor-pointer"
+                >
+                  ✕
+                </button>
+              </div>
             </div>
 
             <div id="detailImageWrap" className="mb-5">
