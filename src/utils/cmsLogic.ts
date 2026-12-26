@@ -698,7 +698,7 @@ export const PHOTO_CONFIG: PhotoConfig = {
 
 export const DEFAULT_ADSENSE_CONFIG: AdSenseConfig = {
   enabled: true,
-  publisherId: 'ca-pub-6421344123080000',
+  publisherId: 'ca-pub-4118464676799234',
   autoAds: true,
   headerSlotId: '8829104411',
   inArticleSlotId: '8829104422',

@@ -489,7 +489,9 @@ export default function App() {
       window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
     if (!/^ca-pub-\d{10,20}$/.test(pubId) || isDemoPubId || isLocalhost) return;
 
-    const existingScript = document.getElementById('google-adsense-script');
+    const existingScript =
+      document.getElementById('google-adsense-script') ||
+      document.querySelector('script[src*="adsbygoogle.js"]');
     if (!existingScript) {
       const script = document.createElement('script');
       script.id = 'google-adsense-script';
