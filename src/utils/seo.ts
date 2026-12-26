@@ -1,4 +1,5 @@
 import { ContentItem, PageName, SiteSettings } from './cmsLogic';
+import { stripHtmlToText } from './richText';
 
 export const CANONICAL_ORIGIN = 'https://www.arisensei.web.id';
 export const DEFAULT_OG_IMAGE = `${CANONICAL_ORIGIN}/pwa-512x512.png`;
@@ -133,7 +134,7 @@ export function getPageSeoMeta(
     const shortTitle =
       article.title.length > 58 ? `${article.title.slice(0, 55).trim()}…` : article.title;
     const description = truncateDescription(
-      article.summary || article.body || PAGE_META_COPY.writer.description
+      stripHtmlToText(article.summary || article.body || PAGE_META_COPY.writer.description)
     );
     const ogImage =
       article.imageUrl && /^https?:\/\//i.test(article.imageUrl)

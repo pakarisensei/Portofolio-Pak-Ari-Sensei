@@ -85,6 +85,8 @@ import {
   getArticleSlug,
   getPageSeoMeta,
 } from './utils/seo';
+import { SafeRichText } from './components/SafeRichText';
+import { countWords } from './utils/richText';
 
 const STORAGE_KEYS = {
   SETTINGS: 'ari_sensei_site_settings_v1',
@@ -1661,10 +1663,7 @@ export default function App() {
                   <span>Oleh {siteSettings.degreeName || 'Ariansyah Imran, S.Pd., Gr.'}</span>
                   <span>•</span>
                   <span>
-                    {(detailModal.item.body || detailModal.item.summary || '')
-                      .trim()
-                      .split(/\s+/)
-                      .filter(Boolean).length}{' '}
+                    {countWords(detailModal.item.body || detailModal.item.summary || '')}{' '}
                     kata
                   </span>
                 </div>
@@ -1734,13 +1733,11 @@ export default function App() {
             >
               {detailModal.item.summary}
             </p>
-            <div
-              id="detailBody"
-              className="text-xs sm:text-sm leading-relaxed whitespace-pre-line space-y-3"
+            <SafeRichText
+              content={detailModal.item.body || detailModal.item.summary || ''}
+              className="text-xs sm:text-sm leading-relaxed"
               style={{ color: 'var(--text-sub)' }}
-            >
-              {detailModal.item.body || detailModal.item.summary}
-            </div>
+            />
 
             {/* Unit Iklan In-Article Google AdSense di Bawah Artikel */}
             <AdSenseUnit

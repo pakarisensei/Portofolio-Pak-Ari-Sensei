@@ -51,6 +51,8 @@ import {
   buildDraftThumbnail,
 } from '../data/articleDraftBank';
 import { buildSitemapXml } from '../utils/seo';
+import { RichArticleEditor } from './RichArticleEditor';
+import { countWords, stripHtmlToText } from '../utils/richText';
 
 export type AdminTab =
   | 'overview'
@@ -3917,12 +3919,10 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                       <div>
                         <div className="flex items-center justify-between mb-1">
                           <label htmlFor="body" className="block text-[11px] font-bold text-sky-200">
-                            Isi Lengkap {activeTab === 'articles' ? 'Artikel (Rekomendasi AdSense: 500+ Kata)' : 'Deskripsi Portofolio'}
+                            Isi Lengkap {activeTab === 'articles' ? 'Artikel (Editor Visual seperti Blogger / WordPress)' : 'Deskripsi Portofolio'}
                           </label>
                           {(() => {
-                            const words = contentBody.trim()
-                              ? contentBody.trim().split(/\s+/).length
-                              : 0;
+                            const words = countWords(contentBody);
                             if (activeTab !== 'articles') {
                               return (
                                 <span className="text-[10.5px] text-emerald-300 font-semibold">
@@ -3949,19 +3949,29 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
                             );
                           })()}
                         </div>
-                        <textarea
-                          id="body"
-                          rows={8}
-                          value={contentBody}
-                          onChange={(e) => setContentBody(e.target.value)}
-                          placeholder="Tulis isi lengkap artikel atau gunakan Generator AI / Bank Draf di atas..."
-                          className="w-full px-3 py-2.5 rounded-xl bg-[#06111c] border border-sky-200/20 text-xs text-white leading-relaxed"
-                        />
-                        {activeTab === 'articles' && contentBody.includes('[Catatan Praktik Guru:') && (
-                          <p className="mt-1.5 text-[11px] text-amber-300 leading-relaxed">
-                            💡 Pengingat: bagian <code>[Catatan Praktik Guru: ...]</code> masih belum diganti. Tambahkan 1–2 kalimat pengalaman asli Anda di kelas agar artikel makin autentik sebelum ditayangkan.
-                          </p>
+                        {activeTab === 'articles' ? (
+                          <RichArticleEditor
+                            id="body"
+                            value={contentBody}
+                            onChange={setContentBody}
+                            placeholder="Tulis isi lengkap artikel atau gunakan Generator AI / Bank Draf di atas..."
+                          />
+                        ) : (
+                          <textarea
+                            id="body"
+                            rows={8}
+                            value={contentBody}
+                            onChange={(e) => setContentBody(e.target.value)}
+                            placeholder="Tulis deskripsi lengkap portofolio..."
+                            className="w-full px-3 py-2.5 rounded-xl bg-[#06111c] border border-sky-200/20 text-xs text-white leading-relaxed"
+                          />
                         )}
+                        {activeTab === 'articles' &&
+                          stripHtmlToText(contentBody).includes('[Catatan Praktik Guru:') && (
+                            <p className="mt-1.5 text-[11px] text-amber-300 leading-relaxed">
+                              💡 Pengingat: bagian <code>[Catatan Praktik Guru: ...]</code> masih belum diganti. Tambahkan 1–2 kalimat pengalaman asli Anda di kelas agar artikel makin autentik sebelum ditayangkan.
+                            </p>
+                          )}
                       </div>
 
                       <div className="flex flex-wrap items-center gap-3 pt-1">
