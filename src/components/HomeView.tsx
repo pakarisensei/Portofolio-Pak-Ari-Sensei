@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   ActiveNeonColor,
+  ContentItem,
   FONT_PRESET_OPTIONS,
   FontPresetId,
   HERO_STAGE_REFERENCE,
@@ -16,6 +17,7 @@ import { AdSenseUnit } from './AdSenseUnit';
 
 interface HomeViewProps {
   siteSettings: SiteSettings;
+  articles: ContentItem[];
   theme: 'dark' | 'light';
   neonTheme: NeonThemeMode;
   fontPreset: FontPresetId;
@@ -25,12 +27,14 @@ interface HomeViewProps {
   onNavigatePage: (page: PageName) => void;
   onJump: (target: PageName | 'contact') => void;
   onOpenAdmin: (initialTab?: string) => void;
+  onOpenDetail: (kind: 'articles' | 'portfolio', item: ContentItem) => void;
 }
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export const HomeView: React.FC<HomeViewProps> = ({
   siteSettings,
+  articles,
   theme,
   neonTheme,
   fontPreset,
@@ -40,6 +44,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onNavigatePage,
   onJump,
   onOpenAdmin,
+  onOpenDetail,
 }) => {
   const [sliderLevel, setSliderLevel] = useState(72);
   const [fontPickerOpen, setFontPickerOpen] = useState(false);
@@ -138,6 +143,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
     siteSettings.heroTransform?.locked
   );
   const stageLayout = computeHeroStageLayout(heroMetrics, heroTransform);
+
+  const latestArticles = articles.filter((a) => a.published).slice(0, 5);
 
   const quickTiles: Array<{
     page: PageName;
@@ -1018,32 +1025,95 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </motion.div>
       </main>
 
-      {/* AKSES CEPAT KE HALAMAN LAIN DARI BERANDA */}
+      {/* ARTIKEL TERBARU DI BERANDA (MENGGANTIKAN 5 TOMBOL AKSES CEPAT) */}
       <section className="pt-8 sm:pt-10">
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-          {quickTiles.map((tile, idx) => (
-            <motion.button
-              key={tile.page}
-              type="button"
-              initial={{ opacity: 0, y: 26 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -4 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5, delay: idx * 0.07, ease: EASE_OUT_EXPO }}
-              onClick={() => onNavigatePage(tile.page)}
-              className={`tile-card rounded-2xl p-4 text-left group ${tile.extraClass || ''}`}
-            >
-              <div className="neon-accent-text text-[10px] font-bold tracking-widest text-sky-400 mb-1 font-grotesk">
-                {tile.badge}
-              </div>
-              <div className="text-sm font-extrabold group-hover:text-sky-400 transition font-grotesk">
-                {tile.title}
-              </div>
-              <p className="text-[11px] mt-1" style={{ color: 'var(--text-muted)' }}>
-                {tile.desc}
-              </p>
-            </motion.button>
-          ))}
+        <div
+          className={`grid grid-cols-2 gap-3 ${
+            latestArticles.length === 1
+              ? 'lg:grid-cols-1'
+              : latestArticles.length === 2
+                ? 'lg:grid-cols-2'
+                : latestArticles.length === 3
+                  ? 'lg:grid-cols-3'
+                  : latestArticles.length === 4
+                    ? 'lg:grid-cols-4'
+                    : 'lg:grid-cols-5'
+          }`}
+        >
+          {latestArticles.length > 0
+            ? latestArticles.map((article, idx) => {
+                const isLastOdd =
+                  idx === latestArticles.length - 1 &&
+                  latestArticles.length % 2 === 1;
+                const badgeLabel =
+                  idx === 0
+                    ? `TERBARU · ${(article.category || 'ARTIKEL').toUpperCase()}`
+                    : `${String(idx + 1).padStart(2, '0')} · ${(article.category || 'ARTIKEL').toUpperCase()}`;
+                return (
+                  <motion.button
+                    key={article.id}
+                    type="button"
+                    initial={{ opacity: 0, y: 26 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    whileHover={{ y: -4 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: idx * 0.07,
+                      ease: EASE_OUT_EXPO,
+                    }}
+                    onClick={() => onOpenDetail('articles', article)}
+                    className={`tile-card rounded-2xl p-4 text-left group flex flex-col justify-between ${
+                      isLastOdd ? 'col-span-2 lg:col-span-1' : ''
+                    }`}
+                  >
+                    <div>
+                      <div className="neon-accent-text text-[10px] font-bold tracking-widest text-sky-400 mb-1 font-grotesk truncate">
+                        {badgeLabel}
+                      </div>
+                      <div className="text-sm font-extrabold group-hover:text-sky-400 transition font-grotesk line-clamp-2 leading-snug">
+                        {article.title} ↗
+                      </div>
+                    </div>
+                    <p
+                      className="text-[11px] mt-1.5 line-clamp-2"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      {article.summary || 'Baca artikel lengkap Ari Sensei.'}
+                    </p>
+                  </motion.button>
+                );
+              })
+            : quickTiles.map((tile, idx) => (
+                <motion.button
+                  key={tile.page}
+                  type="button"
+                  initial={{ opacity: 0, y: 26 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  whileHover={{ y: -4 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: idx * 0.07,
+                    ease: EASE_OUT_EXPO,
+                  }}
+                  onClick={() => onNavigatePage(tile.page)}
+                  className={`tile-card rounded-2xl p-4 text-left group ${tile.extraClass || ''}`}
+                >
+                  <div className="neon-accent-text text-[10px] font-bold tracking-widest text-sky-400 mb-1 font-grotesk">
+                    {tile.badge}
+                  </div>
+                  <div className="text-sm font-extrabold group-hover:text-sky-400 transition font-grotesk">
+                    {tile.title}
+                  </div>
+                  <p
+                    className="text-[11px] mt-1"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    {tile.desc}
+                  </p>
+                </motion.button>
+              ))}
         </div>
 
         {/* SLOT ADSENSE BERANDA (DI BAWAH BENTO GRID UTAMA AGAR TIDAK MENGGANGGU TAMPILAN HERO) */}

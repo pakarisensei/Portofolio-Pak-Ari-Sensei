@@ -1,11 +1,30 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, User } from 'firebase/auth';
-import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
+import {
+  doc,
+  Firestore,
+  getDocFromServer,
+  getFirestore,
+  initializeFirestore,
+} from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 import { FullBackupPayload, normalizeRtdbUrl } from './cmsLogic';
 
 const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+
+function createFirestoreClient(): Firestore {
+  try {
+    return initializeFirestore(
+      app,
+      { experimentalAutoDetectLongPolling: true },
+      firebaseConfig.firestoreDatabaseId
+    );
+  } catch {
+    return getFirestore(app, firebaseConfig.firestoreDatabaseId);
+  }
+}
+
+export const db = createFirestoreClient();
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
@@ -19,16 +38,31 @@ export function isVerifiedAdminUser(user: User | null | undefined): boolean {
   );
 }
 
-async function testConnection() {
+async function testConnection(attempt = 1): Promise<void> {
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
   } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
+    const message = error instanceof Error ? error.message.toLowerCase() : '';
+    const isOfflineLike =
+      message.includes('the client is offline') ||
+      message.includes('unavailable') ||
+      message.includes('could not reach cloud firestore');
+
+    if (isOfflineLike && attempt < 2) {
+      window.setTimeout(() => {
+        void testConnection(attempt + 1);
+      }, 2000);
+      return;
+    }
+
+    if (isOfflineLike) {
+      console.warn(
+        'Cloud Firestore sedang tidak terjangkau sementara; aplikasi tetap berjalan menggunakan cache lokal sampai koneksi pulih.'
+      );
     }
   }
 }
-testConnection();
+void testConnection();
 
 export enum OperationType {
   CREATE = 'create',

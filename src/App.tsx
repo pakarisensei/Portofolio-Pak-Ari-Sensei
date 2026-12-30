@@ -743,23 +743,34 @@ export default function App() {
       articlesQuery,
       (snap) => {
         if (!snap.empty) {
-          const list: ContentItem[] = [];
+          const sortable: Array<{ item: ContentItem; ts: number }> = [];
           snap.forEach((docSnap) => {
             const d = docSnap.data();
             firestoreDocMetaRef.current[`articles/${docSnap.id}`] = {
               createdAt: d.createdAt,
               authorUid: d.authorUid,
             };
-            list.push({
-              id: docSnap.id,
-              title: d.title || 'Tanpa Judul',
-              category: d.category || 'Artikel',
-              summary: d.summary || '',
-              body: d.body || '',
-              imageUrl: d.imageUrl || '',
-              published: Boolean(d.published ?? true),
+            const ts =
+              d.createdAt && typeof d.createdAt.toMillis === 'function'
+                ? d.createdAt.toMillis()
+                : typeof d.createdAt === 'string'
+                  ? Date.parse(d.createdAt) || 0
+                  : 0;
+            sortable.push({
+              ts,
+              item: {
+                id: docSnap.id,
+                title: d.title || 'Tanpa Judul',
+                category: d.category || 'Artikel',
+                summary: d.summary || '',
+                body: d.body || '',
+                imageUrl: d.imageUrl || '',
+                published: Boolean(d.published ?? true),
+              },
             });
           });
+          sortable.sort((a, b) => b.ts - a.ts);
+          const list = sortable.map((entry) => entry.item);
           setArticles(list);
           try {
             localStorage.setItem(STORAGE_KEYS.ARTICLES, JSON.stringify(list));
@@ -1598,6 +1609,7 @@ export default function App() {
         {activePage === 'home' && (
           <HomeView
             siteSettings={siteSettings}
+            articles={articles}
             theme={theme}
             neonTheme={neonTheme}
             fontPreset={fontPreset}
@@ -1607,6 +1619,7 @@ export default function App() {
             onNavigatePage={handleNavigatePage}
             onJump={handleJump}
             onOpenAdmin={handleOpenAdmin}
+            onOpenDetail={handleOpenDetail}
           />
         )}
 

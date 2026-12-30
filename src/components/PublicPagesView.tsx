@@ -1640,15 +1640,27 @@ export const PublicPagesView: React.FC<PublicPagesViewProps> = ({
                 Untuk kolaborasi pendidikan PJOK, desain grafis, pelatihan guru, dan pengembangan karya digital bersama Ariansyah Imran (Ari Sensei).
               </p>
             </div>
-            <a
-              id="contactPrimaryBtn"
-              href={primaryContact}
-              target={primaryContact.startsWith('mailto:') ? undefined : '_blank'}
-              rel={primaryContact.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-              className="px-5 py-2.5 rounded-full bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold tracking-wider transition whitespace-nowrap"
-            >
-              HUBUNGI ARI SENSEI ↗
-            </a>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <a
+                id="contactCoffeeBtn"
+                href="https://sociabuzz.com/arisensei"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-external-direct="true"
+                className="px-4 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold tracking-wider transition whitespace-nowrap shadow-sm"
+              >
+                ☕ TRAKTIR KOPI ↗
+              </a>
+              <a
+                id="contactPrimaryBtn"
+                href={primaryContact}
+                target={primaryContact.startsWith('mailto:') ? undefined : '_blank'}
+                rel={primaryContact.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                className="px-5 py-2.5 rounded-full bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold tracking-wider transition whitespace-nowrap"
+              >
+                HUBUNGI ARI SENSEI ↗
+              </a>
+            </div>
           </div>
           <div
             id="footerSocialLinks"
